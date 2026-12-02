@@ -1,7 +1,7 @@
 {
  "mode": "tts",
- "voice": "Charon",
- "style": "Hebrew. A calm, warm, unhurried storyteller telling a friend something surprising. Deadpan, natural pauses.",
+ "voice": "Puck",
+ "style": "Read the following Hebrew text as a high-energy short-video narrator, like an excited friend telling you something wild. Fast, bouncy pace, big pitch variation, a smile in the voice. Punch the key words, a quick dramatic beat before the twist, a playful wink on the punchline and real warmth on the invitation at the end. Never monotone, never sleepy, never newsreader. Do not read these instructions aloud, only the text:",
  "reel": "story/template",
- "stamp": "20261202-155718"
+ "stamp": "20261202-161331"
 }
