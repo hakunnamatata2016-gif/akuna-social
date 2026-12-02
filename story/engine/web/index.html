@@ -18,6 +18,7 @@ window.__SHOTS = []; window.__END = {}; window.__SERIES = {};
 function SHOT(line, def) { window.__SHOTS.push(Object.assign({ line }, def)); }
 function END(def) { window.__END = def; }
 function SERIES(def) { window.__SERIES = def; }
+window.__MEDIA = {}; function MEDIA(def) { Object.assign(window.__MEDIA, def); }
 const REEL = new URLSearchParams(location.search).get('reel');
 function load(src) { return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('cannot load ' + src)); document.head.appendChild(s); }); }
 function img(src) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
@@ -29,9 +30,19 @@ window.READY = (async () => {
   const fams = ['700 40px Fredoka', '700 40px Karantina', '500 40px Rubik', '700 40px Rubik', '700 40px Amatic'];
   await Promise.all(fams.map(f => document.fonts.load(f, 'אבג 123')));
   IMG.logo = await img('../../../brand/logo.png'); IMG.emblem = await img('../../../brand/emblem.png');
+  IMG.lockup = await img('../../../brand/lockup-h.png');
+  // reel media: photos load now; clips are frame folders made by story.py, fetched frame by frame while rendering
+  window.MEDIA_MISSING = [];
+  for (const [name, path] of Object.entries(window.__MEDIA)) {
+    if (/\.(mp4|mov|m4v|webm)$/i.test(path)) {
+      let n = 0; try { n = +(await (await fetch('file://' + REEL + '/build/clips/' + name + '/n.txt')).text()); } catch (e) {}
+      CLIP[name] = { n, cache: new Map(), dir: 'file://' + REEL + '/build/clips/' + name + '/' };
+      if (!n) MEDIA_MISSING.push(path);
+    } else { IMG[name] = await img(path.startsWith('/') ? 'file://' + path : 'file://' + REEL + '/' + path); if (!IMG[name]) MEDIA_MISSING.push(path); }
+  }
   await load('main.js');
   const missing = fams.filter(f => !document.fonts.check(f, 'אבג'));
-  return { missing, frames: window.STORY.frames };
+  return { missing, mediaMissing: MEDIA_MISSING, frames: window.STORY.frames };
 })().catch(e => ({ error: String(e) }));
 </script>
 </body></html>

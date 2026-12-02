@@ -68,6 +68,22 @@ def cmd_words(reel, quiet=False):
     return src
 
 # ---------------------------------------------------------------- page
+def prep_media(reel):
+    """Every video named in MEDIA({...}) of shots.js is split into JPG frames once: build/clips/<name>/00001.jpg + n.txt."""
+    src = open(os.path.join(reel, "shots.js"), encoding="utf-8").read()
+    m = re.search(r"MEDIA\(\s*\{(.*?)\}\s*\)", src, re.S)
+    if not m: return
+    for name, path in re.findall(r"([A-Za-z_]\w*)\s*:\s*['\"]([^'\"]+\.(?:mp4|mov|m4v|webm))['\"]", m.group(1), re.I):
+        full = path if path.startswith("/") else os.path.join(reel, path)
+        d = os.path.join(reel, "build", "clips", name); nt = os.path.join(d, "n.txt")
+        if not os.path.exists(full): print(f"WARN clip missing: {path}"); continue
+        if os.path.exists(nt) and os.path.getmtime(nt) > os.path.getmtime(full): continue
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+        # portrait 1080x1920 cover crop, 30 fps, no audio (the narrator carries the sound)
+        sh("ffmpeg", "-y", "-v", "error", "-i", full, "-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-q:v", "3", os.path.join(d, "%05d.jpg"))
+        n = len(glob.glob(os.path.join(d, "*.jpg"))); open(nt, "w").write(str(n))
+        print(f"OK clip {name}: {n} frames ({n / FPS:.1f}s)")
+
 def open_page(p, reel):
     b = p.chromium.launch(executable_path=CHROME, args=["--allow-file-access-from-files", "--font-render-hinting=none", "--disable-web-security"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
@@ -80,9 +96,12 @@ def open_page(p, reel):
         b.close(); sys.exit(f"PAGE ERROR: {st.get('error') or ''} {errs[:3]}")
     if st.get("missing"):
         b.close(); sys.exit(f"FONT FALLBACK: {st['missing']}")
+    if st.get("mediaMissing"):
+        print(f"WARN media missing (drawn as a placeholder): {st['mediaMissing']}")
     return b, pg
 
 def story_meta(reel):
+    os.makedirs(os.path.join(reel, "build"), exist_ok=True); prep_media(reel)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b, pg = open_page(p, reel); meta = pg.evaluate("() => window.STORY"); b.close()
@@ -90,7 +109,7 @@ def story_meta(reel):
     return meta
 
 def grab(pg, f, q=.95):
-    d = pg.evaluate("([f, q]) => { renderFrame(f); return grab(q); }", [f, q])
+    d = pg.evaluate("async ([f, q]) => { await renderAsync(f); return grab(q); }", [f, q])
     return base64.b64decode(d.split(",", 1)[1])
 
 # ---------------------------------------------------------------- stills
@@ -210,10 +229,13 @@ def cmd_master(reel):
 
 def sheet_from_video(reel, video, meta):
     d = os.path.join(reel, "build", "sheet"); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-    ts = [0.0] + [(s["s"] + s["e"]) / 2 for s in meta["spans"]] + [meta["endStart"] + 2.0, meta["dur"] - .05]
+    vd = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], capture_output=True, text=True).stdout or 0)
+    ts = [0.0] + [(s["s"] + s["e"]) / 2 for s in meta["spans"]] + [meta["endStart"] + 2.4, meta["dur"] - .05]
     files = []
     for k, t in enumerate(ts):
-        fn = os.path.join(d, f"{k:02d}.jpg"); sh("ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", video, "-frames:v", "1", "-q:v", "3", fn); files.append(fn)
+        fn = os.path.join(d, f"{k:02d}.jpg"); t = min(t, vd - .1) if vd else t
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", video, "-frames:v", "1", "-q:v", "3", fn])
+        if os.path.exists(fn): files.append(fn)
     tile(files, os.path.join(reel, "reel_sheet.jpg"))
 
 # ---------------------------------------------------------------- voice + caption check (GitHub Action)
@@ -239,9 +261,14 @@ def action_request(reel, req, wait_for, timeout=1500):
             if st.get("stamp") == req["stamp"]: return st
     sys.exit("TIMEOUT: the voice Action did not answer (check the Actions tab on GitHub)")
 
-def cmd_voice(reel, voice="Charon", reuse=False, style=None):
+VOICE = "Puck"     # upbeat. Charon (calm) tested as boring, do not go back to a calm read
+STYLE = ("Read the following Hebrew text as a high-energy short-video narrator, like an excited friend telling you something wild. "
+         "Fast, bouncy pace, big pitch variation, a smile in the voice. Punch the key words, a quick dramatic beat before the twist, "
+         "a playful wink on the punchline and real warmth on the invitation at the end. Never monotone, never sleepy, never newsreader. "
+         "Do not read these instructions aloud, only the text:")
+def cmd_voice(reel, voice=VOICE, reuse=False, style=None):
     st = action_request(reel, {"mode": "align" if reuse else "tts", "voice": voice,
-                               "style": style or "Hebrew. A calm, warm, unhurried storyteller telling a friend something surprising. Deadpan, natural pauses."},
+                               "style": style or STYLE},
                         "audio/voice_status.json")
     if not st.get("ok"): sys.exit("VOICE FAILED: " + st.get("error", "?"))
     print(f"OK voice: {st.get('model')} / {st.get('voice')}, {st.get('dur', 0):.1f}s, matched {st.get('matched')}/{st.get('total')} words")
@@ -281,7 +308,7 @@ if __name__ == "__main__":
     ap.add_argument("arg", nargs="?", default="auto")
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--only")
     ap.add_argument("--mood", default="chill"); ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--voice", default="Charon"); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--style")
+    ap.add_argument("--voice", default=VOICE); ap.add_argument("--reuse", action="store_true"); ap.add_argument("--style")
     a = ap.parse_args()
     if a.cmd == "new": cmd_new(a.reel); sys.exit()
     r = reel_dir(a.reel)

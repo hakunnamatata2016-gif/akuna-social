@@ -2,7 +2,7 @@
 //  Compositor: timing from the voice, shots, transitions, motion blur,
 //  "But" freeze, series badge, status tag, word-timed captions, end card, loop.
 // ============================================================
-const LEAD = .18, TAIL = .45, END_DUR = 3.3, LOOP_X = .45, WHIP = .2, MBLUR = window.MBLUR ?? 2;
+const LEAD = .18, TAIL = .45, END_DUR = 3.6, LOOP_X = .45, WHIP = .2, MBLUR = window.MBLUR ?? 2;
 const DEFS = window.__SHOTS || [], ENDDEF = window.__END || {}, SERIES_DEF = window.__SERIES || {};
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const out = canvas.getContext('2d');
@@ -37,6 +37,7 @@ SHOTS.forEach((s, i) => {
   if (s.tag && (i === 0 || s.tag !== SHOTS[i - 1].tag)) cue(s.start + .25, 'tick', .7);
   if (s.cues) for (const [lt, k, g] of s.cues(s.L, s)) cue(s.start + lt, k, g ?? 1);
 });
+for (const w of WORDS) if (w.key) cue(w.s - .02, 'tick', .5);
 cue(END_START + .35, 'pop', 1); cue(END_START + .9, 'tick', .6); cue(END_START + 1.3, 'tick', .6); cue(END_START + 1.7, 'ding', .8);
 
 // ---------- captions: 1-2 word chunks, key word in yellow ----------
@@ -78,13 +79,30 @@ function drawBadge(ctx, t) {
   text(ctx, str, 0, 3, size, { fill: PAL.paper }); ctx.restore();
 }
 function drawStatus(ctx, t, s) {
-  if (!s || !s.tag) return; const i = s.idx, changed = i === 0 || SHOTS[i - 1].tag !== s.tag;
+  if (!s || !s.tag || s.idx === 0) return; const i = s.idx, changed = i === 1 || SHOTS[i - 1].tag !== s.tag;
   const k = changed ? backOut(inv(s.start + .15, s.start + .5, t)) : 1; if (k <= 0) return;
   const size = 40, w = textW(ctx, s.tag, size, { font: FONT.body }) + 50, h = 66;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(120 + w / 2, 262); ctx.scale(1, k);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(960 - w / 2, 356); ctx.scale(1, k);
   rrect(ctx, -w / 2, -h / 2, w, h, 16); fill(ctx, 'rgba(255,244,234,.94)');
   text(ctx, s.tag, 0, 3, size, { fill: PAL.forest, font: FONT.body, weight: 700 }); ctx.restore();
 }
+
+// ---------- brand bug: the logo heart + name, small and elegant, top left, the whole reel ----------
+function drawBrand(ctx, t) {
+  if (SERIES_DEF.brand === false) return;
+  const k = easeOut(inv(.15, .6, t)); if (k <= 0) return;
+  const str = 'אקונה מטטה', size = 36, tw = textW(ctx, str, size), ih = 50, h = 70, w = tw + ih + 58;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.translate(96 + w / 2 - (1 - k) * 30, 262);
+  ctx.shadowColor = 'rgba(22,38,28,.25)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+  rrect(ctx, -w / 2, -h / 2, w, h, h / 2); fill(ctx, 'rgba(255,244,234,.95)'); ctx.shadowColor = 'transparent';
+  if (IMG.emblem) { const e = IMG.emblem, ew = ih * e.width / e.height; ctx.drawImage(e, -w / 2 + 18, -ih / 2, ew, ih); }
+  text(ctx, str, w / 2 - 22 - tw / 2, 3, size, { fill: PAL.forest });
+  ctx.restore();
+}
+
+// ---------- punch: a quick zoom hit on every *key* word, so the picture reacts to the voice ----------
+const PUNCH_T = WORDS.filter(w => w.key).map(w => w.s);
+function punch(t) { let v = 0; for (const a of PUNCH_T) { const d = t - a + .04; if (d > 0 && d < .45) v = Math.max(v, d < .07 ? d / .07 : Math.exp(-(d - .07) * 9)); } return v; }
 
 // ---------- grade: vignette + paper grain ----------
 const grains = [];
@@ -132,10 +150,13 @@ function composeStory(t, f) {
     if ((s.tr || 'whip') === 'whip' && i < SHOTS.length - 1 && t > s.end - WHIP) { const p = easeIn((t - (s.end - WHIP)) / WHIP); dx = -p * 440; blur = p * 280; }
     if (prev && (prev.tr || 'whip') === 'whip' && t < s.start + WHIP) { const p = 1 - easeOut((t - s.start) / WHIP); dx = p * 440; blur = p * 280; }
     if (s.but) { const g = 1 - easeOut(inv(s.start + .38, s.start + 1.6, t)); out.filter = `grayscale(${g.toFixed(3)})`; }
-    blitWhip(bufA, dx, blur); out.filter = 'none';
+    const pz = 1 + .065 * punch(t) * (s.punch === false ? 0 : 1);
+    if (pz > 1.001) { out.save(); out.translate(540, 900); out.scale(pz, pz); out.translate(-540, -900); blitWhip(bufA, dx, blur); out.restore(); }
+    else blitWhip(bufA, dx, blur);
+    out.filter = 'none';
     if (prev && prev.tr === 'flash' && t < s.start + .2) { out.fillStyle = `rgba(255,255,255,${1 - (t - s.start) / .2})`; out.fillRect(0, 0, W, H); }
   }
-  grade(out, f); drawBadge(out, t); drawStatus(out, t, s); drawCaption(out, t);
+  grade(out, f); drawBrand(out, t); drawBadge(out, t); drawStatus(out, t, s); drawCaption(out, t);
 }
 
 // ---------- end card: last scene dims + blurs, logo card springs in, three staggered lines, slow push ----------
@@ -147,18 +168,28 @@ function composeEnd(t, f) {
   const z = 1 + lt * .02; out.save(); out.translate(540, 960); out.scale(z, z); out.translate(-540, -960); out.drawImage(bufA, 0, 0); out.restore(); out.filter = 'none';
   const push = 1 + lt * .012; out.save(); out.translate(540, 960); out.scale(push, push); out.translate(-540, -960);
   const kb = fadeIn(lt, .15, .4); if (ENDDEF.bridge && kb > 0) { out.globalAlpha = kb; text(out, ENDDEF.bridge, 540, 470 + (1 - kb) * 30, 70, { fill: '#fff', shadow: 'rgba(0,0,0,.4)' }); out.globalAlpha = 1; }
-  const kc = pop(lt, .3, .55);
+  const kc = pop(lt, .25, .55);
   if (kc > 0) {
-    out.save(); out.translate(540, 1010); out.scale(kc, kc); out.rotate(-.02 * (1 - kc));
-    out.shadowColor = 'rgba(0,0,0,.35)'; out.shadowBlur = 40; out.shadowOffsetY = 18; rrect(out, -400, -380, 800, 760, 56); fill(out, PAL.paper); out.shadowColor = 'transparent';
-    if (IMG.logo) { const lw = 470, lh = lw * IMG.logo.height / IMG.logo.width; out.drawImage(IMG.logo, -lw / 2, -330, lw, lh); }
-    const L = ENDDEF.lines || [];
-    L.forEach((str, k) => { const a = fadeIn(lt, .8 + k * .32, .3); if (a <= 0) return; out.globalAlpha = a; text(out, str, 0, 120 + k * 86 + (1 - a) * 20, 60, { fill: k ? PAL.tang : PAL.leaf }); out.globalAlpha = 1; });
-    const a3 = fadeIn(lt, 1.6, .35); if (a3 > 0) { out.globalAlpha = a3; text(out, ENDDEF.cta || 'אקונה מטטה · a-matata.co.il', 0, 310, 40, { fill: PAL.ink, font: FONT.body, weight: 500 }); out.globalAlpha = 1; }
+    out.save(); out.translate(540, 1000); out.scale(kc, kc); out.rotate(-.02 * (1 - kc));
+    out.shadowColor = 'rgba(0,0,0,.35)'; out.shadowBlur = 40; out.shadowOffsetY = 18; rrect(out, -410, -420, 820, 840, 56); fill(out, PAL.paper); out.shadowColor = 'transparent';
+    if (IMG.logo) { const lw = 440, lh = lw * IMG.logo.height / IMG.logo.width; out.drawImage(IMG.logo, -lw / 2, -395, lw, lh); }
+    const L = (ENDDEF.lines || []).slice(0, 2);
+    L.forEach((str, k) => { const a = fadeIn(lt, .65 + k * .28, .3); if (a <= 0) return; out.globalAlpha = a; text(out, str, 0, 10 + k * 78 + (1 - a) * 20, 56, { fill: k ? PAL.tang : PAL.leaf }); out.globalAlpha = 1; });
+    // where: pin + address, always Netanya
+    const ya = L.length > 1 ? 178 : 110, aa = fadeIn(lt, 1.2, .3);
+    if (aa > 0) { out.globalAlpha = aa; const adr = ENDDEF.address || 'ויצמן 24, נתניה', aw = textW(out, adr, 50, { font: FONT.body });
+      mapPin(out, aw / 2 + 40, ya + 26, .4, PAL.tang); text(out, adr, -12, ya, 50, { fill: PAL.ink, font: FONT.body, weight: 700 }); out.globalAlpha = 1; }
+    // the action: a green WhatsApp button that pulses
+    const ab = pop(lt, 1.55, .45);
+    if (ab > 0) { const pulse = 1 + .035 * Math.sin(Math.max(0, lt - 2) * 7), cta = ENDDEF.cta || 'וואטסאפ 052-5284448';
+      out.save(); out.translate(0, ya + 128); out.scale(ab * pulse, ab * pulse);
+      out.shadowColor = 'rgba(7,139,69,.45)'; out.shadowBlur = 24; out.shadowOffsetY = 8; rrect(out, -300, -50, 600, 100, 50); fill(out, PAL.leaf); out.shadowColor = 'transparent';
+      text(out, cta, 0, 4, 46, { fill: '#fff' }); out.restore(); }
     out.restore();
   }
+  const as = fadeIn(lt, 1.9, .35); if (as > 0) { out.globalAlpha = as; text(out, ENDDEF.site || 'a-matata.co.il · משלוחים לכל השרון', 540, 1488, 40, { fill: '#fff', font: FONT.body, weight: 700, shadow: 'rgba(0,0,0,.5)' }); out.globalAlpha = 1; }
   out.restore();
-  grade(out, f); drawBadge(out, t);
+  grade(out, f); drawBrand(out, t); drawBadge(out, t);
   // seamless loop: the last moments dissolve into frame 0
   const lx = inv(DUR - LOOP_X, DUR, t);
   if (lx > 0) { composeStoryTo(bufP, 0); out.globalAlpha = easeIn(lx); out.drawImage(bufP, 0, 0); out.globalAlpha = 1; }
@@ -167,6 +198,8 @@ function composeStoryTo(dst, f) { const keep = out.getImageData(0, 0, W, H); com
 
 function renderFrame(f) { const t = f / FPS; if (t >= END_START) composeEnd(t, f); else composeStory(t, f); }
 window.renderFrame = renderFrame;
+function loadClip(key) { const [n, k] = key.split(':'), c = CLIP[n]; return new Promise(ok => { const i = new Image(); i.onload = () => { c.cache.set(+k, i); if (c.cache.size > 120) c.cache.delete(c.cache.keys().next().value); ok(); }; i.onerror = () => { c.cache.set(+k, null); ok(); }; i.src = c.dir + String(+k + 1).padStart(5, '0') + '.jpg'; }); }
+window.renderAsync = async f => { for (let k = 0; k < 3; k++) { CLIP_MISSING.clear(); renderFrame(f); if (!CLIP_MISSING.size) return; await Promise.all([...CLIP_MISSING].map(loadClip)); } };
 window.grab = (q = .95) => canvas.toDataURL('image/jpeg', q);
 window.STORY = { dur: DUR, frames: TOTAL_FRAMES, fps: FPS, voiceEnd: VOICE_END, endStart: END_START,
   spans: SHOTS.map(s => ({ s: s.start, e: s.end, line: s.lines[0], but: !!s.but, tr: s.tr || 'whip', tag: s.tag || '' })),

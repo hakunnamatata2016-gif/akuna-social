@@ -147,3 +147,68 @@ function bigNumber(ctx, value, x, y, t, a, o = {}) {
   text(ctx, String(cnt) + (o.suffix || ''), 0, 0, o.size || 260, { font: FONT.poster, fill: o.fill || PAL.sun, dir: 'ltr', sw: o.sw ?? 0, stroke: o.stroke, shadow: 'rgba(22,38,28,.35)', blur: 30, sy: 12 });
   ctx.restore();
 }
+
+// ---------- real photos and video clips (store footage, product photos) ----------
+// MEDIA({ shelf: 'media/shelf.jpg', walk: 'media/walk.mp4' }) in shots.js. Photos land in IMG[name];
+// a clip is pre-split into frames by story.py (build/clips/<name>/00001.jpg ...) and fetched on demand.
+const CLIP = {}, CLIP_MISSING = new Set();
+function clipFrame(name, t) {
+  const c = CLIP[name]; if (!c || !c.n) return null;
+  let k = Math.floor(Math.max(0, t) * FPS);
+  k = c.loop === false ? Math.min(k, c.n - 1) : k % c.n;
+  const im = c.cache.get(k); if (im) return im;
+  CLIP_MISSING.add(name + ':' + k);
+  // nearest frame we already have, so a dry pass never draws a hole
+  for (let d = 1; d < 8; d++) { const a = c.cache.get(k - d); if (a) return a; }
+  return null;
+}
+// draw an image "cover"-fitted into a rounded box, with a slow Ken Burns push and optional paper frame
+function photo(ctx, im, x, y, w, h, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
+  const fr = o.frame ?? 0, r = o.r ?? 34;
+  if (o.shadow !== false) { ctx.shadowColor = 'rgba(22,38,28,.32)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 16; }
+  if (fr) { rrect(ctx, -w / 2 - fr, -h / 2 - fr, w + 2 * fr, h + 2 * fr, r + fr); fill(ctx, o.frameCol || PAL.paper); }
+  else { rrect(ctx, -w / 2, -h / 2, w, h, r); fill(ctx, PAL.kraft || '#E9D2AE'); }
+  ctx.shadowColor = 'transparent';
+  rrect(ctx, -w / 2, -h / 2, w, h, r); ctx.clip();
+  if (im) {
+    const z = (o.zoom ?? 1.04) + (o.push ?? .025) * (o.lt || 0), s = Math.max(w / im.width, h / im.height) * z;
+    const fx = o.fx ?? .5, fy = o.fy ?? .5;   // focal point 0..1
+    const dw = im.width * s, dh = im.height * s;
+    const ox = clamp(-dw * fx, w / 2 - dw, -w / 2), oy = clamp(-dh * fy, h / 2 - dh, -h / 2);
+    ctx.drawImage(im, ox, oy, dw, dh);
+  } else { text(ctx, 'חסרה תמונה', 0, 0, 44, { fill: PAL.ink, font: FONT.body }); }
+  ctx.restore();
+}
+// a full-bleed photo/clip behind everything, darkened top and bottom so captions and hooks stay readable
+function fullBleed(ctx, im, lt, o = {}) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  photo(ctx, im, 540, 960, W, H, { r: 0, shadow: false, lt, zoom: o.zoom ?? 1.06, push: o.push ?? .03, fx: o.fx, fy: o.fy });
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(10,30,20,.55)'); g.addColorStop(.28, 'rgba(10,30,20,0)'); g.addColorStop(.6, 'rgba(10,30,20,0)'); g.addColorStop(1, 'rgba(10,30,20,.6)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function clip(ctx, name, t, x, y, w, h, o = {}) { photo(ctx, clipFrame(name, t), x, y, w, h, Object.assign({ push: 0, zoom: 1 }, o)); }
+function clipBleed(ctx, name, t, o = {}) { fullBleed(ctx, clipFrame(name, t), 0, Object.assign({ push: 0, zoom: 1 }, o)); }
+// a catalogue shot (white background) cut out onto a colour disc: white disappears with multiply
+function productDisc(ctx, im, x, y, d, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(o.k ?? 1, o.k ?? 1);
+  shadow(ctx, 0, d * .52, d * .42, .25);
+  circle(ctx, 0, 0, d / 2); fill(ctx, o.col || PAL.sun);
+  if (im) { const s = d * (o.fit ?? .92) / Math.max(im.width, im.height); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(im, -im.width * s / 2, -im.height * s / 2, im.width * s, im.height * s); }
+  ctx.restore();
+}
+
+// ---------- character life: beats, angle changes ----------
+// squash-and-stretch that fires on each beat time (seconds inside the shot) and settles
+function beat(lt, times, amp = 1) { let v = 0; for (const a of times) { const d = lt - a; if (d >= 0 && d < .5) v += Math.sin(d * 18) * Math.exp(-d * 7) * amp; } return v; }
+// hop: returns a height (0..1) for little jumps on beat times
+function hop(lt, times, d = .38) { let v = 0; for (const a of times) { const x = (lt - a) / d; if (x > 0 && x < 1) v = Math.max(v, Math.sin(x * Math.PI)); } return v; }
+// camera angle presets that change mid-shot on a word: [[time, 'wide'|'close'|'low'|'dutch'|'face'], ...]
+const ANGLES = { wide: { z: 0, dy: 0, r: 0 }, close: { z: .28, dy: -120, r: 0 }, face: { z: .55, dy: -300, r: 0 }, low: { z: .12, dy: 140, r: -.035 }, dutch: { z: .16, dy: -40, r: .07 } };
+function angleCam(cam, lt, plan) {
+  if (!plan || !plan.length) return cam; let cur = ANGLES[plan[0][1]] || ANGLES.wide, prev = cur, at = -9;
+  for (const [t, a] of plan) if (lt >= t) { prev = cur; cur = ANGLES[a] || ANGLES.wide; at = t; }
+  const k = backOut(inv(at, at + .22, lt));   // a fast snap, not a slow zoom
+  return { ...cam, z: cam.z + lerp(prev.z, cur.z, k), y: cam.y + lerp(prev.dy, cur.dy, k), r: (cam.r || 0) + lerp(prev.r, cur.r, k) };
+}
