@@ -1,0 +1,37 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Fredoka";font-weight:700;src:url(../../../fonts/fredoka-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Fredoka";font-weight:700;src:url(../../../fonts/fredoka-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC,U+2122}
+@font-face{font-family:"Karantina";font-weight:700;src:url(../../../fonts/karantina-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Karantina";font-weight:700;src:url(../../../fonts/karantina-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:"Rubik";font-weight:500;src:url(../../../fonts/rubik-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";font-weight:700;src:url(../../../fonts/rubik-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";font-weight:400 500;src:url(../../../fonts/rubik-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC}
+@font-face{font-family:"Rubik";font-weight:700;src:url(../../../fonts/rubik-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026,U+20AC}
+@font-face{font-family:"Amatic";font-weight:700;src:url(../../../fonts/amatic-sc-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+html,body{margin:0;background:#000}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// shots.js registers with these three calls
+window.__SHOTS = []; window.__END = {}; window.__SERIES = {};
+function SHOT(line, def) { window.__SHOTS.push(Object.assign({ line }, def)); }
+function END(def) { window.__END = def; }
+function SERIES(def) { window.__SERIES = def; }
+const REEL = new URLSearchParams(location.search).get('reel');
+function load(src) { return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('cannot load ' + src)); document.head.appendChild(s); }); }
+function img(src) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
+window.READY = (async () => {
+  for (const f of ['lib.js', 'chars.js', 'env.js']) await load(f);
+  await load('file://' + REEL + '/build/words.js');
+  for (const f of (window.EXTRA_SCRIPTS || [])) await load('file://' + REEL + '/' + f);
+  await load('file://' + REEL + '/shots.js');
+  const fams = ['700 40px Fredoka', '700 40px Karantina', '500 40px Rubik', '700 40px Rubik', '700 40px Amatic'];
+  await Promise.all(fams.map(f => document.fonts.load(f, 'אבג 123')));
+  IMG.logo = await img('../../../brand/logo.png'); IMG.emblem = await img('../../../brand/emblem.png');
+  await load('main.js');
+  const missing = fams.filter(f => !document.fonts.check(f, 'אבג'));
+  return { missing, frames: window.STORY.frames };
+})().catch(e => ({ error: String(e) }));
+</script>
+</body></html>

@@ -1,2 +1,5 @@
 node_modules/
 __pycache__/
+build/
+story/template/reel.mp4
+story/template/audio/
