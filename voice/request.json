@@ -1,8 +1,7 @@
 {
- "mode": "check",
- "files": [
-  "story/template/audio/check.wav"
- ],
+ "mode": "tts",
+ "voice": "Charon",
+ "style": "Hebrew. A calm, warm, unhurried storyteller telling a friend something surprising. Deadpan, natural pauses.",
  "reel": "story/template",
- "stamp": "20261202-154803"
+ "stamp": "20261202-155718"
 }
