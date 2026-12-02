@@ -76,9 +76,14 @@ SHOT(4, { tag: 'טונה: 10/10', cues: L => [[L.find('הלשון'), 'pop'], [L.
   fieldBG(ctx, cam, PAL.tang, { emblemCol: 'rgba(150,50,0,.12)', super: { x: 200, y: 600 } });
   applyCam(ctx, cam, 1);
   const kt = pop(lt, tu - .1);
-  if (kt > 0) { ctx.save(); ctx.translate(330, 1130); ctx.scale(kt, kt); tunaCan(ctx, 0, 0, 1.5, { open: lt > tu + .3 }); ctx.restore(); tag(ctx, 'טונה', 330, 900, kt, { size: 52, dot: PAL.sky }); }
+  if (kt > 0) { ctx.save(); ctx.translate(260, 1080); ctx.scale(kt, kt); tunaCan(ctx, 0, 0, 1.3, { open: lt > tu + .3 }); ctx.restore(); tag(ctx, 'טונה', 260, 880, kt, { size: 52, dot: PAL.sky }); }
   const lit = easeOut(inv(tu + .1, tu + .5, lt));
-  tongueIcon(ctx, 740, 1090, 1.05 * pop(lt, ton - .2), lit);
+  tongueIcon(ctx, 830, 560, .75 * pop(lt, ton - .2), lit);
+  const lit2 = lt > tu;
+  drawCat(ctx, { x: lit2 ? 640 : 540, y: 1250, s: 520, tail: t * (lit2 ? 5 : 2), tailAmp: lit2 ? .5 : .3, bob: hop(lt, [tu + .05]) * 40, squash: beat(lt, [ton, tu + .4], .6),
+    headTilt: lit2 ? 0 : Math.sin(lt * 2) * .12, pawUp: lit2 ? .6 : 0,
+    face: { eyes: lit2 ? 'happy' : 'open', mouth: lit2 ? 'grin' : 'o', look: lit2 ? [-.8, 0] : [Math.sin(lt * 1.7) * .8, -.4], blush: lit2, brow: lit2 ? 0 : .4 } });
+  if (!lit2) for (let k = 0; k < 3; k++) questionMark(ctx, 300 + k * 230, 520 - (k % 2) * 50, 110 * pop(lt, .2 + k * .15), [PAL.sun, PAL.paper, PAL.sky][k], (k - 1) * .2);
   for (let k = 0; k < 2; k++) { const p = easeIn(inv(two + k * .25, two + k * .25 + .9, lt)); if (p <= 0 || p >= 1) continue;
     const x = lerp(360, 740, p), y = lerp(980, 990, p) - Math.sin(p * Math.PI) * 300; circle(ctx, x, y, 26); fill(ctx, k ? PAL.sky : PAL.sun); sparkle(ctx, x, y, 50, 1 - p); }
 } });
@@ -92,11 +97,11 @@ SHOT(5, { tag: 'טונה: 10/10', cues: L => [[L.find('במקום'), 'whoosh', .
   const kh = pop(lt, .05); if (kh > 0) { ctx.save(); ctx.translate(540, 440); ctx.scale(kh, kh); ctx.rotate(-.03); text(ctx, 'הטיפ שלנו', 0, 0, 120, { fill: PAL.forest, font: FONT.display }); ctx.restore(); }
   // the cake slides out, the product slides in
   const out_ = easeIn(inv(ins, ins + .35, lt)); if (out_ < 1) cakeSlice(ctx, 540 - out_ * 900, 860, 1.6 * pop(lt, .1), -.05);
-  const kp = pop(lt, tr - .15, .55);
+  const kp = pop(lt, ins + .25, .55);
   if (kp > 0) productDisc(ctx, IMG.treat, 640, 820, 520, { k: kp, col: PAL.paper, rot: .04 * Math.sin(t * 2) });
   const ks = pop(lt, su - .1, .5);
   if (ks > 0) { ctx.save(); ctx.translate(840, 600); ctx.rotate(.18); ctx.scale(ks, ks); burst(ctx, 0, 0, 120, 14, PAL.tang, 7); text(ctx, 'בלי', 0, -26, 54, { fill: '#fff' }); text(ctx, 'סוכר', 0, 34, 54, { fill: '#fff' }); ctx.restore(); }
-  const hp = hop(lt, [tr, su]);
+  const hp = hop(lt, [ins + .3, su]);
   drawCat(ctx, { x: 270, y: 1250, s: 420, tail: t * 4, tailAmp: .5, bob: hp * 26, squash: beat(lt, [tr + .38, su + .38], .5), pawUp: lt > su ? .7 : 0,
     face: { eyes: lt > tr ? 'happy' : 'open', mouth: lt > tr ? 'grin' : 'o', blush: lt > su, look: [.9, -.3] } });
 } });
@@ -104,16 +109,16 @@ SHOT(5, { tag: 'טונה: 10/10', cues: L => [[L.find('במקום'), 'whoosh', .
 // 6 · the invitation: where we are (pin drops on Netanya), the cat runs there
 SHOT(6, { tr: 'cut', cues: L => [[L.find('נתניה') - .25, 'whoosh', .7], [L.find('נתניה'), 'impact'], [L.find('מטטה'), 'sparkle', .7]], draw(ctx, lt, t, L) {
   const at = L.find('מטטה'), nt = L.find('נתניה'), st = L.find('ויצמן');
-  const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .035 }), lt, [[0, 'wide'], [nt - .05, 'close']]);
+  const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .035 }), lt, [[0, 'wide'], [nt - .05, 'low']]);
   fieldBG(ctx, cam, PAL.leaf, { emblemCol: 'rgba(255,255,255,.07)', super: { x: 260, y: 520, rot: -.2 } });
   applyCam(ctx, cam, 1);
   const kl = pop(lt, at - .25, .5);
-  if (kl > 0) { ctx.save(); ctx.translate(540, 600); ctx.scale(kl, kl); ctx.rotate(-.02); text(ctx, 'אקונה מטטה', 0, 0, 112, { fill: PAL.cream, sw: 18, stroke: PAL.forest, shadow: 'rgba(0,0,0,.3)' }); ctx.restore(); }
-  const ka = pop(lt, st - .1); if (ka > 0) tag(ctx, 'ויצמן 24', 540, 760, ka, { size: 56, bg: PAL.paper });
+  if (kl > 0) { ctx.save(); ctx.translate(540, 700); ctx.scale(kl, kl); ctx.rotate(-.02); text(ctx, 'אקונה מטטה', 0, 0, 112, { fill: PAL.cream, sw: 18, stroke: PAL.forest, shadow: 'rgba(0,0,0,.3)' }); ctx.restore(); }
+  const ka = pop(lt, st - .1); if (ka > 0) tag(ctx, 'ויצמן 24', 540, 860, ka, { size: 56, bg: PAL.paper });
   const drop = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) mapPin(ctx, 780, 1150 + drop, 1.1, PAL.tang);
   const kn = pop(lt, nt + .05); if (kn > 0) tag(ctx, 'נתניה', 780, 1205, kn, { size: 56, bg: PAL.sun });
   const run = easeOut(inv(0, nt, lt));
-  drawCatSide(ctx, { x: lerp(-120, 360, run), y: 1225 - hop(lt, [nt + .05]) * 70, s: 440, walking: run < 1, walk: lt * 14, face: { eyes: 'happy', mouth: 'grin', look: [.8, 0] } });
+  drawCatSide(ctx, { x: lerp(-120, 330, run), y: 1240 - hop(lt, [nt + .05]) * 70, s: 330, walking: run < 1, walk: lt * 14, face: { eyes: 'happy', mouth: 'grin', look: [.8, 0] } });
 } });
 
 END({ bridge: 'חתולים יודעים מה טעים להם.', lines: ['חטיפים ומזון לחתולים', '15 שנה בנתניה'] });

@@ -2,7 +2,7 @@
 //  Compositor: timing from the voice, shots, transitions, motion blur,
 //  "But" freeze, series badge, status tag, word-timed captions, end card, loop.
 // ============================================================
-const LEAD = .18, TAIL = .45, END_DUR = 3.6, LOOP_X = .45, WHIP = .2, MBLUR = window.MBLUR ?? 2;
+const LEAD = .18, TAIL = .3, END_DUR = 3.3, LOOP_X = .45, WHIP = .2, MBLUR = window.MBLUR ?? 2;
 const DEFS = window.__SHOTS || [], ENDDEF = window.__END || {}, SERIES_DEF = window.__SERIES || {};
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const out = canvas.getContext('2d');
