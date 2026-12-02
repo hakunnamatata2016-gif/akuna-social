@@ -59,7 +59,7 @@ function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .12), sc = .78 + .22 * backOut(k), size = 94;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1338); ctx.scale(sc, sc);
-  const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .28, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
+  const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
   let x = total / 2;   // RTL: first word on the right
   c.words.forEach((w, i) => {
     const cx = x - widths[i] / 2;

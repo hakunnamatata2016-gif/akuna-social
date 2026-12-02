@@ -64,7 +64,6 @@ SHOT(3, { tag: 'מתוק: 0', cues: L => [[L.find('247') - .05, 'impact'], [L.fi
   tag(ctx, 'הגן של הטעם המתוק', 540, 560, pop(lt, .15), { size: 50 });
   geneStrip(ctx, 540, 860, 9, t, { tile: 90, seed: 11, gap: [3, 5], fall: inv(n - .15, n + .9, lt) });
   bigNumber(ctx, 247, 540, 1080, lt, n, { size: 300, count: true, from: 0, countDur: .55 });
-  const ka = fadeIn(lt, n + .5); if (ka > 0) { ctx.globalAlpha = ka; text(ctx, 'אותיות חסרות', 540, 1225, 56, { fill: PAL.cream }); ctx.globalAlpha = 1; }
 } });
 
 // 4 · "But…" — freeze, colour drains, music stops; then: not a defect

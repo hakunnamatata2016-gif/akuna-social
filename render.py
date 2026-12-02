@@ -4,6 +4,9 @@
   python3 render.py post.html out.png               # 1080x1350 image (default)
   python3 render.py story.html out.png --h 1920     # 1080x1920 image
   python3 render.py reel.html out.mp4 --h 1920 --dur 9   # video, frame-exact
+  python3 render.py reel.html out.mp4 --h 1920 --dur 9 --preview   # full-size stills of the busiest moments first
+  python3 render.py x out.mp4 --resound --mood chill --seed 3       # new soundtrack only, picture copied
+  python3 render.py clip.html out.mp4 --h 1920 --dur 10 --under media-in/clips/x.mp4   # real footage + designed layer
 
 What it does beyond a screenshot:
   * waits for every web font and FAILS if a brand font fell back (no silent Arial)
@@ -102,18 +105,47 @@ def render_png(html, out, w, h):
         b, pg = open_page(p, html, w, h)
         # still images show every animation in its finished state
         pg.evaluate("() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) { a.pause() } })")
+        part = out + ".part"
         if out.lower().endswith((".jpg", ".jpeg")):
-            pg.screenshot(path=out, type="jpeg", quality=94)
+            pg.screenshot(path=part, type="jpeg", quality=94)
         else:
-            pg.screenshot(path=out)
+            pg.screenshot(path=part, type="png")
+        os.replace(part, out)
         b.close()
     print("OK", out)
 
-def render_mp4(html, out, w, h, dur, fps, cover_at, mood="bright", seed=7):
+TIMING_JS = r"""() => {
+  const ends = document.getAnimations().map(a => a.effect.getComputedTiming().endTime).filter(isFinite).map(x => x / 1000);
+  document.getAnimations().forEach(a => a.currentTime = 0);
+  const hook = [...document.querySelectorAll('[data-text]')].filter(el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width > 0 && cs.opacity !== '0' && cs.visibility !== 'hidden' && r.bottom > 0 && r.top < innerHeight; }).length;
+  return { ends: ends.sort((a, b) => a - b), hook };
+}"""
+
+def preview(html, out, w, h, dur):
+    """full-size frames at the busiest moments, BEFORE any full render (look at them with Read)"""
+    d = os.path.splitext(out)[0] + "_preview"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    with sync_playwright() as p:
+        b, pg = open_page(p, html, w, h)
+        info = pg.evaluate(TIMING_JS)
+        ends = [e for e in info["ends"] if e <= dur] or [dur / 2]
+        picks = sorted({0.0} | {round(ends[int(k * (len(ends) - 1) / 5)], 2) for k in range(6)} | {round(dur - .05, 2)})
+        pg.evaluate("() => document.getAnimations().forEach(a => a.pause())")
+        for t in picks:
+            pg.evaluate("t => document.getAnimations().forEach(a => a.currentTime = t)", t * 1000)
+            pg.screenshot(path=f"{d}/t{t:05.2f}.jpg", type="jpeg", quality=90)
+        b.close()
+    print("OK preview", d, f"({len(picks)} frames at {picks})")
+
+def render_mp4(html, out, w, h, dur, fps, cover_at, mood="bright", seed=7, under=None):
     tmp = tempfile.mkdtemp(prefix="frames_")
     n = int(round(dur * fps))
     with sync_playwright() as p:
         b, pg = open_page(p, html, w, h)
+        info = pg.evaluate(TIMING_JS)
+        if info["hook"] == 0: print("WARN hook: no [data-text] is visible at 0:00, the scroll-stopper must be on screen in frame 0")
+        last = max([e for e in info["ends"] if e <= dur + .01] or [0])
+        if dur - last > 1.2: print(f"WARN static ending: nothing moves for the last {dur - last:.1f}s (viewers swipe away, cut --dur or add motion)")
         # sound cues from the animations themselves: scene wipe -> whoosh, pop/slap -> pop, rise -> tick
         cues = pg.evaluate("""() => document.getAnimations().map(a => {
             const k = {wipe:'whoosh', pop:'pop', slap:'pop', slam:'pop', rise:'tick', draw:'tick'}[a.animationName];
@@ -122,7 +154,8 @@ def render_mp4(html, out, w, h, dur, fps, cover_at, mood="bright", seed=7):
         for i in range(n):
             t = i * 1000.0 / fps
             pg.evaluate("t => document.getAnimations().forEach(a => a.currentTime = t)", t)
-            pg.screenshot(path=f"{tmp}/{i:05d}.jpg", type="jpeg", quality=93)
+            if under: pg.screenshot(path=f"{tmp}/{i:05d}.png", omit_background=True)   # transparent overlay on a real clip
+            else: pg.screenshot(path=f"{tmp}/{i:05d}.jpg", type="jpeg", quality=93)
         b.close()
     audio = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
     if mood != "none":
@@ -131,10 +164,31 @@ def render_mp4(html, out, w, h, dur, fps, cover_at, mood="bright", seed=7):
         subprocess.run([sys.executable, os.path.join(here, "tools", "soundtrack.py"), wav, "--dur", str(dur),
                         "--mood", mood, "--seed", str(seed), "--cues", json.dumps(cues)], check=True)
         audio = ["-i", wav]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{tmp}/%05d.jpg",
-                    *audio,
-                    "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-                    "-r", str(fps), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], check=True)
+    json.dump({"dur": dur, "cues": cues}, open(os.path.splitext(out)[0] + ".cues.json", "w"))
+    part = out[:-4] + ".part.mp4"          # a stopped render must never leave a short file that still plays
+    if under:
+        # real footage underneath: fill 9:16, the designed layer on top, the clip's own sound kept low under the soundtrack
+        has_a = bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", under], capture_output=True, text=True).stdout.strip())
+        fc = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,fps={fps},trim=duration={dur},setpts=PTS-STARTPTS[bg];"
+              f"[bg][1:v]overlay=0:0[v]")
+        amap = ["-map", "2:a"]
+        if has_a: fc += f";[0:a]atrim=duration={dur},volume=0.35[ca];[2:a][ca]amix=inputs=2:normalize=0[a]"; amap = ["-map", "[a]"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", under, "-framerate", str(fps), "-i", f"{tmp}/%05d.png", *audio,
+                        "-filter_complex", fc, "-map", "[v]", *amap, "-t", str(dur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-r", str(fps), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", part], check=True)
+        os.replace(part, out)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", f"fps={fps}", "-q:v", "3", f"{tmp}/%05d.jpg"], check=True)
+        for f in os.listdir(tmp):
+            if f.endswith(".jpg"):
+                k = int(f[:-4]) - 1; os.replace(f"{tmp}/{f}", f"{tmp}/{k:05d}.jpg.tmp")
+        for f in os.listdir(tmp):
+            if f.endswith(".jpg.tmp"): os.replace(f"{tmp}/{f}", f"{tmp}/{f[:-4]}")
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", f"{tmp}/%05d.jpg",
+                        *audio,
+                        "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-r", str(fps), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", part], check=True)
+        os.replace(part, out)
     base = os.path.splitext(out)[0]
     ci = min(n - 1, int(cover_at * fps))
     shutil.copy(f"{tmp}/{ci:05d}.jpg", base + "_cover.jpg")
@@ -147,6 +201,15 @@ def render_mp4(html, out, w, h, dur, fps, cover_at, mood="bright", seed=7):
     shutil.rmtree(tmp)
     print("OK", out, f"({n} frames)", base + "_cover.jpg", base + "_sheet.png")
 
+def resound(out, mood, seed):
+    """new soundtrack on a finished video, picture untouched (-c:v copy)"""
+    meta = json.load(open(os.path.splitext(out)[0] + ".cues.json"))
+    tmp = tempfile.mkdtemp(prefix="snd_"); wav = f"{tmp}/sound.wav"; here = os.path.dirname(os.path.abspath(__file__))
+    subprocess.run([sys.executable, os.path.join(here, "tools", "soundtrack.py"), wav, "--dur", str(meta["dur"]), "--mood", mood, "--seed", str(seed), "--cues", json.dumps(meta["cues"])], check=True)
+    part = out[:-4] + ".part.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", part], check=True)
+    os.replace(part, out); shutil.rmtree(tmp); print("OK resound", out, mood, seed)
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("html"); ap.add_argument("out")
@@ -155,8 +218,13 @@ if __name__ == "__main__":
     ap.add_argument("--cover", type=float, default=1.5, help="second used for the video cover image")
     ap.add_argument("--mood", default="bright", help="soundtrack: bright | bouncy | chill | none")
     ap.add_argument("--seed", type=int, default=7, help="soundtrack melody variation; change it every reel")
+    ap.add_argument("--preview", action="store_true", help="video: full-size frames at the busiest moments, no render")
+    ap.add_argument("--resound", action="store_true", help="video: replace only the soundtrack of an existing mp4")
+    ap.add_argument("--under", help="video: a real clip (media-in/clips/...) under a transparent design layer (page background must be transparent)")
     a = ap.parse_args()
-    if a.out.lower().endswith(".mp4"):
-        render_mp4(a.html, a.out, a.w, a.h, a.dur, a.fps, a.cover, a.mood, a.seed)
+    if a.resound: resound(a.out, a.mood, a.seed)
+    elif a.preview: preview(a.html, a.out, a.w, a.h, a.dur)
+    elif a.out.lower().endswith(".mp4"):
+        render_mp4(a.html, a.out, a.w, a.h, a.dur, a.fps, a.cover, a.mood, a.seed, a.under)
     else:
         render_png(a.html, a.out, a.w, a.h)
