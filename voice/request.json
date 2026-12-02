@@ -1,1 +1,7 @@
-{"reel": "story/template", "mode": "check", "stamp": "test-151818"}
+{
+ "mode": "tts",
+ "voice": "Charon",
+ "style": "Hebrew. A calm, warm, unhurried storyteller telling a friend something surprising. Deadpan, natural pauses.",
+ "reel": "story/template",
+ "stamp": "20261202-153936"
+}
