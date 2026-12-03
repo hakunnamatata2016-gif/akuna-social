@@ -1,22 +1,53 @@
 [
- {
-  "date": "2026-11-23",
-  "pillar": "product",
-  "animal": "dog",
-  "template": "product",
-  "bg": "forest",
-  "hook": "הכלב לא קורא רכיבים. אתם כן.",
-  "product_url": "https://www.a-matata.co.il/items/9024314",
-  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5831417422196984528"
- },
- {
-  "date": "2026-11-23",
-  "pillar": "tip-reel",
-  "animal": "cat",
-  "template": "reel",
-  "bg": "forest/sky/tang/sun",
-  "hook": "החתול שלך מדבר איתך.",
-  "product_url": "",
-  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3047945975930834675"
- }
+  {
+    "date": "2026-11-23",
+    "pillar": "product",
+    "animal": "dog",
+    "template": "product",
+    "bg": "forest",
+    "hook": "הכלב לא קורא רכיבים. אתם כן.",
+    "product_url": "https://www.a-matata.co.il/items/9024314",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5831417422196984528",
+    "stats": {
+      "tt_views": 327,
+      "as_of": "2026-12-03"
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "pillar": "tip-reel",
+    "animal": "cat",
+    "template": "reel",
+    "bg": "forest/sky/tang/sun",
+    "hook": "החתול שלך מדבר איתך.",
+    "product_url": "",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3047945975930834675",
+    "stats": {
+      "ig_views": 107,
+      "ig_avg_watch_s": 2.96,
+      "ig_skip3s_pct": 87.3,
+      "ig_shares": 1,
+      "ig_saves": 0,
+      "ig_reach": 74,
+      "tt_views": 134,
+      "as_of": "2026-12-03"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "pillar": "store-ad",
+    "kind": "store-ad",
+    "concept": "פרסומת לחנות",
+    "format": "teardown",
+    "hook_id": "direct-claim",
+    "animal": "cat",
+    "template": "story",
+    "bg": "paper/sky/tang/forest/sun/leaf",
+    "hook": "החתול שלכם לא בררן.",
+    "product_url": "(האתר לא היה נגיש בריצה; מוצר: Blue Panther טונה וטאורין, תמונה מה-CDN photos/21004755)",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-3086906905349832487",
+    "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4892130253580776879",
+    "slug": "2026-12-03-blue-panther",
+    "stats": {}
+  }
 ]
