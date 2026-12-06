@@ -47,6 +47,14 @@ def sfx(kind):
         s = np.zeros(n(.9))
         for k, fr in enumerate([2093, 2637, 3136, 4186]): m = st.marimba(fr, .5, .5); i = n(.07 * k); s[i:i + len(m)] += m[:len(s) - i]
         return .35 * s
+    if kind == "lap":        # a wet little lick: short band-passed click with a quick pitch drop
+        tt = t(.09); f = 1800 * np.exp(-tt * 30) + 500
+        s = .5 * np.sin(2 * np.pi * np.cumsum(f) / SR) + .5 * st.noise_burst(.09, 1500, 4500, .03)[:len(tt)]
+        return .55 * s * np.minimum(1, tt / .004) * np.exp(-tt / .03)
+    if kind == "gurgle":     # tummy trouble: a low wobbling bubble run
+        tt = t(.8); f = 140 + 70 * np.sin(tt * 23) + 40 * np.sin(tt * 61)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.55 + .45 * np.sin(tt * 37))
+        return .6 * s * np.minimum(1, tt / .03) * np.exp(-tt / .45)
     if kind == "whoosh":
         return st.sfx("whoosh")
     return st.sfx(kind)
