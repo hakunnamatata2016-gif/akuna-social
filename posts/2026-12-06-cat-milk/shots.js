@@ -112,8 +112,8 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[L.find('מיתוס'), 'tick'
 } });
 
 // 1 · the premise: "in the movies" — a film strip slides in, the cat laps the saucer like a cliché
-SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('מלקק'), 'pop'], [L.find('צלוחית'), 'tick']], draw(ctx, lt, t, L) {
-  const fm = L.find('בסרטים'), lk = L.find('מלקק'), sc = L.find('צלוחית');
+SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('מלקק'), 'pop'], [L.find('מלקק') + .45, 'tick']], draw(ctx, lt, t, L) {
+  const fm = L.find('בסרטים'), lk = L.find('מלקק'), sc = L.find('מלקק') + .45;
   const cam = angleCam(pushCam(t, lt, { x: 540, y: 980, z: 1.06, push: .04 }), lt, [[0, 'wide'], [sc - .05, 'close']]);
   studio(ctx, cam, t, { table: 1160, wall: '#F3E4CF' });
   applyCam(ctx, cam, 1);
@@ -128,7 +128,7 @@ SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('מלקק'
 
 // 2 · the twist (dark beat): lactose — and the belly pays
 SHOT(2, { but: true, dark: true, cues: L => [[L.find('לקטוז'), 'impact', .8], [L.find('הבטן'), 'boing', .7]], draw(ctx, lt, t, L) {
-  const lc = L.find('לקטוז'), bt = L.find('הבטן'), ad = L.find('הבוגרים');
+  const lc = L.find('לקטוז'), bt = L.find('הבטן'), ad = L.find('בוגר');
   const cam = angleCam(pushCam(t, lt, { y: 960, z: 1.03, push: .02, shake: 2 }), lt, [[0, 'dutch'], [bt - .05, 'wide']]);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAL.forest; ctx.fillRect(0, 0, W, H);
   applyCam(ctx, cam, 1);
@@ -162,8 +162,8 @@ SHOT(3, { cues: L => [[L.find('מיתוס'), 'impact', .9], [L.find('מים') - 
 } });
 
 // 4 · the useful tip: a real can (from the store's shelf, no price), and the number sits on it: 75% water
-SHOT(4, { cues: L => [[L.find('רטוב'), 'whoosh', .5], [L.find('75'), 'impact', .8], [L.find('שותה'), 'pop']], draw(ctx, lt, t, L) {
-  const wt = L.find('רטוב'), n = L.find('75'), dr = L.find('שותה');
+SHOT(4, { cues: L => [[L.find('רטוב'), 'whoosh', .5], [L.find('75'), 'impact', .8], [L.find('אחוז') + .5, 'pop']], draw(ctx, lt, t, L) {
+  const wt = L.find('רטוב'), n = L.find('75'), dr = L.find('מים') + .35;
   const cam = angleCam(pushCam(t, lt, { y: 900, z: 1, push: .03 }), lt, [[0, 'wide'], [n - .05, 'close'], [dr - .05, 'wide']]);
   studio(ctx, cam, t, { table: 1230 });
   applyCam(ctx, cam, 1);
