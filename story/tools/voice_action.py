@@ -137,6 +137,17 @@ def main():
         if not os.path.exists(vo): raise RuntimeError("no audio/vo.wav to align")
         heard = transcribe(vo); dur = wav_dur(vo)
         words, matched = align(script, heard, dur)
+        # the newer TTS models sometimes read the (English) style directive aloud before the script.
+        # Whisper runs in Hebrew and skips it, so the first script word starts late: cut everything before it.
+        lead = (words[0]["s"] - .2) if words else 0
+        if lead > .6:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{lead:.3f}", "-i", vo, "-ac", "1", "-ar", "44100", vo + ".tmp.wav"], check=True)
+            os.replace(vo + ".tmp.wav", vo)
+            for w in words:
+                for k in ("s", "e"):
+                    if k in w: w[k] = round(w[k] - lead, 3)
+            heard = [dict(h, s=h["s"] - lead, e=h.get("e", h["s"]) - lead) for h in heard if h["s"] >= lead - .05]
+            dur = wav_dur(vo); print(f"  trimmed {lead:.2f}s of spoken preamble (style directive read aloud)")
         json.dump(words, open(os.path.join(AUD, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         heard_txt = " ".join(h["w"] for h in heard)
         open(os.path.join(AUD, "heard.txt"), "w", encoding="utf-8").write(heard_txt + "\n")
