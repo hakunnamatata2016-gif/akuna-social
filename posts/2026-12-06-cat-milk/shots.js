@@ -175,7 +175,6 @@ SHOT(4, { cues: L => [[L.find('רטוב'), 'whoosh', .5], [L.find('75'), 'impact
   const cam = angleCam(pushCam(t, lt, { y: 900, z: 1, push: .03 }), lt, [[0, 'dutch'], [wt - .05, 'wide']]);
   studio(ctx, cam, t, { table: 1230 });
   applyCam(ctx, cam, 1);
-  const kh = easeOut(inv(.05, .4, lt)); if (kh > 0) { ctx.save(); ctx.globalAlpha = kh; text(ctx, 'הטיפ שלנו', 540, 330, 54, { font: FONT.body, fill: PAL.ink }); rrect(ctx, 540 - 110 * kh, 370, 220 * kh, 6, 3); fill(ctx, PAL.tang); ctx.restore(); }
   const kp = pop(lt, wt - .15, .5);
   if (kp > 0) { ctx.save(); ctx.translate(710, 840 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 420, 420, { frame: 18, r: 6, rot: .03, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
   note(ctx, 'אוכל רטוב', 710, 570, 710, 600, inv(wt, wt + .4, lt), { noLine: true, size: 96 });
@@ -212,7 +211,6 @@ SHOT(6, { tr: 'cut', cues: L => [[L.find('מטטה'), 'sparkle', .7], [L.find('�
   const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .035 }), lt, [[0, 'wide'], [nt - .05, 'dutch']]);
   studio(ctx, cam, t, { table: 1230 });
   applyCam(ctx, cam, 1);
-  note(ctx, 'שאלות?', 540, 470, 0, 0, inv(q - .05, q + .3, lt), { noLine: true, col: PAL.tang, size: 96 });
   const kl = pop(lt, at - .25, .5);
   if (kl > 0) { ctx.save(); ctx.translate(540, 620); ctx.scale(kl, kl); text(ctx, 'אקונה מטטה', 0, 0, 132, { fill: PAL.forest }); ctx.restore(); }
   const ka = easeOut(inv(st - .1, st + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'חנות החיות · ויצמן 24', 540, 760, 54, { font: FONT.body, fill: PAL.ink }); ctx.restore(); }
