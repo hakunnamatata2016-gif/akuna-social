@@ -134,8 +134,8 @@ SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('שותי�
   for (let i = 0; i < 6; i++) { const R = rng(i + 21), ph = clamp(kh * 1.3 - R() * .3); if (ph <= 0) continue;
     ctx.globalAlpha = 1 - ph * .7; heart(ctx, 300 + R() * 520, 900 - ph * (300 + R() * 200), 34 + R() * 26, i % 2 ? PAL.pink : PAL.rose); ctx.globalAlpha = 1; }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  headline(ctx, 'בסרטים:', 330, inv(fm - .1, fm + .3, lt), { size: 70, font: FONT.body, col: PAL.tang });
-  headline(ctx, 'חתול שותה חלב', 440, inv(fm + .1, fm + .5, lt), { size: 104 });
+  headline(ctx, 'בסרטים:', 410, inv(fm - .1, fm + .3, lt), { size: 70, font: FONT.body, col: PAL.tang });
+  headline(ctx, 'חתול שותה חלב', 520, inv(fm + .1, fm + .5, lt), { size: 104 });
   ctx.fillStyle = `rgba(160,110,40,${.10 * clamp(inv(fm - .2, fm + .3, lt))})`; ctx.fillRect(0, 0, W, H);
   filmFrame(ctx, inv(fm - .2, fm + .3, lt));
 } });
@@ -146,17 +146,17 @@ SHOT(2, { but: true, dark: true, cues: L => [[L.find('מעכלים'), 'impact', 
   const cam = angleCam(pushCam(t, lt, { y: 960, z: 1.03, push: .02, shake: 2 }), lt, [[0, 'dutch'], [bt - .05, 'wide']]);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAL.forest; ctx.fillRect(0, 0, W, H);
   applyCam(ctx, cam, 1);
-  const ka = easeOut(inv(ad - .1, ad + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'חתול בוגר', 540, 380, 80, { font: FONT.display, fill: PAL.cream }); ctx.restore(); }
+  const ka = easeOut(inv(ad - .1, ad + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'חתול בוגר', 540, 450, 80, { font: FONT.display, fill: PAL.cream }); ctx.restore(); }
   const kw = pop(lt, lc - .15, .4);
-  if (kw > 0) { ctx.save(); ctx.translate(540, 540); ctx.scale(kw, kw); text(ctx, 'לא מעכל חלב', 0, 0, 170, { font: FONT.poster, fill: PAL.sun }); ctx.restore(); }
+  if (kw > 0) { ctx.save(); ctx.translate(540, 600); ctx.scale(kw, kw); text(ctx, 'לא מעכל חלב', 0, 0, 170, { font: FONT.poster, fill: PAL.sun }); ctx.restore(); }
   const kb = pop(lt, bt - .1, .4);
-  if (kb > 0) { ctx.save(); ctx.translate(540, 700); ctx.scale(kb, kb); rrect(ctx, -210, -54, 420, 108, 54); fill(ctx, PAL.tang); text(ctx, 'כאב בטן', 0, 4, 76, { fill: PAL.cream }); ctx.restore(); }
+  if (kb > 0) { ctx.save(); ctx.translate(540, 750); ctx.scale(kb, kb); rrect(ctx, -210, -54, 420, 108, 54); fill(ctx, PAL.tang); text(ctx, 'כאב בטן', 0, 4, 76, { fill: PAL.cream }); ctx.restore(); }
   const sick = lt > bt;
-  drawCat(ctx, { x: 500, y: 1240, s: 380, tail: t * (sick ? .8 : 1.6), squash: beat(lt, [lc, bt], .7) + (sick ? .04 * Math.sin(lt * 40) * Math.exp(-(lt - bt) * 2) : 0), bob: hop(lt, [bt + .05]) * 18,
+  drawCat(ctx, { x: 520, y: 1240, s: 320, tail: t * (sick ? .8 : 1.6), squash: beat(lt, [lc, bt], .7) + (sick ? .04 * Math.sin(lt * 40) * Math.exp(-(lt - bt) * 2) : 0), bob: hop(lt, [bt + .05]) * 18,
     headTilt: sick ? -.12 : .06,
     face: { eyes: sick ? 'wide' : (lt > lc ? 'wide' : 'open'), look: sick ? [0, 0] : [0, -.4], mouth: sick ? 'flat' : 'o', brow: sick ? .9 : .5, blush: sick } });
-  grumble(ctx, 120, 1040, inv(bt - .05, bt + .3, lt), t);
-  note(ctx, 'אאוץ׳', 200, 900, 230, 1020, inv(bt + .15, bt + .55, lt), { col: PAL.sun, dy: 50, bend: 30, size: 110 });
+  grumble(ctx, 190, 1080, inv(bt - .05, bt + .3, lt), t);
+  note(ctx, 'אאוץ׳', 240, 950, 280, 1060, inv(bt + .15, bt + .55, lt), { col: PAL.sun, dy: 50, bend: 30, size: 110 });
 } });
 
 // 3 · verdict: the MYTH stamp thumps down, the milk slides away, a water bowl lands
@@ -171,8 +171,8 @@ SHOT(3, { cues: L => [[L.find('מיתוס'), 'impact', .9], [L.find('מים') - 
   const kb = pop(lt, wa - .05, .45); if (kb > 0) { ctx.save(); ctx.translate(600, 1200 - (1 - kb) * 60); waterBowl(ctx, 0, 0, 1.05 * (.8 + .2 * kb), t); ctx.restore();
     for (let i = 0; i < 3; i++) drop(ctx, 450 + i * 150, 900 - 40 * Math.sin(t * 2 + i), .55 * kb); }
   const kst = inv(my - .12, my + .08, lt);
-  if (lt < wa - .1) { stamp(ctx, 'מיתוס', 540, 520, kst, PAL.tang); headline(ctx, 'חלב לא בשביל חתולים', 720, inv(my + .2, my + .5, lt), { size: 70, font: FONT.body }); }
-  else { headline(ctx, 'מה כן?', 380, 1, { size: 70, font: FONT.body, col: PAL.tang }); headline(ctx, 'מים טריים', 520, inv(wa - .1, wa + .2, lt), { size: 150, font: FONT.poster, col: PAL.sky }); }
+  if (lt < wa - .1) { stamp(ctx, 'מיתוס', 540, 620, kst, PAL.tang); headline(ctx, 'חלב לא בשביל חתולים', 880, inv(my + .2, my + .5, lt), { size: 70, font: FONT.body }); }
+  else { headline(ctx, 'מה כן?', 430, 1, { size: 70, font: FONT.body, col: PAL.tang }); headline(ctx, 'מים טריים', 560, inv(wa - .1, wa + .2, lt), { size: 150, font: FONT.poster, col: PAL.sky }); }
   drawCat(ctx, { x: 200, y: 1215, s: 330, tail: t * 4, tailAmp: .5, bob: hop(lt, [wa + .05]) * 44, squash: beat(lt, [my], .7),
     headTilt: lt > wa ? .15 : -.1, face: { eyes: lt > wa ? 'happy' : (lt > my ? 'wide' : 'open'), mouth: lt > wa ? 'grin' : (lt > my ? 'o' : 'smile'), look: [.9, -.1] } });
 } });
@@ -202,7 +202,7 @@ SHOT(5, { cues: L => [[L.find('שלחו'), 'whoosh', .7], [L.find('חלב'), 'po
   const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .03 }), lt, [[0, 'wide'], [mk - .05, 'dutch']]);
   studio(ctx, cam, t, { table: 1220 });
   applyCam(ctx, cam, 1);
-  const kt = easeOut(inv(.05, .45, lt)); if (kt > 0) { ctx.save(); ctx.globalAlpha = kt; text(ctx, 'שלחו את זה', 540, 500, 118, { fill: PAL.ink }); text(ctx, 'למי שעוד מגיש חלב', 540, 625, 76, { font: FONT.body, fill: PAL.tang }); ctx.restore(); }
+  const kt = easeOut(inv(.05, .45, lt)); if (kt > 0) { ctx.save(); ctx.globalAlpha = kt; text(ctx, 'שלחו את זה', 540, 500, 118, { fill: PAL.ink }); text(ctx, 'למי שעוד נותן לחתול חלב', 540, 625, 76, { font: FONT.body, fill: PAL.tang }); ctx.restore(); }
   const fly = ease(inv(se, se + 1.3, lt));
   if (lt > se - .1) { const px = lerp(330, 860, fly), py = lerp(1000, 760, fly) - Math.sin(fly * Math.PI) * 160;
     ctx.save(); ctx.setLineDash([14, 16]); ctx.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30 * fly; ctx.lineTo(lerp(330, 860, u), lerp(1000, 760, u) - Math.sin(u * Math.PI) * 160); } stroke(ctx, 'rgba(22,38,28,.35)', 5); ctx.restore();
