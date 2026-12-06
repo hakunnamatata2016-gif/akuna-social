@@ -1,7 +1,8 @@
 {
- "mode": "tts",
- "voice": "Orus",
- "style": "Say in a deep, warm, natural voice, quick and lively like a real Israeli guy telling a friend something funny, never slow, not an announcer:",
+ "mode": "check",
+ "files": [
+  "posts/2026-12-03-blue-panther-v3/audio/check.wav"
+ ],
  "reel": "posts/2026-12-03-blue-panther-v3",
- "stamp": "20261206-113918"
+ "stamp": "20261206-114454"
 }
