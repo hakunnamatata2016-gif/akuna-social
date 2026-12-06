@@ -84,6 +84,11 @@ function plane(ctx, x, y, s, rot) {
   poly(ctx, [[-90, 10], [110, -40], [-30, 70]]); stroke(ctx, 'rgba(22,38,28,.25)', 3);
   ctx.restore();
 }
+function headline(ctx, str, y, k, o = {}) {   // the plain-words title of the shot: what the viewer is looking at
+  if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(k * 1.5);
+  const s = .92 + .08 * easeOut(clamp(k)); ctx.translate(540, y + (1 - easeOut(clamp(k))) * 24); ctx.scale(s, s);
+  text(ctx, str, 0, 0, o.size || 96, { font: o.font || FONT.display, fill: o.col || PAL.ink }); ctx.restore();
+}
 function filmFrame(ctx, k) {   // the "in the movies" beat: a thin film strip border that slides in
   if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k);
   const ox = (1 - easeOut(k)) * 120;
@@ -117,8 +122,8 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.05, 'lap', .8], [0.35, 'la
 } });
 
 // 1 · "in the movies it looks cute": film strip slides in, sepia warmth, hearts — the cliché, played straight
-SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('נראה'), 'lap', .7], [L.find('נראה') + .3, 'lap', .7], [L.find('חמוד'), 'sparkle', .8]], draw(ctx, lt, t, L) {
-  const fm = L.find('בסרטים'), lk = L.find('נראה'), sc = L.find('חמוד');
+SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('שותים'), 'lap', .7], [L.find('שותים') + .3, 'lap', .7], [L.find('חלב'), 'sparkle', .8]], draw(ctx, lt, t, L) {
+  const fm = L.find('בסרטים'), lk = L.find('שותים'), sc = L.find('חלב');
   const cam = angleCam(pushCam(t, lt, { x: 540, y: 980, z: 1.06, push: .04 }), lt, [[0, 'wide'], [sc - .05, 'close']]);
   studio(ctx, cam, t, { table: 1160, wall: '#F3E1C6' });
   applyCam(ctx, cam, 1);
@@ -129,21 +134,23 @@ SHOT(1, { cues: L => [[L.find('בסרטים'), 'whoosh', .5], [L.find('נראה'
   for (let i = 0; i < 6; i++) { const R = rng(i + 21), ph = clamp(kh * 1.3 - R() * .3); if (ph <= 0) continue;
     ctx.globalAlpha = 1 - ph * .7; heart(ctx, 300 + R() * 520, 900 - ph * (300 + R() * 200), 34 + R() * 26, i % 2 ? PAL.pink : PAL.rose); ctx.globalAlpha = 1; }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  note(ctx, 'כמו בסרטים', 540, 430, 0, 0, inv(fm, fm + .4, lt), { noLine: true, size: 110 });
+  headline(ctx, 'בסרטים:', 330, inv(fm - .1, fm + .3, lt), { size: 70, font: FONT.body, col: PAL.tang });
+  headline(ctx, 'חתול שותה חלב', 440, inv(fm + .1, fm + .5, lt), { size: 104 });
   ctx.fillStyle = `rgba(160,110,40,${.10 * clamp(inv(fm - .2, fm + .3, lt))})`; ctx.fillRect(0, 0, W, H);
   filmFrame(ctx, inv(fm - .2, fm + .3, lt));
 } });
 
 // 2 · the twist (dark beat): lactose — and the belly pays
-SHOT(2, { but: true, dark: true, cues: L => [[L.find('לקטוז'), 'impact', .8], [L.find('הבטן'), 'gurgle', .9], [L.find('משלמת'), 'boing', .5]], draw(ctx, lt, t, L) {
-  const lc = L.find('לקטוז'), bt = L.find('הבטן'), ad = L.find('בוגר');
+SHOT(2, { but: true, dark: true, cues: L => [[L.find('מעכלים'), 'impact', .8], [L.find('הבטן'), 'gurgle', .9], [L.find('כואבת'), 'boing', .5]], draw(ctx, lt, t, L) {
+  const lc = L.find('מעכלים'), bt = L.find('הבטן'), ad = L.find('הבוגרים');
   const cam = angleCam(pushCam(t, lt, { y: 960, z: 1.03, push: .02, shake: 2 }), lt, [[0, 'dutch'], [bt - .05, 'wide']]);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAL.forest; ctx.fillRect(0, 0, W, H);
   applyCam(ctx, cam, 1);
-  const ka = easeOut(inv(ad - .1, ad + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'אצל חתול בוגר', 540, 420, 64, { font: FONT.body, fill: PAL.cream }); ctx.restore(); }
+  const ka = easeOut(inv(ad - .1, ad + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'חתול בוגר', 540, 380, 80, { font: FONT.display, fill: PAL.cream }); ctx.restore(); }
   const kw = pop(lt, lc - .15, .4);
-  if (kw > 0) { ctx.save(); ctx.translate(540, 590); ctx.scale(kw, kw); text(ctx, 'לקטוז', 0, 0, 280, { font: FONT.poster, fill: PAL.cream }); ctx.restore(); }
-  const ks = easeOut(inv(lc + .35, lc + .6, lt)); if (ks > 0) line(ctx, 330, 630, lerp(330, 760, ks), lerp(630, 540, ks), 22, PAL.tang);
+  if (kw > 0) { ctx.save(); ctx.translate(540, 540); ctx.scale(kw, kw); text(ctx, 'לא מעכל חלב', 0, 0, 170, { font: FONT.poster, fill: PAL.sun }); ctx.restore(); }
+  const kb = pop(lt, bt - .1, .4);
+  if (kb > 0) { ctx.save(); ctx.translate(540, 700); ctx.scale(kb, kb); rrect(ctx, -210, -54, 420, 108, 54); fill(ctx, PAL.tang); text(ctx, 'כאב בטן', 0, 4, 76, { fill: PAL.cream }); ctx.restore(); }
   const sick = lt > bt;
   drawCat(ctx, { x: 500, y: 1240, s: 380, tail: t * (sick ? .8 : 1.6), squash: beat(lt, [lc, bt], .7) + (sick ? .04 * Math.sin(lt * 40) * Math.exp(-(lt - bt) * 2) : 0), bob: hop(lt, [bt + .05]) * 18,
     headTilt: sick ? -.12 : .06,
@@ -163,8 +170,9 @@ SHOT(3, { cues: L => [[L.find('מיתוס'), 'impact', .9], [L.find('מים') - 
   if (out < 1) saucer(ctx, 560 - out * 900, 1190, 1.1, t);
   const kb = pop(lt, wa - .05, .45); if (kb > 0) { ctx.save(); ctx.translate(600, 1200 - (1 - kb) * 60); waterBowl(ctx, 0, 0, 1.05 * (.8 + .2 * kb), t); ctx.restore();
     for (let i = 0; i < 3; i++) drop(ctx, 450 + i * 150, 900 - 40 * Math.sin(t * 2 + i), .55 * kb); }
-  const kst = inv(my - .12, my + .08, lt); if (lt < wa - .1) stamp(ctx, 'מיתוס', 560, 560, kst, PAL.tang);
-  else { ctx.save(); ctx.globalAlpha = .9; text(ctx, 'מים.', 560, 560, 220, { font: FONT.poster, fill: PAL.sky }); ctx.restore(); }
+  const kst = inv(my - .12, my + .08, lt);
+  if (lt < wa - .1) { stamp(ctx, 'מיתוס', 540, 520, kst, PAL.tang); headline(ctx, 'חלב לא בשביל חתולים', 720, inv(my + .2, my + .5, lt), { size: 70, font: FONT.body }); }
+  else { headline(ctx, 'מה כן?', 380, 1, { size: 70, font: FONT.body, col: PAL.tang }); headline(ctx, 'מים טריים', 520, inv(wa - .1, wa + .2, lt), { size: 150, font: FONT.poster, col: PAL.sky }); }
   drawCat(ctx, { x: 200, y: 1215, s: 330, tail: t * 4, tailAmp: .5, bob: hop(lt, [wa + .05]) * 44, squash: beat(lt, [my], .7),
     headTilt: lt > wa ? .15 : -.1, face: { eyes: lt > wa ? 'happy' : (lt > my ? 'wide' : 'open'), mouth: lt > wa ? 'grin' : (lt > my ? 'o' : 'smile'), look: [.9, -.1] } });
 } });
@@ -177,7 +185,7 @@ SHOT(4, { cues: L => [[L.find('רטוב'), 'whoosh', .5], [L.find('75'), 'impact
   applyCam(ctx, cam, 1);
   const kp = pop(lt, wt - .15, .5);
   if (kp > 0) { ctx.save(); ctx.translate(710, 840 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 420, 420, { frame: 18, r: 6, rot: .03, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
-  note(ctx, 'אוכל רטוב', 710, 570, 710, 600, inv(wt, wt + .4, lt), { noLine: true, size: 96 });
+  headline(ctx, 'טיפ: אוכל רטוב', 400, inv(wt - .3, wt + .1, lt), { size: 96 });
   // the water line rises inside the frame: a blue band that fills to 75%
   const kf75 = easeOut(inv(n - .05, n + .6, lt));
   if (kf75 > 0) { ctx.save(); ctx.translate(710, 840); ctx.rotate(.03); ctx.globalAlpha = .38; ctx.fillStyle = WATER_DK; ctx.fillRect(-210, 210 - 420 * .75 * kf75, 420, 420 * .75 * kf75); ctx.restore(); }
