@@ -95,20 +95,20 @@ function filmFrame(ctx, k) {   // the "in the movies" beat: a thin film strip bo
 // 0 · HOOK — readable with the sound off: the question in ink, a saucer of milk, a puzzled cat
 SHOT(0, { captions: false, tr: 'whip', cues: L => [[L.find('מיתוס'), 'tick']], draw(ctx, lt, t, L) {
   const my = L.find('מיתוס'), am = L.find('אמת');
-  const cam = angleCam(pushCam(t, lt, { y: 1000, z: 1.02, push: .03, shake: 3 }), lt, [[0, 'wide'], [my - .05, 'face']]);
+  const cam = angleCam(pushCam(t, lt, { y: 1000, z: 1.02, push: .03, shake: 3 }), lt, [[0, 'wide'], [my - .05, 'dutch']]);
   studio(ctx, cam, t);
   applyCam(ctx, cam, 1);
   saucer(ctx, 330, 1170, 1, t);
-  drawCat(ctx, { x: 740, y: 1200, s: 480, tail: t * 2.4, squash: beat(lt, [my, am], .6), bob: hop(lt, [am]) * 26,
+  drawCat(ctx, { x: 740, y: 1200, s: 430, tail: t * 2.4, squash: beat(lt, [my, am], .6), bob: hop(lt, [am]) * 26,
     headTilt: lt > my ? (lt > am ? -.2 : .2) : .05,
     face: { eyes: lt > my ? 'wide' : 'open', look: lt > my ? [0, -.2] : [-.8, .5], mouth: lt > am ? 'o' : 'flat', brow: lt > my ? .6 : .2, blink: (lt > .9 && lt < 1.04) ? 1 : 0 } });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const kb = 1 + .05 * hop(lt, [0.25]);
-  ctx.save(); ctx.translate(540, 450); ctx.scale(kb, kb); text(ctx, 'חתול צריך חלב?', 0, 0, 128, { fill: PAL.ink }); ctx.restore();
+  ctx.save(); ctx.translate(540, 400); ctx.scale(kb, kb); text(ctx, 'חתול צריך חלב?', 0, 0, 128, { fill: PAL.ink }); ctx.restore();
   const km = easeOut(inv(my - .1, my + .25, lt)), ka = easeOut(inv(am - .1, am + .25, lt));
-  ctx.save(); ctx.globalAlpha = Math.max(.35, km); text(ctx, 'מיתוס', 700, 590, 88, { font: FONT.display, fill: PAL.tang }); ctx.restore();
-  text(ctx, 'או', 540, 590, 60, { font: FONT.body, fill: PAL.ink });
-  ctx.save(); ctx.globalAlpha = Math.max(.35, ka); text(ctx, 'אמת', 390, 590, 88, { font: FONT.display, fill: PAL.leaf }); ctx.restore();
+  ctx.save(); ctx.globalAlpha = Math.max(.35, km); text(ctx, 'מיתוס', 700, 535, 88, { font: FONT.display, fill: PAL.tang }); ctx.restore();
+  text(ctx, 'או', 540, 535, 60, { font: FONT.body, fill: PAL.ink });
+  ctx.save(); ctx.globalAlpha = Math.max(.35, ka); text(ctx, 'אמת', 390, 535, 88, { font: FONT.display, fill: PAL.leaf }); ctx.restore();
 } });
 
 // 1 · the premise: "in the movies" — a film strip slides in, the cat laps the saucer like a cliché
@@ -164,17 +164,17 @@ SHOT(3, { cues: L => [[L.find('מיתוס'), 'impact', .9], [L.find('מים') - 
 // 4 · the useful tip: a real can (from the store's shelf, no price), and the number sits on it: 75% water
 SHOT(4, { cues: L => [[L.find('רטוב'), 'whoosh', .5], [L.find('75'), 'impact', .8], [L.find('אחוז') + .5, 'pop']], draw(ctx, lt, t, L) {
   const wt = L.find('רטוב'), n = L.find('75'), dr = L.find('מים') + .35;
-  const cam = angleCam(pushCam(t, lt, { y: 900, z: 1, push: .03 }), lt, [[0, 'wide'], [n - .05, 'close'], [dr - .05, 'wide']]);
+  const cam = angleCam(pushCam(t, lt, { y: 900, z: 1, push: .03 }), lt, [[0, 'dutch'], [wt - .05, 'wide']]);
   studio(ctx, cam, t, { table: 1230 });
   applyCam(ctx, cam, 1);
   const kh = easeOut(inv(.05, .4, lt)); if (kh > 0) { ctx.save(); ctx.globalAlpha = kh; text(ctx, 'טיפ קטן', 540, 330, 54, { font: FONT.body, fill: PAL.ink }); rrect(ctx, 540 - 110 * kh, 370, 220 * kh, 6, 3); fill(ctx, PAL.tang); ctx.restore(); }
   const kp = pop(lt, wt - .15, .5);
-  if (kp > 0) { ctx.save(); ctx.translate(740, 840 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 420, 420, { frame: 18, r: 6, rot: .03, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
-  note(ctx, 'אוכל רטוב', 740, 570, 740, 600, inv(wt, wt + .4, lt), { noLine: true, size: 96 });
+  if (kp > 0) { ctx.save(); ctx.translate(710, 840 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 420, 420, { frame: 18, r: 6, rot: .03, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
+  note(ctx, 'אוכל רטוב', 710, 570, 710, 600, inv(wt, wt + .4, lt), { noLine: true, size: 96 });
   // the water line rises inside the frame: a blue band that fills to 75%
   const kf75 = easeOut(inv(n - .05, n + .6, lt));
-  if (kf75 > 0) { ctx.save(); ctx.translate(740, 840); ctx.rotate(.03); ctx.globalAlpha = .38; ctx.fillStyle = WATER_DK; ctx.fillRect(-210, 210 - 420 * .75 * kf75, 420, 420 * .75 * kf75); ctx.restore(); }
-  bigNumber(ctx, 75, 290, 700, lt, n, { size: 230, count: true, from: 0, countDur: .55, suffix: '%', fill: PAL.sky });
+  if (kf75 > 0) { ctx.save(); ctx.translate(710, 840); ctx.rotate(.03); ctx.globalAlpha = .38; ctx.fillStyle = WATER_DK; ctx.fillRect(-210, 210 - 420 * .75 * kf75, 420, 420 * .75 * kf75); ctx.restore(); }
+  bigNumber(ctx, 75, 280, 700, lt, n, { size: 230, count: true, from: 0, countDur: .55, suffix: '%', fill: PAL.sky });
   note(ctx, 'מים', 290, 860, 500, 900, inv(n + .3, n + .7, lt), { col: PAL.sky, dy: 40, bend: -30, size: 100 });
   drawCat(ctx, { x: 250, y: 1255, s: 300, tail: t * 3, tailAmp: .45, squash: beat(lt, [n], .6), bob: hop(lt, [dr + .05]) * 34,
     pawUp: lt > n && lt < dr ? .7 : 0, pawPoint: .3,
