@@ -130,13 +130,15 @@ function drawCatSide(ctx, o) {
   // bandana at the neck
   poly(ctx, [[26, -58], [40, -36], [22, -40]]); fill(ctx, PAL.leaf);
   // head
-  ctx.save(); ctx.translate(40, -66); ctx.rotate(o.headTilt || 0);
+  const hd = o.headDrop || 0; if (hd) { ctx.beginPath(); ctx.moveTo(22, -60); ctx.quadraticCurveTo(44, -60, 40 + hd * .35, -66 + hd); ctx.lineTo(30 + hd * .2, -56 + hd * .9); ctx.lineTo(18, -40); ctx.closePath(); fill(ctx, CAT.fur); }   // neck when the head goes down (drinking)
+  ctx.save(); ctx.translate(40 + hd * .35, -66 + hd); ctx.rotate(o.headTilt || 0);
   poly(ctx, [[-14, -14], [-10, -38], [2, -20]]); fill(ctx, CAT.fur); poly(ctx, [[-10, -17], [-8, -31], [-1, -20]]); fill(ctx, CAT.inner);
   poly(ctx, [[4, -18], [16, -36], [18, -12]]); fill(ctx, CAT.fur);
   ellipse(ctx, 2, -2, 25, 22); fill(ctx, CAT.fur);
   ellipse(ctx, 18, 6, 11, 8); fill(ctx, CAT.cream);
   poly(ctx, [[24, 0], [29, 0], [27, 4]]); fill(ctx, CAT.nose);
   drawEyes(ctx, f, 0, -4, 6.6, 'cat'); // single visible eye pair collapses to one at x=0
+  if (o.tongue > 0) { ellipse(ctx, 25, 13 + 4 * o.tongue, 4.5, 3 + 4 * o.tongue); fill(ctx, PAL.pink); }   // lapping tongue, 0..1
   for (const k of [0, 1]) line(ctx, 18, 7 + k * 3, 40, 4 + k * 7, 1.2, '#fff');
   ctx.restore();
   ctx.restore();
