@@ -55,15 +55,20 @@ const CHUNKS = (() => {
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .45 ? n.s : c.e + .22; });
   return ch;
 })();
+const EDITORIAL = SERIES_DEF.look === 'editorial';   // quieter, less 'template' look (6.12.2026)
 function drawCaption(ctx, t) {
   if (t >= END_START) return;
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .12), sc = .78 + .22 * backOut(k), size = 94;
+  const k = clamp((t - c.s) / .12), sc = EDITORIAL ? .94 + .06 * easeOut(k) : .78 + .22 * backOut(k), size = EDITORIAL ? 86 : 94;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1338); ctx.scale(sc, sc);
   const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
   let x = total / 2;   // RTL: first word on the right
   c.words.forEach((w, i) => {
     const cx = x - widths[i] / 2;
+    if (EDITORIAL) {   // editorial look: no fat outline, a soft shadow, the key word gets an underline instead of a sticker glow
+      text(ctx, w.t, cx, 0, size, { fill: w.key ? PAL.sun : '#fff', shadow: 'rgba(10,25,18,.75)', blur: 26, sy: 4 });
+      if (w.key) { rrect(ctx, cx - widths[i] / 2, size * .52, widths[i], 10, 5); fill(ctx, PAL.sun); }
+    } else
     text(ctx, w.t, cx, 0, size, { fill: w.key ? PAL.sun : '#fff', sw: 18, stroke: PAL.ink, shadow: 'rgba(0,0,0,.45)', blur: 20, sy: 6 });
     x -= widths[i] + gap;
   });
@@ -71,15 +76,19 @@ function drawCaption(ctx, t) {
 }
 
 // ---------- series badge + status tag ----------
-function drawBadge(ctx, t) {
-  const str = SERIES_DEF.badge || 'הידעתם?', size = 46, w = textW(ctx, str, size) + 64, h = 78;
+function drawBadge(ctx, t, s) {
+  const str = SERIES_DEF.badge || 'הידעתם?';
+  if (EDITORIAL) { const k = easeOut(inv(.3, .8, t)); if (k <= 0) return; const sz = 34, tw = textW(ctx, str, sz, { font: FONT.body });
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; text(ctx, str, 984 - tw / 2, 258, sz, { font: FONT.body, fill: s && s.dark ? PAL.cream : PAL.ink });
+    rrect(ctx, 984 - tw, 284, tw * k, 4, 2); fill(ctx, PAL.tang); ctx.restore(); return; }
+  const size = 46, w = textW(ctx, str, size) + 64, h = 78;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(960 - w / 2, 262); ctx.rotate(-.03);
   ctx.shadowColor = 'rgba(22,38,28,.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
   rrect(ctx, -w / 2, -h / 2, w, h, h / 2); fill(ctx, PAL.tang); ctx.shadowColor = 'transparent';
   text(ctx, str, 0, 3, size, { fill: PAL.paper }); ctx.restore();
 }
 function drawStatus(ctx, t, s) {
-  if (!s || !s.tag || s.idx === 0) return; const i = s.idx, changed = i === 1 || SHOTS[i - 1].tag !== s.tag;
+  if (EDITORIAL || !s || !s.tag || s.idx === 0) return; const i = s.idx, changed = i === 1 || SHOTS[i - 1].tag !== s.tag;
   const k = changed ? backOut(inv(s.start + .15, s.start + .5, t)) : 1; if (k <= 0) return;
   const size = 40, w = textW(ctx, s.tag, size, { font: FONT.body }) + 50, h = 66;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(960 - w / 2, 356); ctx.scale(1, k);
@@ -156,7 +165,7 @@ function composeStory(t, f) {
     out.filter = 'none';
     if (prev && prev.tr === 'flash' && t < s.start + .2) { out.fillStyle = `rgba(255,255,255,${1 - (t - s.start) / .2})`; out.fillRect(0, 0, W, H); }
   }
-  grade(out, f); drawBrand(out, t); drawBadge(out, t); drawStatus(out, t, s); drawCaption(out, t);
+  grade(out, f); drawBrand(out, t); drawBadge(out, t, s); drawStatus(out, t, s); drawCaption(out, t);
 }
 
 // ---------- end card: last scene dims + blurs, logo card springs in, three staggered lines, slow push ----------
