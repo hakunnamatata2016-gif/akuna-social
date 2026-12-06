@@ -28,11 +28,11 @@ function studio(ctx, cam, t, o = {}) {
 function note(ctx, str, x, y, tx, ty, k, o = {}) {
   if (k <= 0) return; const col = o.col || PAL.ink;
   ctx.save(); ctx.globalAlpha = clamp(k * 1.6);
-  text(ctx, str, x, y, o.size || 78, { font: FONT.hand, fill: col, weight: 700 });
+  text(ctx, str, x, y, o.size || 100, { font: FONT.hand, fill: col, weight: 700 });
   const sx = x + (o.dx ?? 0), sy = y + (o.dy ?? 50), mx = (sx + tx) / 2 + (o.bend ?? 60), my = (sy + ty) / 2;
   const e = easeOut(clamp(k)); ctx.beginPath(); ctx.moveTo(sx, sy);
   for (let i = 1; i <= 24; i++) { const u = i / 24 * e, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; ctx.lineTo(a * sx + b * mx + c * tx, a * sy + b * my + c * ty); }
-  stroke(ctx, col, 5);
+  stroke(ctx, col, 6);
   if (e > .98) { const ang = Math.atan2(ty - my, tx - mx); ctx.beginPath(); ctx.moveTo(tx - 22 * Math.cos(ang - .5), ty - 22 * Math.sin(ang - .5)); ctx.lineTo(tx, ty); ctx.lineTo(tx - 22 * Math.cos(ang + .5), ty - 22 * Math.sin(ang + .5)); stroke(ctx, col, 5); }
   ctx.restore();
 }
@@ -73,7 +73,7 @@ SHOT(1, { cues: L => [[L.find('מריח'), 'tick'], [L.find('מסתכל'), 'pop'
   studio(ctx, cam, t, { table: 1150 });
   applyCam(ctx, cam, 1);
   sweetTreat(ctx, 760, 1095, 1, -.05);
-  note(ctx, 'חטיף רגיל. סוכר.', 780, 760, 770, 1020, inv(sn - .1, sn + .5, lt), { bend: -70 });
+  note(ctx, 'חטיף רגיל. סוכר.', 760, 780, 760, 1020, inv(sn - .1, sn + .5, lt), { bend: -70 });
   if (lt < leave) {
     const sniff = Math.sin(lt * 22) * (lt > sn ? 3 : 0), looking = lt > lk;
     drawCat(ctx, { x: 360, y: 1160, s: 640, tail: t * 2.2, bob: hop(lt, [lk]) * 22, headTilt: looking ? -.08 : kf(lt, [[0, 0], [sn, .14]]) + sniff * .004,
@@ -94,7 +94,7 @@ SHOT(2, { but: true, dark: true, cues: L => [[L.find('מתוק'), 'impact', .8],
   if (kw > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(kw, kw); text(ctx, 'מתוק', 0, 0, 300, { font: FONT.poster, fill: PAL.cream }); ctx.restore(); }
   const ks = easeOut(inv(al - .05, al + .25, lt)); if (ks > 0) line(ctx, 300, 560, lerp(300, 790, ks), lerp(560, 470, ks), 22, PAL.tang);
   const km = pop(lt, m - .1); if (km > 0) { ctx.save(); ctx.translate(820, 930); ctx.scale(km, km); steak(ctx, 0, 0, 1.0, -.15); ctx.restore(); }
-  note(ctx, 'בשר!', 860, 760, 830, 870, inv(m, m + .4, lt), { col: PAL.sun, dy: 46, bend: 40 });
+  note(ctx, 'בשר!', 860, 740, 830, 860, inv(m, m + .4, lt), { col: PAL.sun, dy: 56, bend: 40, size: 120 });
   drawCat(ctx, { x: 400, y: 1240, s: 450, tail: t * 1.6, squash: beat(lt, [sw, al, m], .6), bob: hop(lt, [m + .05]) * 30,
     headTilt: lt > m ? .12 : -.06, pawUp: kf(lt, [[m - .1, 0], [m + .25, .8, backOut]]), pawPoint: .4,
     face: { eyes: lt > m ? 'happy' : (lt > al ? 'wide' : 'open'), look: lt > m ? [.8, -.3] : [-.7, -.3], mouth: lt > m ? 'grin' : 'flat', brow: lt < m ? .6 : 0 } });
@@ -122,8 +122,8 @@ SHOT(4, { cues: L => [[L.find('טאורין'), 'impact', .7], [L.find('ללב'),
   applyCam(ctx, cam, 1);
   const kh = easeOut(inv(.05, .4, lt)); if (kh > 0) { ctx.save(); ctx.globalAlpha = kh; text(ctx, 'טיפ קטן', 540, 400, 54, { font: FONT.body, fill: PAL.ink }); rrect(ctx, 540 - 110 * kh, 440, 220 * kh, 6, 3); fill(ctx, PAL.tang); ctx.restore(); }
   const kt = pop(lt, ta - .1, .5); if (kt > 0) { ctx.save(); ctx.translate(540, 600); ctx.scale(kt, kt); text(ctx, 'טאורין', 0, 0, 250, { font: FONT.poster, fill: PAL.forest }); ctx.restore(); }
-  const kl = pop(lt, he - .1); lineHeart(ctx, 260, 860, kl * (1 + .05 * Math.sin(lt * 9)), PAL.tang); if (kl > 0) text(ctx, 'לב', 260, 960, 66, { font: FONT.hand, fill: PAL.ink });
-  const ke = pop(lt, ey - .1); lineEye(ctx, 820, 860, ke, PAL.leaf); if (ke > 0) text(ctx, 'עיניים', 820, 960, 66, { font: FONT.hand, fill: PAL.ink });
+  const kl = pop(lt, he - .1); lineHeart(ctx, 260, 860, kl * (1 + .05 * Math.sin(lt * 9)), PAL.tang); if (kl > 0) text(ctx, 'לב', 260, 970, 92, { font: FONT.hand, fill: PAL.ink });
+  const ke = pop(lt, ey - .1); lineEye(ctx, 820, 860, ke, PAL.leaf); if (ke > 0) text(ctx, 'עיניים', 820, 970, 92, { font: FONT.hand, fill: PAL.ink });
   drawCat(ctx, { x: 540, y: 1250, s: 330, tail: t * 3, tailAmp: .45, squash: beat(lt, [ta, he], .6), bob: hop(lt, [ey + .05]) * 34,
     headTilt: lt > he ? Math.sin(lt * 3) * .1 : 0, pawUp: lt > ta && lt < he ? .7 : 0, pawPoint: .3,
     face: { eyes: lt > ey ? 'wide' : (lt > ta ? 'open' : 'half'), mouth: lt > ey ? 'grin' : (lt > ta ? 'o' : 'smile'), look: lt > he ? [.6, -.6] : [0, -.5], brow: lt > ta && lt < he ? .5 : 0 } });
