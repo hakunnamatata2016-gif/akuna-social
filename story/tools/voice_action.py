@@ -48,8 +48,11 @@ def tts(text, voice, style):
         for attempt in range(4):
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=300)
             if r.status_code == 429: time.sleep(20 * (attempt + 1)); continue
-            if r.status_code == 400 and "systemInstruction" in body and "system" in r.text.lower():
-                body.pop("systemInstruction"); continue
+            if r.status_code == 400 and "systemInstruction" in body and ("system" in r.text.lower() or "instruction" in r.text.lower()):
+                # newer TTS models reject a developer/system instruction: put the style inline, as Google's TTS docs do
+                body.pop("systemInstruction")
+                body["contents"][0]["parts"][0]["text"] = f"{style}\n\n{text}"
+                print(f"  {model}: style moved inline (no system instruction support)"); continue
             break
         if r.status_code != 200:
             last = f"{model}: HTTP {r.status_code} {r.text[:300]}"; print("  skip", last); continue
