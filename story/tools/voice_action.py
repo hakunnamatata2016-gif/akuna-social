@@ -51,7 +51,8 @@ def tts(text, voice, style):
             if r.status_code == 400 and "systemInstruction" in body and ("system" in r.text.lower() or "instruction" in r.text.lower()):
                 # newer TTS models reject a developer/system instruction: put the style inline, as Google's TTS docs do
                 body.pop("systemInstruction")
-                body["contents"][0]["parts"][0]["text"] = f"{style}\n\n{text}"
+                # keep it to one short directive: gemini-3.8 read a long inline style aloud (6.12.2026)
+                body["contents"][0]["parts"][0]["text"] = f"Say excitedly, fast and smiling, like a fun Hebrew TikTok narrator: {text}"
                 print(f"  {model}: style moved inline (no system instruction support)"); continue
             break
         if r.status_code != 200:
