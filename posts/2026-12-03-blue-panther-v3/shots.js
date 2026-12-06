@@ -85,8 +85,8 @@ SHOT(1, { cues: L => [[L.find('מריח'), 'tick'], [L.find('מסתכל'), 'pop'
 } });
 
 // 2 · the twist (dark beat): cats can't taste sweet. At all. They want meat.
-SHOT(2, { but: true, dark: true, cues: L => [[L.find('מתוק'), 'impact', .8], [L.find('בכלל'), 'tick'], [L.find('בשר'), 'pop']], draw(ctx, lt, t, L) {
-  const sw = L.find('מתוק'), al = L.find('בכלל'), m = L.find('בשר');
+SHOT(2, { but: true, dark: true, cues: L => [[L.find('מתוק'), 'impact', .8], [L.find('מתוק') + .5, 'tick'], [L.find('בשר'), 'pop']], draw(ctx, lt, t, L) {
+  const sw = L.find('מתוק'), al = L.find('מתוק') + .5, m = L.find('בשר');
   const cam = angleCam(pushCam(t, lt, { y: 960, z: 1.03, push: .02, shake: 2 }), lt, [[0, 'dutch'], [m - .05, 'wide']]);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAL.forest; ctx.fillRect(0, 0, W, H);
   applyCam(ctx, cam, 1);
