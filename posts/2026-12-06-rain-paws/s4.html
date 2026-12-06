@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css">
+<link rel="stylesheet" href="common.css">
+<style>
+.canvas{background:var(--paper)}
+.kicker{color:var(--tang)}
+.count{color:rgba(22,38,28,.45)}
+h2{position:absolute;top:160px;right:80px;left:80px;font-size:128px;line-height:1;color:var(--forest)}
+h2 em{color:var(--tang)}
+.body{position:absolute;top:470px;right:84px;width:880px;color:var(--ink);font-size:46px}
+.body b{color:var(--leaf)}
+.ctas{position:absolute;top:700px;right:84px;z-index:6}
+.cta{font-size:54px}
+.visit{position:absolute;top:860px;right:90px;font:500 36px/1.45 var(--body);color:var(--ink);z-index:6}
+.visit b{color:var(--forest);font-weight:700}
+.stamp{position:absolute;left:96px;top:862px;width:260px;height:260px;font:700 38px/1.05 var(--display);text-align:center;color:var(--forest);z-index:6}
+.stamp .num{display:block;font:700 120px/.85 var(--poster)}
+.art{left:0;bottom:150px;width:1080px;height:330px}
+.strip{border-top:4px dashed rgba(22,38,28,.18)}
+.strip::before{display:none}
+</style></head>
+<body><div class="canvas grain">
+  <div class="super" data-art data-overlap-ok style="--c:rgba(232,100,30,.05);width:1400px;left:-700px;top:-260px;transform:rotate(10deg)"></div>
+  <div class="kicker"><i></i>החורף רק התחיל</div>
+  <div class="count">4/4</div>
+  <h2 class="fit" style="height:270px">צריכים משהו <em>לחורף</em> של הכלב?</h2>
+  <div class="body">מגבת, שמפו לכפות או מעיל? <b>ספרו לנו איזה כלב יש לכם,</b> ונגיד מה מתאים מהמדף.</div>
+  <div class="ctas"><div class="cta"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>וואטסאפ <span class="phone">052-5284448</span></div></div>
+  <div class="visit"><b>או קפצו: ויצמן 24, נתניה</b><br>א׳–ה׳ <span class="num">9:00–20:00</span> · ו׳ <span class="num">9:00–15:00</span></div>
+  <div class="sticker stamp"><div><span class="num">15</span>שנה<br>בנתניה</div></div>
+
+  <svg class="art" data-art data-overlap-ok viewBox="0 0 1080 330" aria-hidden="true">
+    <!-- a row of dry, happy paw prints leading to the door -->
+    <g fill="#E9D2AE">
+      <g transform="translate(150 280) rotate(-90)"><ellipse rx="22" ry="18"/><circle cx="-20" cy="-24" r="8"/><circle cx="0" cy="-31" r="8"/><circle cx="20" cy="-24" r="8"/></g>
+      <g transform="translate(240 250) rotate(-80)"><ellipse rx="22" ry="18"/><circle cx="-20" cy="-24" r="8"/><circle cx="0" cy="-31" r="8"/><circle cx="20" cy="-24" r="8"/></g>
+      <g transform="translate(330 282) rotate(-95)"><ellipse rx="22" ry="18"/><circle cx="-20" cy="-24" r="8"/><circle cx="0" cy="-31" r="8"/><circle cx="20" cy="-24" r="8"/></g>
+      <g transform="translate(420 252) rotate(-85)"><ellipse rx="22" ry="18"/><circle cx="-20" cy="-24" r="8"/><circle cx="0" cy="-31" r="8"/><circle cx="20" cy="-24" r="8"/></g>
+      <g transform="translate(510 284) rotate(-90)"><ellipse rx="22" ry="18"/><circle cx="-20" cy="-24" r="8"/><circle cx="0" cy="-31" r="8"/><circle cx="20" cy="-24" r="8"/></g>
+    </g>
+    <g transform="translate(800 225) scale(.95)">
+      <!-- head -->
+      <circle cx="-10" cy="-30" r="100" fill="#EC6519"/>
+      <!-- ears (big, floppy) -->
+      <path d="M-95 -80 C -150 -60, -150 40, -110 70 C -85 40, -80 -20, -70 -70 Z" fill="#C94D0C"/>
+      <path d="M75 -80 C 130 -60, 130 40, 90 70 C 65 40, 60 -20, 50 -70 Z" fill="#C94D0C"/>
+      <!-- muzzle -->
+      <ellipse cx="-10" cy="10" rx="58" ry="44" fill="#FFF6E9"/>
+      <ellipse cx="-10" cy="-12" rx="20" ry="14" fill="#16261C"/>
+      <path d="M-40 18 C -25 34, 5 34, 20 18" stroke="#16261C" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-14 28 C -14 58, 14 58, 14 30 Z" fill="#E0566B"/>
+      <!-- happy closed eyes -->
+      <path d="M-62 -52 C -52 -66, -36 -66, -26 -52" stroke="#16261C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M6 -52 C 16 -66, 32 -66, 42 -52" stroke="#16261C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- bandana with the heart -->
+      <path d="M-95 40 C -40 70, 30 70, 80 40 L 20 115 Z" fill="#078B45"/>
+    </g>
+  </svg>
+
+  <div class="strip">
+    <img class="lockup" src="../../brand/lockup-h.png" alt="אקונה מטטה">
+    <div class="where"><b>a-matata.co.il</b><br>משלוח חינם מעל <span class="num">250</span> ₪</div>
+  </div>
+</div></body></html>

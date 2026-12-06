@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css">
+<link rel="stylesheet" href="common.css">
+<style>
+.canvas{background:var(--forest)}
+.kicker{color:var(--sun)}
+.count{color:rgba(255,246,233,.6)}
+.num-big{bottom:200px;left:70px;color:var(--sun);font-size:520px}
+h2{position:absolute;top:160px;right:80px;left:80px;font-size:130px;line-height:1;color:var(--cream-ink)}
+h2 em{color:var(--sun)}
+.body{position:absolute;top:330px;right:84px;width:900px;color:var(--cream-ink)}
+.body b{color:var(--sun)}
+.art{right:-10px;bottom:150px;width:740px;height:860px}
+.body{font-size:46px}
+</style></head>
+<body><div class="canvas grain">
+  <div class="super" data-art data-overlap-ok style="--c:rgba(255,255,255,.05);width:1300px;right:-640px;top:640px;transform:rotate(-14deg)"></div>
+  <div class="kicker"><i></i>אחרי טיול בגשם</div>
+  <div class="count">2/4</div>
+  <div class="num-big num" data-overlap-ok>1</div>
+  <h2 class="fit" style="height:140px">גם <em>בין</em> הכריות.</h2>
+  <div class="body">שם נשארים מים ובוץ, ועור לח מתגרה ומגרד.<br><b>מגבת על כל כף,</b> ואז אצבע בין הכריות.</div>
+
+  <svg class="art" data-art data-overlap-ok viewBox="0 0 620 720" aria-hidden="true">
+    <!-- towel corner under the paw -->
+    <path d="M40 560 L600 470 L620 720 L20 720 Z" fill="#FFC83D"/>
+    <g fill="#E8641E"><path d="M30 610 L606 518 L609 548 L28 640 Z"/><path d="M26 660 L611 566 L613 584 L25 680 Z"/></g>
+    <g stroke="#FFC83D" stroke-width="6" stroke-linecap="round"><path d="M40 560 l-14 -22"/><path d="M110 549 l-12 -22"/><path d="M180 538 l-12 -22"/><path d="M250 527 l-12 -22"/><path d="M320 516 l-12 -22"/><path d="M390 505 l-12 -22"/><path d="M460 494 l-12 -22"/><path d="M530 483 l-12 -22"/></g>
+    <!-- paw seen from below: fur ring + pads -->
+    <g transform="translate(320 300) rotate(-8)">
+      <ellipse cx="0" cy="40" rx="230" ry="240" fill="#EC6519"/>
+      <ellipse cx="0" cy="40" rx="230" ry="240" fill="none" stroke="#C94D0C" stroke-width="8"/>
+      <!-- main pad -->
+      <path d="M-110 120 C -120 40, -50 0, 0 0 C 50 0, 120 40, 110 120 C 100 175, 40 175, 0 160 C -40 175, -100 175, -110 120 Z" fill="#3A2418"/>
+      <!-- toe pads -->
+      <ellipse cx="-150" cy="-40" rx="46" ry="58" fill="#3A2418" transform="rotate(-24 -150 -40)"/>
+      <ellipse cx="-60" cy="-120" rx="46" ry="60" fill="#3A2418" transform="rotate(-8 -60 -120)"/>
+      <ellipse cx="60" cy="-120" rx="46" ry="60" fill="#3A2418" transform="rotate(8 60 -120)"/>
+      <ellipse cx="150" cy="-40" rx="46" ry="58" fill="#3A2418" transform="rotate(24 150 -40)"/>
+      <!-- the problem zone: mud + water between toes -->
+      <g fill="#8A5129"><circle cx="-105" cy="-78" r="14"/><circle cx="0" cy="-118" r="13"/><circle cx="105" cy="-78" r="14"/><circle cx="-92" cy="-58" r="8"/><circle cx="12" cy="-92" r="8"/></g>
+      <g fill="#7FD3F5"><path d="M-112 -40 c 8 13, 11 19, 0 22 c -11 -3, -8 -9, 0 -22z"/><path d="M110 -42 c 8 13, 11 19, 0 22 c -11 -3, -8 -9, 0 -22z"/><path d="M-4 -78 c 8 13, 11 19, 0 22 c -11 -3, -8 -9, 0 -22z"/></g>
+      <!-- highlight circle around the gap -->
+      <circle cx="0" cy="-100" r="74" fill="none" stroke="#FFC83D" stroke-width="8" stroke-dasharray="18 14"/>
+    </g>
+  </svg>
+
+  <div class="strip">
+    <img class="lockup" src="../../brand/lockup-h.png" alt="אקונה מטטה">
+    <div class="where"><b>ויצמן 24, נתניה</b><br><span class="phone">052-5284448</span> · a-matata.co.il</div>
+  </div>
+</div></body></html>

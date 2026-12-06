@@ -1,0 +1,14 @@
+/* 2026-12-06 · carousel "rain paws" — shared pieces for the 4 slides + story */
+.kicker{position:absolute;top:86px;right:84px;font:700 34px/1 var(--body);display:flex;align-items:center;gap:14px;z-index:5}
+.kicker i{display:block;width:46px;height:4px;border-radius:4px;background:currentColor}
+.count{position:absolute;top:80px;left:84px;font:700 40px/1 var(--poster);letter-spacing:1px;z-index:5;direction:ltr}
+.num-big{position:absolute;font:700 440px/.8 var(--poster);z-index:1}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-1px;text-wrap:balance;z-index:5}
+h1 em,h2 em{font-style:normal}
+.body{font:500 40px/1.38 var(--body);z-index:5}
+.body b{font-weight:700}
+.hand{font:700 96px/1 var(--hand);z-index:5}
+.art{position:absolute;z-index:2}
+.super{z-index:0}
+.swipe{position:absolute;left:84px;bottom:196px;font:700 30px/1 var(--body);display:flex;align-items:center;gap:12px;z-index:5}
+.swipe svg{width:46px;height:24px}

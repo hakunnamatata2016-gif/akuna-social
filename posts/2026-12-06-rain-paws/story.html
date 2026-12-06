@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--w:1080px;--h:1920px}
+.canvas{background:var(--kraft)}
+.kicker{top:240px;right:90px;color:var(--leaf);font-size:40px}
+h1{position:absolute;top:310px;right:86px;left:86px;font-size:160px;line-height:.98;color:var(--forest)}
+h1 em{color:var(--tang)}
+.hand{position:absolute;top:660px;right:96px;color:var(--ink);transform:rotate(-3deg);font-size:104px}
+.art{left:0;top:780px;width:1080px;height:640px}
+.tip{position:absolute;top:1430px;right:90px;left:90px;text-align:center;font:500 42px/1.3 var(--body);color:var(--ink);z-index:6}
+.tip b{color:var(--forest)}
+.ctas{position:absolute;top:1520px;left:0;right:0;display:flex;justify-content:center;z-index:6}
+.cta{font-size:52px;padding:26px 48px}
+.strip{height:270px;align-items:flex-start;padding-top:44px}
+</style></head>
+<body><div class="canvas grain">
+  <div class="super" data-art data-overlap-ok style="--c:rgba(120,70,20,.05);width:1700px;left:-860px;top:-200px;transform:rotate(12deg)"></div>
+  <div class="kicker"><i></i>חורף בנתניה · כלבים</div>
+  <h1 class="fit" style="height:330px">ניגבתם לו <em>כפות.</em></h1>
+  <div class="hand">את השאר הוא ניגב בספה.</div>
+  <svg class="art" data-art style="bottom:auto" data-overlap-ok viewBox="0 0 1080 640" aria-hidden="true">
+    <!-- rain streaks, top-left -->
+    <g stroke="#1A9FD9" stroke-width="6" stroke-linecap="round" opacity=".6">
+      <path d="M90 40 l-14 40"/><path d="M170 10 l-14 40"/><path d="M250 60 l-14 40"/><path d="M60 140 l-14 40"/><path d="M140 120 l-14 40"/><path d="M330 20 l-14 40"/>
+    </g>
+    <!-- floor shadow -->
+    <ellipse cx="560" cy="612" rx="470" ry="26" fill="rgba(0,0,0,.22)"/>
+    <!-- sofa back -->
+    <rect x="110" y="250" width="900" height="250" rx="70" fill="#0A4D2C"/>
+    <rect x="140" y="275" width="410" height="200" rx="44" fill="#0E5E37"/>
+    <rect x="570" y="275" width="410" height="200" rx="44" fill="#0E5E37"/>
+    <!-- seat -->
+    <rect x="90" y="440" width="940" height="130" rx="40" fill="#0A4D2C"/>
+    <rect x="120" y="430" width="440" height="80" rx="30" fill="#127042"/>
+    <rect x="560" y="430" width="440" height="80" rx="30" fill="#127042"/>
+    <!-- arms -->
+    <rect x="50" y="360" width="120" height="210" rx="56" fill="#08402A"/>
+    <rect x="950" y="360" width="120" height="210" rx="56" fill="#08402A"/>
+    <!-- legs -->
+    <rect x="150" y="566" width="30" height="40" rx="8" fill="#6B3E1F"/><rect x="930" y="566" width="30" height="40" rx="8" fill="#6B3E1F"/>
+
+    <!-- muddy paw prints walking across the seat and up the back cushion -->
+    <g fill="#6B3E1F" opacity=".92">
+      <g transform="translate(250 470) rotate(-80)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+      <g transform="translate(330 452) rotate(-70)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+      <g transform="translate(410 476) rotate(-85)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+      <g transform="translate(490 450) rotate(-75)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+      <g transform="translate(330 360) rotate(-40)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+      <g transform="translate(250 330) rotate(-30)"><ellipse rx="20" ry="16"/><circle cx="-18" cy="-22" r="7"/><circle cx="0" cy="-28" r="7"/><circle cx="18" cy="-22" r="7"/></g>
+    </g>
+
+    <!-- the dog: sitting on the right cushion, very pleased with himself -->
+    <g transform="translate(790 300)">
+      <!-- body -->
+      <ellipse cx="0" cy="120" rx="125" ry="105" fill="#EC6519"/>
+      <ellipse cx="-10" cy="140" rx="70" ry="62" fill="#FFF6E9"/>
+      <!-- front legs + muddy socks -->
+      <rect x="-70" y="150" width="46" height="90" rx="22" fill="#EC6519"/>
+      <rect x="20" y="150" width="46" height="90" rx="22" fill="#EC6519"/>
+      <rect x="-70" y="200" width="46" height="40" rx="18" fill="#6B3E1F"/>
+      <rect x="20" y="200" width="46" height="40" rx="18" fill="#6B3E1F"/>
+      <!-- tail, wagging (motion arcs) -->
+      <path d="M115 110 C 170 80, 180 30, 160 0" stroke="#EC6519" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <g stroke="#C94D0C" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8">
+        <path d="M195 -10 C 215 15, 215 45, 200 70"/><path d="M225 -25 C 250 10, 250 55, 230 85"/>
+      </g>
+      <!-- head -->
+      <circle cx="-10" cy="-30" r="100" fill="#EC6519"/>
+      <!-- ears (big, floppy) -->
+      <path d="M-95 -80 C -150 -60, -150 40, -110 70 C -85 40, -80 -20, -70 -70 Z" fill="#C94D0C"/>
+      <path d="M75 -80 C 130 -60, 130 40, 90 70 C 65 40, 60 -20, 50 -70 Z" fill="#C94D0C"/>
+      <!-- muzzle -->
+      <ellipse cx="-10" cy="10" rx="58" ry="44" fill="#FFF6E9"/>
+      <ellipse cx="-10" cy="-12" rx="20" ry="14" fill="#16261C"/>
+      <path d="M-40 18 C -25 34, 5 34, 20 18" stroke="#16261C" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-14 28 C -14 58, 14 58, 14 30 Z" fill="#E0566B"/>
+      <!-- happy closed eyes -->
+      <path d="M-62 -52 C -52 -66, -36 -66, -26 -52" stroke="#16261C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M6 -52 C 16 -66, 32 -66, 42 -52" stroke="#16261C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- bandana with the heart -->
+      <path d="M-95 40 C -40 70, 30 70, 80 40 L 20 115 Z" fill="#078B45"/>
+      <!-- drops flying off -->
+      <g fill="#1A9FD9">
+        <path d="M-150 -120 c 10 16, 14 24, 0 28 c -14 -4, -10 -12, 0 -28z"/>
+        <path d="M120 -150 c 10 16, 14 24, 0 28 c -14 -4, -10 -12, 0 -28z"/>
+        <path d="M-190 -40 c 8 13, 11 19, 0 22 c -11 -3, -8 -9, 0 -22z"/>
+        <path d="M165 -70 c 8 13, 11 19, 0 22 c -11 -3, -8 -9, 0 -22z"/>
+      </g>
+    </g>
+  </svg>
+  <div class="tip">הטיפ: <b>מגבת גם בין הכריות,</b> ואז הבטן.</div>
+  <div class="ctas"><div class="cta"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>וואטסאפ <span class="phone">052-5284448</span></div></div>
+  <div class="strip">
+    <img class="lockup" src="../../brand/lockup-h.png" alt="אקונה מטטה">
+    <div class="where"><b>ויצמן 24, נתניה</b><br>a-matata.co.il</div>
+  </div>
+</div></body></html>
