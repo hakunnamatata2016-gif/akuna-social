@@ -160,7 +160,6 @@ SHOT(1, { cues: L => [[L.find('ראשונה'), 'impact', .7], [L.find('מתוק'
   mistakeNo(ctx, 1, inv(-.05, .2, lt), { y: 380 });
   headline(ctx, 'לא מרגיש מתוק', 530, inv(sw - .2, sw + .2, lt), { size: 116 });
   const ko = inv(oil - .1, oil + .5, lt); if (ko > 0) for (let i = 0; i < 4; i++) { const R = rng(i + 51), ph = clamp(ko * 1.4 - R() * .4); ctx.save(); ctx.translate(660 + i * 50, 1100 + ph * 70); ctx.scale(.5, .5); ctx.beginPath(); ctx.moveTo(0, -40); ctx.bezierCurveTo(24, -10, 30, 8, 30, 20); ctx.arc(0, 20, 30, 0, Math.PI); ctx.bezierCurveTo(-30, 8, -24, -10, 0, -40); fill(ctx, '#F2C14E'); ctx.restore(); }
-  note(ctx, 'רק שמן', 840, 1000, 760, 1090, inv(oil, oil + .4, lt), { col: PAL.tang, size: 80, bend: -40 });
   const kz = pop(lt, sw - .05, .4);
   if (kz > 0) { ctx.save(); ctx.translate(760, 820); ctx.scale(kz, kz); ctx.rotate(.06); text(ctx, 'מתוק', 70, 0, 64, { font: FONT.body, fill: PAL.ink }); text(ctx, '0', -70, 6, 150, { font: FONT.poster, fill: PAL.tang, dir: 'ltr' }); ctx.restore(); }
 } });
@@ -176,7 +175,7 @@ SHOT(2, { cues: L => [[L.find('שנייה'), 'impact', .7], [L.find('לביבו�
   plate(ctx, 360, 1180, 1);
   if (kl > 0) { latke(ctx, 340, 1160, .95 * kl, -.04); latke(ctx, 390, 1130, .9 * kl, .05); latke(ctx, 355, 1100, .85 * kl, -.02); }
   const ro = easeOut(inv(bz - .1, bz + .5, lt));
-  if (lt > bz - .1) onion(ctx, lerp(320, 190, ro), 1180, .8, -ro * 1.4);
+  if (lt > bz - .1) onion(ctx, lerp(320, 235, ro), 1180, .8, -ro * 1.4);
   const back = lt > tx;
   drawCat(ctx, { x: back ? 790 : 750, y: 1200, s: 400, flip: true, tail: t * 3, bob: hop(lt, [tx + .02], .45) * 30, squash: beat(lt, [r2, tx], .7),
     headTilt: back ? -.18 : .14, pawUp: back ? .9 : 0, pawPoint: -.4,
@@ -218,9 +217,9 @@ SHOT(4, { cues: L => [[L.find('במקום'), 'whoosh', .6], [L.find('פטה'), '
   applyCam(ctx, cam, 1);
   const kp = pop(lt, pt - .2, .5);
   if (kp > 0) { ctx.save(); ctx.translate(640, 870 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 540, 540, { frame: 20, r: 6, rot: .015, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
-  if (lt > cel - .2) dreidel(ctx, 960, 1230, .7 * pop(lt, cel - .2, .4), t);
+  if (lt > cel - .2) dreidel(ctx, 905, 1230, .7 * pop(lt, cel - .2, .4), t);
   const party = lt > cel;
-  drawCat(ctx, { x: 190, y: 1240, s: 300, tail: t * 4, tailAmp: .55, bob: hop(lt, [pt + .05, cel + .05]) * 50, squash: beat(lt, [pt, cel], .6),
+  drawCat(ctx, { x: 215, y: 1240, s: 300, tail: t * 4, tailAmp: .55, bob: hop(lt, [pt + .05, cel + .05]) * 50, squash: beat(lt, [pt, cel], .6),
     pawUp: lt > pt && !party ? .8 : (party ? .5 + .4 * Math.abs(Math.sin(lt * 6)) : 0), pawPoint: .4, headTilt: party ? .12 * Math.sin(lt * 5) : .06,
     face: { eyes: party ? 'happy' : (lt > pt ? 'wide' : 'open'), mouth: party ? 'grin' : (lt > pt ? 'o' : 'smile'), look: [.8, -.3], blush: party } });
   if (party) for (let i = 0; i < 5; i++) { const R = rng(i + 31), ph = (lt * 1.2 + R()) % 1; ctx.globalAlpha = 1 - ph; sparkle(ctx, 180 + R() * 280, 900 - ph * 200, 18 + R() * 12, 1); ctx.globalAlpha = 1; }
@@ -240,7 +239,7 @@ SHOT(5, { tr: 'cut', cues: L => [[L.find('נתראה'), 'whoosh', .6], [L.find('
   if (kl > 0) { ctx.save(); ctx.translate(540, 560); ctx.scale(kl, kl); text(ctx, 'אקונה מטטה', 0, 0, 128, { fill: PAL.forest }); ctx.restore(); }
   const kh = easeOut(inv(hc - .1, hc + .3, lt)); if (kh > 0) { ctx.save(); ctx.globalAlpha = kh; text(ctx, 'חנות החיות', 540, 420, 64, { font: FONT.body, fill: PAL.tang }); ctx.restore(); }
   const ka = easeOut(inv(st - .1, st + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'ויצמן 24', 540, 690, 64, { font: FONT.body, fill: PAL.ink }); ctx.restore(); }
-  const dropY = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) { mapPin(ctx, 370, 712 + dropY, .55, PAL.tang); }
+  const dropY = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) { mapPin(ctx, 705, 712 + dropY, .55, PAL.tang); }
   drawCat(ctx, { x: 250, y: 1240, s: 330, tail: t * 3.5, tailAmp: .5, bob: hop(lt, [kp + .05, nt + .05]) * 60, squash: beat(lt, [at, nt], .6),
     pawUp: lt > at && lt < nt ? .9 : 0, pawPoint: .5, headTilt: Math.sin(lt * 3) * .08,
     face: { eyes: lt > nt ? 'happy' : 'open', mouth: 'grin', look: [.8, -.4] } });
