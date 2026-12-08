@@ -135,7 +135,7 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.1, 'tick', .6], [L.find('�
     face: { eyes: lt > sf ? 'wide' : 'open', look: [.9, .4], mouth: lt > sf ? 'o' : 'smile', brow: lt > sf ? .5 : 0 } });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const kb = 1 + .05 * hop(lt, [sf]);
-  ctx.save(); ctx.translate(540, 320); text(ctx, '3 טעויות בחנוכה', 0, 0, 60, { font: FONT.body, fill: PAL.forest }); ctx.restore();
+  ctx.save(); ctx.translate(540, 336); text(ctx, '3 טעויות בחנוכה', 0, 0, 56, { font: FONT.body, fill: PAL.forest }); ctx.restore();
   ctx.save(); ctx.translate(540, 420); text(ctx, 'גם החתול שלכם', 0, 0, 104, { fill: PAL.ink }); ctx.restore();
   ctx.save(); ctx.translate(540, 550); ctx.scale(kb, kb); text(ctx, 'טועם סופגנייה?', 0, 0, 124, { fill: PAL.tang }); ctx.restore();
   const kx = inv(sf + .05, sf + .25, lt);
@@ -175,7 +175,7 @@ SHOT(2, { cues: L => [[L.find('שנייה'), 'impact', .7], [L.find('לביבו�
   plate(ctx, 360, 1180, 1);
   if (kl > 0) { latke(ctx, 340, 1160, .95 * kl, -.04); latke(ctx, 390, 1130, .9 * kl, .05); latke(ctx, 355, 1100, .85 * kl, -.02); }
   const ro = easeOut(inv(bz - .1, bz + .5, lt));
-  if (lt > bz - .1) onion(ctx, lerp(320, 235, ro), 1180, .8, -ro * 1.4);
+  if (lt > bz - .1) onion(ctx, lerp(330, 265, ro), 1180, .8, -ro * 1.4);
   const back = lt > tx;
   drawCat(ctx, { x: back ? 790 : 750, y: 1200, s: 400, flip: true, tail: t * 3, bob: hop(lt, [tx + .02], .45) * 30, squash: beat(lt, [r2, tx], .7),
     headTilt: back ? -.18 : .14, pawUp: back ? .9 : 0, pawPoint: -.4,
