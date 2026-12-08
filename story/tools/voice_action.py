@@ -105,6 +105,7 @@ def align(script, heard, dur):
             lo = next((j for j in range(i - 1, -1, -1) if start[j] is not None), None); hi = next((j for j in range(i + 1, len(S)) if start[j] is not None), None)
             if lo is not None and hi is not None: start[i] = start[lo] + (start[hi] - start[lo]) * (i - lo) / (hi - lo)
             elif lo is not None: start[i] = start[lo] + .3
+            elif hi is not None: start[i] = max(0.0, start[hi] - .35 * (hi - i))   # unheard first word: just before the next heard one
             else: start[i] = 0.0
     for i in range(1, len(start)): start[i] = max(start[i], start[i - 1] + .02)
     out = []
@@ -136,6 +137,9 @@ def main():
         vo = os.path.join(AUD, "vo.wav")
         if not os.path.exists(vo): raise RuntimeError("no audio/vo.wav to align")
         heard = transcribe(vo); dur = wav_dur(vo)
+        # 2026-12-08: when the model reads the English style directive aloud, Whisper may transcribe it in Latin letters.
+        # Drop those words so they never match a script word, and the preamble cut below lands on the first Hebrew word.
+        heard = [h for h in heard if not re.search("[A-Za-z]", h["w"])]
         words, matched = align(script, heard, dur)
         # the newer TTS models sometimes read the (English) style directive aloud before the script.
         # Whisper runs in Hebrew and skips it, so the first script word starts late: cut everything before it.
