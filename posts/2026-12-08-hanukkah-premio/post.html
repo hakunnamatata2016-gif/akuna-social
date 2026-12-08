@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css">
+<style>
+/* TEMPLATE: product — the real product photo, staged like a shop-window display.
+   Catalog photos have white backgrounds: mix-blend-mode:multiply drops the white onto the sun disc,
+   so the product looks cut out without any AI background removal.
+   Price comes ONLY from the product page, checked today. */
+.canvas{background:var(--paper)}
+.disc{position:absolute;width:820px;height:820px;border-radius:50%;background:var(--sun);left:-150px;top:330px}
+.disc::after{content:"";position:absolute;inset:40px;border-radius:50%;border:4px dashed rgba(22,38,28,.18)}
+.shot{position:absolute;left:20px;top:390px;width:560px;height:680px;object-fit:contain;mix-blend-mode:multiply;
+  filter:contrast(1.04) saturate(1.06)}
+.floor{position:absolute;left:90px;top:1050px;width:480px;height:34px;border-radius:50%;background:rgba(0,0,0,.16);filter:blur(6px)}
+.kicker{position:absolute;top:86px;right:84px;font:700 34px/1 var(--body);color:var(--leaf);display:flex;align-items:center;gap:14px}
+.kicker i{display:block;width:46px;height:4px;background:var(--leaf);border-radius:4px}
+h1{position:absolute;top:146px;right:80px;width:900px;font:700 112px/1 var(--display);color:var(--forest);text-wrap:balance}
+h1 em{font-style:normal;color:var(--tang)}
+.what{position:absolute;top:400px;right:84px;width:470px;font:500 36px/1.35 var(--body);color:var(--ink)}
+.what b{display:block;font-weight:700;color:var(--forest)}
+/* shelf tag with a punched hole and string */
+.tag{position:absolute;right:64px;top:650px;width:480px;padding:34px 36px 30px;background:var(--forest);color:var(--cream-ink);
+  border-radius:22px 22px 22px 90px;transform:rotate(4deg);box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
+.tag::before{content:"";position:absolute;top:28px;left:34px;width:30px;height:30px;border-radius:50%;background:var(--paper)}
+.tag small{display:block;font:500 30px/1 var(--body);opacity:.85}
+.tag .price{display:block;font:700 170px/.9 var(--poster);margin-top:10px}
+.tag .price span{font-size:.5em;margin-inline-start:8px}
+.joke{position:absolute;right:96px;top:1000px;width:420px;font:700 84px/.95 var(--hand);color:var(--tang);transform:rotate(-3deg)}
+
+.tag ol{list-style:none;margin:14px 0 0;padding:0;font:500 32px/1.3 var(--body)}
+.tag li{display:flex;gap:14px;align-items:baseline;margin-top:12px}
+.tag li .n{font:700 44px/1 var(--display);color:var(--sun);min-width:28px}
+.tag li b{color:var(--sun);font-weight:700}
+.tag small{font:700 34px/1 var(--display)!important;opacity:1!important;color:var(--sun)}
+.joke{top:1075px!important;width:520px!important}
+.disc{width:700px!important;height:700px!important;left:-130px!important;top:430px!important}
+.shot{width:470px!important;height:470px!important;left:40px!important;top:540px!important}
+.floor{left:80px!important;top:1000px!important;width:420px!important}
+.menorah{position:absolute;left:80px;top:70px;width:210px}
+</style></head>
+<body><div class="canvas grain">
+  <div class="disc" data-art data-overlap-ok></div>
+  <div class="floor"></div>
+  <img class="shot" data-art src="media/food.jpg" alt="">
+  <svg class="menorah" data-art viewBox="0 0 300 200" aria-hidden="true">
+ <g fill="#C9A24A"><rect x="140" y="60" width="20" height="120" rx="6"/><rect x="100" y="176" width="100" height="16" rx="8"/><rect x="10" y="86" width="280" height="12" rx="6"/><rect x="132" y="52" width="36" height="14" rx="5"/></g>
+ <g fill="#FFF4EA" stroke="#C9A24A" stroke-width="2"><rect x="14" y="58" width="12" height="28" rx="3"/><rect x="46" y="58" width="12" height="28" rx="3"/><rect x="78" y="58" width="12" height="28" rx="3"/><rect x="110" y="58" width="12" height="28" rx="3"/><rect x="178" y="58" width="12" height="28" rx="3"/><rect x="210" y="58" width="12" height="28" rx="3"/><rect x="242" y="58" width="12" height="28" rx="3"/><rect x="274" y="58" width="12" height="28" rx="3"/><rect x="144" y="24" width="12" height="28" rx="3"/></g>
+ <g fill="#FFC83D"><path d="M152 36 q7 10 0 18 q-7 -8 0 -18z"/><path d="M184 36 q7 10 0 18 q-7 -8 0 -18z"/><path d="M216 36 q7 10 0 18 q-7 -8 0 -18z"/><path d="M248 36 q7 10 0 18 q-7 -8 0 -18z"/><path d="M280 36 q7 10 0 18 q-7 -8 0 -18z"/><path d="M150 2 q7 10 0 18 q-7 -8 0 -18z"/></g>
+</svg>
+  <div class="kicker"><i></i>חנוכה · חתולים</div>
+  <h1>סופגנייה לכם.<br><em>פטה</em> לו.</h1>
+  <div class="what"><b>פרמיו סופר גולד</b>פטה עוף וקינואה לחתול בוגר<br><span style="white-space:nowrap"><span class="num">85</span> גרם, מהמדף שלנו</span></div>
+  <div class="tag"><small>3 טעויות של חנוכה</small><ol>
+    <li><span class="n num">1</span><span>סופגנייה? <b>לא מרגיש מתוק</b></span></li>
+    <li><span class="n num">2</span><span>לביבות? הבצל <b>רעיל</b> לו</span></li>
+    <li><span class="n num">3</span><span>נרות? <b>רחוק מקפיצה</b></span></li></ol></div>
+  <div class="joke">גם הוא חוגג.</div>
+  <div class="strip">
+    <img class="lockup" src="../../brand/lockup-h.png" alt="אקונה מטטה">
+    <div class="where"><b>ויצמן 24, נתניה</b><br><span class="phone">052-5284448</span> · a-matata.co.il</div>
+  </div>
+</div></body></html>
