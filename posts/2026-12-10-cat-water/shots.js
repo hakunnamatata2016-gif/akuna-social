@@ -197,7 +197,7 @@ SHOT(4, { cues: L => [[L.find('פטה'), 'whoosh', .6], [L.find('פרמיו'), '
   studio(ctx, cam, t, { table: 1220 });
   applyCam(ctx, cam, 1);
   const kp = pop(lt, pt - .15, .5);
-  if (kp > 0) { ctx.save(); ctx.translate(600, 860 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 560, 560, { frame: 20, r: 6, rot: .015, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
+  if (kp > 0) { ctx.save(); ctx.translate(655, 835 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.food, 0, 0, 520, 520, { frame: 20, r: 6, rot: .015, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
   // the water bowl slides out of frame on "קערה"
   const out = easeIn(inv(kr - .1, kr + .5, lt));
   if (out < 1) waterBowl(ctx, 900 + out * 500, 1250, .55, t);
