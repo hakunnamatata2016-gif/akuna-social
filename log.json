@@ -75,5 +75,23 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6036360886097102007",
   "slug": "2026-12-06-rain-paws",
   "stats": {}
+ },
+ {
+  "date": "2026-12-10",
+  "pillar": "store-ad",
+  "kind": "store-ad",
+  "concept": "פרסומת לחנות",
+  "format": "number-graph",
+  "hook_id": "question",
+  "animal": "cat",
+  "template": "story/editorial",
+  "bg": "paper/sand/dark-forest",
+  "hook": "החתול שלכם כמעט לא שותה?",
+  "product_url": "https://www.a-matata.co.il/items/9685283-premio-super-gold-chicken-quinoa-pate-adult-85g (בלי מחיר, האתר לא נגיש בריצה)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4023902370368342313",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-6084018758116095814",
+  "slug": "2026-12-10-cat-water",
+  "blind_review": "6/5/7/6 → 5/6/7/6, פורסם לבקשת לירון",
+  "stats": {}
  }
 ]
