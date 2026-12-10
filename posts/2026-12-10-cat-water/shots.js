@@ -127,19 +127,20 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.1, 'tick', .6], [L.find('�
   waterBowl(ctx, 720, 1190, 1.05, t);
   // Matata turns his head away from the bowl on "שותה", unimpressed
   const snub = lt > sh;
-  drawCat(ctx, { x: 330, y: 1200, s: 470, tail: t * 2, tailAmp: .3, bob: hop(lt, [sh]) * 34, squash: beat(lt, [sh], .6),
-    headTilt: snub ? -.2 : .1 + .04 * Math.sin(lt * 4),
+  if (!snub) for (let k = 0; k < 3; k++) { const p = ((lt * 1.6) + k / 3) % 1; ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.moveTo(560 + p * 60, 1000 - p * 80 - k * 16); ctx.quadraticCurveTo(590 + p * 60, 980 - p * 80, 610 + p * 70, 1000 - p * 100); stroke(ctx, 'rgba(22,38,28,.4)', 6); ctx.globalAlpha = 1; }
+  drawCat(ctx, { x: 340, y: 1210, s: 430, tail: t * (snub ? 4 : 2), tailAmp: snub ? .5 : .3, bob: hop(lt, [sh]) * 40, squash: beat(lt, [sh], .7),
+    headTilt: snub ? -.24 : .22 + .03 * Math.sin(lt * 22),
     face: { eyes: snub ? 'half' : 'open', look: snub ? [-.9, -.5] : [.9, .4], mouth: snub ? 'smug' : 'flat', brow: snub ? .3 : 0 } });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const kb = 1 + .05 * hop(lt, [sh]);
-  ctx.save(); ctx.translate(540, 410); text(ctx, 'החתול שלכם', 0, 0, 104, { fill: PAL.ink }); ctx.restore();
-  ctx.save(); ctx.translate(540, 545); ctx.scale(kb, kb); text(ctx, 'כמעט לא שותה?', 0, 0, 124, { fill: PAL.tang }); ctx.restore();
+  ctx.save(); ctx.translate(540, 370); text(ctx, 'החתול שלכם', 0, 0, 104, { fill: PAL.ink }); ctx.restore();
+  ctx.save(); ctx.translate(540, 505); ctx.scale(kb, kb); text(ctx, 'כמעט לא שותה?', 0, 0, 128, { fill: PAL.tang }); ctx.restore();
   note(ctx, 'הקערה מלאה מהבוקר', 790, 860, 740, 1070, inv(.5, 1.1, lt), { size: 70, col: PAL.forest, bend: -60 });
 } });
 
 // 1 · the desert: the wall dissolves into dunes and a low sun; Matata squints in the heat. "מים? מהטרף."
-SHOT(1, { tr: 'whip', cues: L => [[L.find('בגנים'), 'pop'], [L.find('מדבר') - .1, 'whoosh', .6], [L.find('מדבר'), 'impact', .7], [L.find('מהטרף'), 'tick']], draw(ctx, lt, t, L) {
-  const gn = L.find('בגנים'), md = L.find('מדבר'), tr = L.find('מהטרף');
+SHOT(1, { tr: 'whip', cues: L => [[L.find('בשביתה'), 'boing', .6], [L.find('מדבר') - .1, 'whoosh', .6], [L.find('מדבר'), 'impact', .7], [L.find('מהטרף'), 'tick']], draw(ctx, lt, t, L) {
+  const gn = L.find('בשביתה'), md = L.find('מדבר'), tr = L.find('מהטרף');
   const cam = angleCam(pushCam(t, lt, { y: 980, z: 1.02, push: .03 }), lt, [[0, 'wide'], [md - .05, 'low'], [tr - .05, 'dutch']]);
   desert(ctx, cam, t);
   applyCam(ctx, cam, 1);
@@ -147,11 +148,9 @@ SHOT(1, { tr: 'whip', cues: L => [[L.find('בגנים'), 'pop'], [L.find('מדב
   for (let i = 0; i < 3; i++) { const p = ((lt * .8) + i / 3) % 1; ctx.globalAlpha = (1 - p) * .5; ctx.beginPath(); ctx.moveTo(620 + i * 90, 1100 - p * 160); ctx.bezierCurveTo(640 + i * 90, 1080 - p * 160, 600 + i * 90, 1060 - p * 160, 620 + i * 90, 1040 - p * 160); stroke(ctx, '#E39B4B', 5); ctx.globalAlpha = 1; }
   const hot = lt > md;
   drawCat(ctx, { x: 420, y: 1230, s: 420, tail: t * 2.5, tailAmp: .35, bob: hop(lt, [gn, md]) * 32, squash: beat(lt, [gn, md], .6),
-    headTilt: hot ? .14 : -.06, pawUp: lt > tr ? .7 : 0, pawPoint: .6,
+    headTilt: hot ? .14 : (lt > gn - .2 ? .18 * Math.sin(lt * 14) : -.06), pawUp: lt > tr ? .7 : 0, pawPoint: .6,
     face: { eyes: hot ? 'half' : 'wide', look: [.6, -.5], mouth: lt > tr ? 'grin' : (hot ? 'o' : 'smile'), brow: hot ? .4 : .2 } });
-  headline(ctx, 'אבות אבותיו', 400, inv(gn - .1, gn + .3, lt), { size: 72, font: FONT.body, col: PAL.forest });
-  headline(ctx, 'חיו במדבר', 520, inv(md - .2, md + .2, lt), { size: 128 });
-  note(ctx, 'מים? מהטרף.', 760, 760, 0, 0, inv(tr - .1, tr + .3, lt), { noLine: true, size: 80, col: PAL.tang });
+  headline(ctx, 'חיו במדבר', 460, inv(md - .2, md + .2, lt), { size: 128 });
 } });
 
 // 2 · dry food: a kibble bowl, a measuring glass fills to a 10% sliver; Matata peers in, unconvinced
@@ -168,7 +167,6 @@ SHOT(2, { tr: 'whip', cues: L => [[L.find('יבש'), 'pop'], [L.find('10%') - .0
     face: { eyes: lt > ten ? 'half' : 'open', look: [.8, -.6], mouth: lt > ten ? 'flat' : 'smile', brow: lt > ten ? .5 : 0 } });
   headline(ctx, 'אוכל יבש', 420, inv(yb - .2, yb + .2, lt), { size: 120 });
   pct(ctx, 10, 760, 560, inv(ten - .05, ten + .3, lt), { col: PAL.tang });
-  note(ctx, 'מים', 520, 700, 0, 0, inv(ten + .2, ten + .6, lt), { noLine: true, size: 72, col: PAL.forest });
 } });
 
 // 3 · THE BUT (dark beat): lights down, the glass surges to 75%; Matata's eyes go wide
@@ -183,9 +181,9 @@ SHOT(3, { but: true, dark: true, cues: L => [[L.find('אבל'), 'impact', .6], [
   const k = lerp(.1, .75, elastic(clamp(inv(sv - .35, sv + .35, lt))));
   gauge(ctx, 720, 1180, 260, 600, k, t, { bg: 'rgba(255,255,255,.12)', rim: 'rgba(255,255,255,.55)', tick: 'rgba(255,255,255,.4)' });
   const wow = lt > sv;
-  drawCat(ctx, { x: 300, y: 1240, s: 330, tail: t * (wow ? 5 : 2), tailAmp: wow ? .6 : .3, bob: hop(lt, [ab, sv + .02], .5) * 44, squash: beat(lt, [ab, sv], .7),
+  drawCat(ctx, { x: 300, y: 1240, s: 330, tail: t * (wow ? 5 : 2), tailAmp: wow ? .6 : .3, bob: hop(lt, [ab, L.find('ביחד')], .5) * 22, squash: beat(lt, [ab, sv], .5),
     headTilt: wow ? .1 : -.08,
-    face: { eyes: wow ? 'wide' : 'open', look: [.9, -.4], mouth: wow ? 'o' : 'flat', brow: wow ? .7 : .2 } });
+    face: { eyes: lt > L.find('ביחד') ? 'happy' : (wow ? 'wide' : 'open'), look: [.9, -.4], mouth: lt > L.find('ביחד') ? 'grin' : (wow ? 'o' : 'flat'), brow: wow ? .7 : .2 } });
   headline(ctx, 'פטה רטוב', 420, inv(rt - .2, rt + .2, lt), { size: 124, col: PAL.cream });
   pct(ctx, 75, 720, 620, inv(sv - .05, sv + .3, lt), { col: PAL.sun, size: 1.1 });
 } });
@@ -202,7 +200,7 @@ SHOT(4, { cues: L => [[L.find('פטה'), 'whoosh', .6], [L.find('פרמיו'), '
   const out = easeIn(inv(kr - .1, kr + .5, lt));
   if (out < 1) waterBowl(ctx, 900 + out * 500, 1250, .55, t);
   const yum = lt > sh;
-  drawCat(ctx, { x: 215, y: 1240, s: 300, tail: t * 4, tailAmp: .55, bob: hop(lt, [pr + .05, kr + .05]) * 50, squash: beat(lt, [pr, kr], .6),
+  drawCat(ctx, { x: 255, y: 1240, s: 290, tail: t * 4, tailAmp: .55, bob: hop(lt, [pr + .05, kr + .05]) * 50, squash: beat(lt, [pr, kr], .6),
     pawUp: lt > pr && lt < kr ? .8 : 0, pawPoint: .5, headTilt: yum ? .12 * Math.sin(lt * 5) : .06,
     face: { eyes: yum ? 'happy' : (lt > pr ? 'wide' : 'open'), mouth: yum ? 'grin' : (lt > pr ? 'o' : 'smile'), look: [.8, -.3], blush: yum } });
   if (lt > kr) for (let i = 0; i < 5; i++) { const R = rng(i + 31), ph = (lt * 1.2 + R()) % 1; ctx.globalAlpha = 1 - ph; sparkle(ctx, 160 + R() * 260, 920 - ph * 200, 18 + R() * 12, 1); ctx.globalAlpha = 1; }
@@ -220,7 +218,6 @@ SHOT(5, { tr: 'cut', cues: L => [[L.find('מחכים'), 'whoosh', .6], [L.find('
   waterBowl(ctx, 930, 1250, .42, t);
   const kl = pop(lt, at - .3, .5);
   if (kl > 0) { ctx.save(); ctx.translate(540, 560); ctx.scale(kl, kl); text(ctx, 'אקונה מטטה', 0, 0, 128, { fill: PAL.forest }); ctx.restore(); }
-  const kh = easeOut(inv(hc - .1, hc + .3, lt)); if (kh > 0) { ctx.save(); ctx.globalAlpha = kh; text(ctx, 'חנות החיות', 540, 420, 64, { font: FONT.body, fill: PAL.tang }); ctx.restore(); }
   const ka = easeOut(inv(st - .1, st + .3, lt)); if (ka > 0) { ctx.save(); ctx.globalAlpha = ka; text(ctx, 'ויצמן 24, נתניה', 520, 690, 64, { font: FONT.body, fill: PAL.ink }); ctx.restore(); }
   const dropY = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) { mapPin(ctx, 800, 712 + dropY, .5, PAL.tang); }
   drawCat(ctx, { x: 250, y: 1240, s: 330, tail: t * 3.5, tailAmp: .5, bob: hop(lt, [kp + .05, nt + .05]) * 60, squash: beat(lt, [at, nt], .6),
@@ -228,4 +225,4 @@ SHOT(5, { tr: 'cut', cues: L => [[L.find('מחכים'), 'whoosh', .6], [L.find('
     face: { eyes: lt > nt ? 'happy' : 'open', mouth: 'grin', look: [.8, -.4] } });
 } });
 
-END({ bridge: 'הקערה יכולה לנוח.', lines: ['מזון רטוב ויבש לחתולים', '15 שנה בנתניה'] });
+END({ bridge: 'שלחו למי שיש לו חתול כזה', lines: ['מזון רטוב ויבש לחתולים', '15 שנה בנתניה'] });
