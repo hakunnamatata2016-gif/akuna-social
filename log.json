@@ -93,5 +93,21 @@
   "slug": "2026-12-10-cat-water",
   "blind_review": "6/5/7/6 → 5/6/7/6, פורסם לבקשת לירון",
   "stats": {}
+ },
+ {
+  "date": "2026-12-13",
+  "pillar": "product",
+  "kind": "product",
+  "concept": null,
+  "format": "label-teardown",
+  "hook_id": 10,
+  "animal": "dog",
+  "template": "product (label pins, new)",
+  "bg": "kraft",
+  "hook": "הכלב רגיש בבטן? תקראו את השק.",
+  "product_url": "https://www.a-matata.co.il/items/9024314 (בלי מחיר, האתר לא נגיש בריצה)",
+  "planner_url": "",
+  "slug": "2026-12-13-monge-label",
+  "stats": {}
  }
 ]
