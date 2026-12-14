@@ -1,0 +1,10 @@
+.coupon{position:absolute;display:flex;align-items:center;gap:22px;border:5px dashed currentColor;border-radius:26px;padding:18px 34px}
+.coupon .lbl{font:700 34px/1.1 var(--body)}
+.coupon .code{font:700 78px/1 var(--display);letter-spacing:1px;direction:ltr;unicode-bidi:isolate}
+.scissors{position:absolute;font-size:40px}
+.bags{position:absolute}
+.bags img{position:absolute;filter:drop-shadow(0 26px 22px rgba(0,0,0,.35))}
+.foot{position:absolute;inset-inline:0;bottom:0;height:150px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:20}
+.foot img{height:92px}
+.foot .w{font:500 36px/1.25 var(--body);color:var(--ink);text-align:left}
+.foot .w b{color:var(--leaf);font-weight:700}

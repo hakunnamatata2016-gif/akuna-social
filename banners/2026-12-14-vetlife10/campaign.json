@@ -1,0 +1,15 @@
+{
+  "campaign": "vetlife10",
+  "offer_pct": "10%",
+  "code": "Vetlife10",
+  "kicker": "קוד קופון לאתר",
+  "headline": "על כל וט לייף",
+  "sub": "מזון רפואי של Farmina לכלבים ולחתולים",
+  "how": "מזינים את הקוד בקופה באתר",
+  "local": "משלוח חינם מעל 250 ₪",
+  "site": "a-matata.co.il",
+  "cta": "לקנייה באתר",
+  "link": "https://www.a-matata.co.il/search?q=vetlife",
+  "end_date": null,
+  "products": ["img/renal.png", "img/joint.png", "img/struvite.png"]
+}

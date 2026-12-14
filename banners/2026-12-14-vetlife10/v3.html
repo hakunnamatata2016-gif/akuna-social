@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css"><style>
+.canvas{background:var(--paper)}
+/* left product panel */
+.panel{position:absolute;left:0;top:0;width:450px;height:1210px;background:var(--leaf);overflow:hidden}
+.panel .super{z-index:0}
+.shelfbox{position:absolute;left:0;top:0;width:450px;height:1040px;overflow:hidden;z-index:2}
+.floor{position:absolute;left:0;width:450px;top:1040px;height:170px;background:#076E37;z-index:3;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 -24px 30px -14px rgba(0,0,0,.35) inset}
+.floor .tag{position:absolute;top:44px;right:44px;background:var(--paper);color:var(--ink);font:500 36px/1 var(--body);padding:16px 26px;border-radius:6px;box-shadow:0 6px 12px rgba(0,0,0,.18)}
+.floor .tag b{font-weight:700;color:var(--leaf);direction:ltr;unicode-bidi:isolate}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(rgba(0,0,0,.22),transparent)}
+.bag{position:absolute;z-index:2}
+.shadow{position:absolute;z-index:1;border-radius:50%;background:rgba(0,0,0,.38);filter:blur(10px)}
+/* right type column */
+.col{position:absolute;right:80px;width:500px;top:0;height:1200px}
+.eyebrow{position:absolute;top:96px;right:0;font:700 36px/1 var(--body);color:var(--tang);letter-spacing:.5px}
+.rule{position:absolute;top:150px;right:0;width:500px;height:3px;background:var(--ink);opacity:.85}
+.pct{position:absolute;top:170px;right:-6px;display:flex;align-items:flex-start;direction:ltr;color:var(--forest)}
+.pct .n{font:700 470px/.86 var(--poster);letter-spacing:-6px}
+.pct .p{font:700 200px/1 var(--poster);margin-top:34px;margin-left:6px;color:var(--leaf)}
+.h{position:absolute;top:595px;right:0;font:700 92px/1.02 var(--display);color:var(--ink)}
+.h span{color:var(--leaf)}
+/* coupon ticket */
+.ticket{position:absolute;top:820px;right:0;width:500px;height:200px;background:var(--sun);border-radius:18px;
+  -webkit-mask:radial-gradient(circle 26px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::before{content:"";position:absolute;inset:16px 40px;border:3px dashed rgba(22,38,28,.45);border-radius:10px}
+.ticket .l{position:absolute;top:38px;right:0;left:0;text-align:center;font:500 36px/1 var(--body);color:var(--ink)}
+.ticket .c{position:absolute;top:88px;right:0;left:0;text-align:center;font:700 84px/1 var(--display);color:var(--forest);direction:ltr;letter-spacing:1px}
+.terms{position:absolute;top:1060px;right:0;width:500px;font:500 36px/1.4 var(--body);color:var(--ink)}
+.terms b{font-weight:700;color:var(--leaf)}
+/* footer */
+.foot{position:absolute;left:0;right:0;bottom:0;height:140px;display:flex;align-items:center;justify-content:space-between;padding:0 80px;background:var(--paper)}
+.foot::before{content:"";position:absolute;top:0;right:80px;left:80px;height:2px;background:rgba(22,38,28,.18)}
+.foot img{height:86px}
+.foot .w{font:700 36px/1 var(--body);color:var(--forest);direction:ltr}
+</style></head><body><div class="canvas grain">
+<div class="panel">
+  <div class="super" style="--c:rgba(255,255,255,.08);width:1100px;left:-420px;top:60px;transform:rotate(-8deg)"></div>
+  <div class="shelfbox">
+    <img class="bag" src="img/renal.png" style="left:62px;bottom:-22px;height:425px;transform:rotate(-3deg);transform-origin:bottom center">
+    <img class="bag" src="img/joint.png" style="left:142px;bottom:-26px;height:505px;z-index:4">
+  </div>
+  <div class="floor"><div class="tag">מזון רפואי <b>Farmina</b></div></div>
+</div>
+<div class="col">
+  <div class="eyebrow">קוד קופון · רק באתר</div>
+  <div class="rule"></div>
+  <div class="pct"><span class="n">10</span><span class="p">%</span></div>
+  <div class="h">על כל מוצרי<br><span>וט לייף</span></div>
+  <div class="ticket"><div class="l">מזינים בקופה את הקוד</div><div class="c">Vetlife10</div></div>
+  <div class="terms">כל הסוגים, כל הגדלים.<br><b>משלוח חינם מעל <span class="price">250 ₪</span></b></div>
+</div>
+<div class="foot"><img src="../../brand/lockup-h.png" alt="אקונה מטטה"><div class="w">a-matata.co.il</div></div>
+</div></body></html>
