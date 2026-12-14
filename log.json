@@ -110,5 +110,21 @@
   "slug": "2026-12-13-monge-label",
   "stats": {},
   "time": "21:00"
+ },
+ {
+  "date": "2026-12-14",
+  "pillar": "deal",
+  "kind": "coupon",
+  "concept": "קוד קופון",
+  "format": "split-panel shelf + ticket",
+  "hook_id": "number",
+  "animal": "dog",
+  "template": "banners/vetlife10 v3 (new)",
+  "bg": "paper/leaf",
+  "hook": "הכלב על וט לייף? יש לכם עכשיו 10% הנחה.",
+  "product_url": "https://www.a-matata.co.il/search?q=vetlife",
+  "slug": "2026-12-14-vetlife10",
+  "time": "19:30",
+  "stats": {}
  }
 ]

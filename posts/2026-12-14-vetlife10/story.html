@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css"><style>:root{--w:1080px;--h:1920px}
+.canvas{background:var(--paper)}
+/* left product panel */
+.panel{position:absolute;left:0;top:0;width:450px;height:1920px;background:var(--leaf);overflow:hidden}
+.panel .super{z-index:0}
+.shelfbox{position:absolute;left:0;top:0;width:450px;height:1240px;overflow:hidden;z-index:2}
+.floor{position:absolute;left:0;width:450px;top:1240px;height:680px;background:#076E37;z-index:3;box-shadow:0 -2px 0 rgba(255,255,255,.18),0 -24px 30px -14px rgba(0,0,0,.35) inset}
+.floor .tag{position:absolute;top:44px;right:44px;background:var(--paper);color:var(--ink);font:500 36px/1 var(--body);padding:16px 26px;border-radius:6px;box-shadow:0 6px 12px rgba(0,0,0,.18)}
+.floor .tag b{font-weight:700;color:var(--leaf);direction:ltr;unicode-bidi:isolate}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(rgba(0,0,0,.22),transparent)}
+.bag{position:absolute;z-index:2}
+.shadow{position:absolute;z-index:1;border-radius:50%;background:rgba(0,0,0,.38);filter:blur(10px)}
+/* right type column */
+.col{position:absolute;right:80px;width:500px;top:0;height:1450px}
+.eyebrow{position:absolute;top:250px;right:0;font:700 36px/1 var(--body);color:var(--tang);letter-spacing:.5px}
+.rule{position:absolute;top:304px;right:0;width:500px;height:3px;background:var(--ink);opacity:.85}
+.pct{position:absolute;top:330px;right:-6px;display:flex;align-items:flex-start;direction:ltr;color:var(--forest)}
+.pct .n{font:700 470px/.86 var(--poster);letter-spacing:-6px}
+.pct .p{font:700 200px/1 var(--poster);margin-top:34px;margin-left:6px;color:var(--leaf)}
+.h{position:absolute;top:755px;right:0;font:700 92px/1.02 var(--display);color:var(--ink)}
+.h span{color:var(--leaf)}
+/* coupon ticket */
+.ticket{position:absolute;top:985px;right:0;width:500px;height:200px;background:var(--sun);border-radius:18px;
+  -webkit-mask:radial-gradient(circle 26px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::before{content:"";position:absolute;inset:16px 40px;border:3px dashed rgba(22,38,28,.45);border-radius:10px}
+.ticket .l{position:absolute;top:38px;right:0;left:0;text-align:center;font:500 36px/1 var(--body);color:var(--ink)}
+.ticket .c{position:absolute;top:88px;right:0;left:0;text-align:center;font:700 84px/1 var(--display);color:var(--forest);direction:ltr;letter-spacing:1px}
+.terms{position:absolute;top:1215px;right:0;width:500px;font:500 36px/1.4 var(--body);color:var(--ink)}
+.terms b{font-weight:700;color:var(--leaf)}
+.wa{position:absolute;top:1320px;right:0;width:500px;height:100px;border-radius:50px;background:var(--leaf);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font:700 36px/1 var(--body);box-shadow:0 14px 26px -12px rgba(7,139,69,.7)}
+.below{position:absolute;left:450px;right:0;top:1640px;bottom:0;background:var(--paper)}
+/* footer */
+.foot{position:absolute;left:450px;right:0;top:1460px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0;background:var(--paper)}
+.foot::before{content:"";position:absolute;top:0;right:80px;left:50px;height:2px;background:rgba(22,38,28,.18)}
+.foot img{height:86px}
+.foot .w{font:700 36px/1 var(--body);color:var(--forest);direction:ltr}
+</style></head><body><div class="canvas grain">
+<div class="panel">
+  <div class="super" style="--c:rgba(255,255,255,.08);width:1100px;left:-420px;top:60px;transform:rotate(-8deg)"></div>
+  <div class="shelfbox">
+    <img class="bag" src="img/renal.png" style="left:58px;bottom:-22px;height:440px;transform:rotate(-3deg);transform-origin:bottom center">
+    <img class="bag" src="img/joint.png" style="left:138px;bottom:-26px;height:530px;z-index:4">
+  </div>
+  <div class="floor"><div class="tag">מזון רפואי <b>Farmina</b></div></div>
+</div>
+<div class="col">
+  <div class="eyebrow">חדש באתר · קוד קופון</div>
+  <div class="rule"></div>
+  <div class="pct"><span class="n">10</span><span class="p">%</span></div>
+  <div class="h">על כל מוצרי<br><span>וט לייף</span></div>
+  <div class="ticket"><div class="l">מזינים בקופה את הקוד</div><div class="c">Vetlife10</div></div>
+  <div class="terms"><b>משלוח חינם מעל <span class="price">250 ₪</span></b></div>
+  <a class="wa"><svg viewBox="0 0 32 32" width="44" height="44"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm6.4 17.6c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.2-4.1-.9-3.4-1.4-5.6-4.9-5.8-5.1-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4.9-.4h.7c.2 0 .5 0 .8.6l1.1 2.6c.1.2.1.5 0 .7l-.5.7-.5.6c-.2.2-.3.4-.1.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.2.8-.1l1.1-1.3c.3-.4.5-.3.8-.2l2.5 1.2c.4.2.6.3.7.4.1.2.1.9-.2 1.7z"/></svg><span>וואטסאפ <span class="phone">052-5284448</span></span></a>
+</div>
+<div class="below"></div>
+<div class="foot"><img src="../../brand/lockup-h.png" alt="אקונה מטטה"><div class="w">a-matata.co.il</div></div>
+</div></body></html>
