@@ -154,13 +154,36 @@
   "bg": "paper/kraft + dark-forest",
   "hook": "איך הוא שומע את השקית?",
   "product_url": "Blue Panther טונה וטאורין (תמונת CDN photos/21004755; האתר לא נגיש, בלי מחיר)",
-  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=89634601260302858",
-  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=8858541243370328060",
+  "planner_url": "",
+  "story_planner_url": "",
   "slug": "2026-12-15-cat-ears",
   "time": "20:00",
   "blind_review": [
    "4/6/7/5",
    "3/6/6/4"
+  ],
+  "stats": {},
+  "status": "replaced before publishing by 2026-12-15-premio-pillows (Liron: 3D, other product, adult voice)"
+ },
+ {
+  "date": "2026-12-15",
+  "pillar": "story-reel (3D)",
+  "kind": "problem",
+  "concept": "בעיה ← פתרון",
+  "format": "3D open-loop story",
+  "hook_id": 3,
+  "animal": "cat",
+  "template": "story/ + R3 3D",
+  "bg": "cyclorama beige + dark-forest",
+  "hook": "החתול הכי בררן בבית... פתאום מבקש עוד?",
+  "product_url": "https://www.a-matata.co.il/items/9024256-premio-pillows-cat-treats-beef-60g (12 ₪, מבצע 2 ב־20 ₪, נבדק 15.12)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=89634601260302858",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=8858541243370328060",
+  "slug": "2026-12-15-premio-pillows",
+  "time": "20:00",
+  "voice": "Sulafat",
+  "blind_review": [
+   "4/5/7/4/4 (v1)"
   ],
   "stats": {}
  }
