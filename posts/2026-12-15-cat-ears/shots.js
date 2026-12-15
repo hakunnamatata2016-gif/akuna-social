@@ -186,7 +186,7 @@ SHOT(4, { cues: L => [[L.find('בלו') - .1, 'whoosh', .6], [L.find('פנתר')
   if (kp > 0) { ctx.save(); ctx.translate(320, 720 + (1 - kp) * 80); ctx.scale(.9 + .1 * kp, .9 + .1 * kp); photo(ctx, IMG.treat, 0, 0, 380, 380, { frame: 20, r: 6, rot: -.03, lt, push: .02, frameCol: '#FFFFFF' }); ctx.restore(); }
   // where the stick is: near the carrier on "ליד", inside on "בפנים"
   const sNear = easeOut(inv(ld - .25, ld + .1, lt)), sIn = easeInOut(inv(bf - .3, bf + .05, lt));
-  const go = easeInOut(inv(bf + .2, kl - .1, lt));
+  const go = easeInOut(inv(bf - .1, bf + .7, lt));
   carrier(ctx, 690, 1230, .9, { open: 1, inside: c => {
     if (sIn > 0) stick(c, lerp(-300, 0, sIn), -60, 1, .1);
     if (go > .55) drawCat(c, { x: 0, y: -10, s: 210, tail: t * 4, tailAmp: .5, bob: hop(lt, [kl]) * 20, face: { eyes: 'happy', mouth: 'grin', look: [0, 0], blush: true } });
@@ -198,7 +198,7 @@ SHOT(4, { cues: L => [[L.find('בלו') - .1, 'whoosh', .6], [L.find('פנתר')
       headTilt: lt > ld ? .14 : .05 * Math.sin(lt * 4), earL: lt > ld ? -.2 : 0, earR: lt > ld ? .2 : 0,
       face: { eyes: lt > bf ? 'wide' : (lt > ld ? 'happy' : 'open'), look: [-.9, .3], mouth: lt > ld ? 'grin' : 'smile', blush: lt > ld } });
   }
-  note(ctx, 'קודם ליד', 450, 1110, 0, 0, inv(ld - .1, ld + .4, lt), { noLine: true, size: 56, col: PAL.forest });
+  note(ctx, 'קודם ליד', 470, 1090, 0, 0, inv(ld - .1, ld + .4, lt), { noLine: true, size: 74, col: PAL.forest });
   note(ctx, 'אחר כך בפנים', 760, 790, 0, 0, inv(bf - .1, bf + .4, lt), { noLine: true, size: 66, col: PAL.tang });
   if (lt > kl) for (let i = 0; i < 5; i++) { const R = rng(i + 21), ph = (lt * 1.2 + R()) % 1; ctx.globalAlpha = 1 - ph; sparkle(ctx, 620 + R() * 300, 880 - ph * 180, 16 + R() * 12, 1); ctx.globalAlpha = 1; }
 } });
@@ -220,4 +220,4 @@ SHOT(5, { tr: 'cut', cues: L => [[L.find('מחכים'), 'whoosh', .6], [L.find('
     face: { eyes: lt > nt ? 'happy' : 'open', mouth: 'grin', look: [.8, -.4] } });
 } });
 
-END({ bridge: 'שלחו למי שהחתול שלו שומע כל שקית', lines: ['חטיפים ומזון לחתולים', '15 שנה בנתניה'] });
+END({ bridge: 'שלחו למי שיש לו חתול כזה', lines: ['חטיפים ומזון לחתולים', '15 שנה בנתניה'] });
