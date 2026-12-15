@@ -29,7 +29,7 @@ const easeIO = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 // 0 · HOOK — moving from frame 0: Matata hammers an empty bowl with his paw, staring straight at you. "Picky... asks for MORE?"
 SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.05, 'tick', .7], [.45, 'tick', .7], [.85, 'tick', .7], [L.find('בררן'), 'boing', .5], [L.find('עוד') - .05, 'whoosh', .5], [L.find('עוד'), 'impact', .8]], draw(ctx, lt, t, L) {
   const br = L.find('בררן'), od = L.find('עוד');
-  const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [od - .05, 'close']]);
+  const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [od - .05, 'close']]); cam.z += .22 * (1 - easeOut(inv(0, .6, lt)));
   const tap = Math.max(0, Math.sin(lt * 15.7)) * (lt < od ? 1 : 0);
   bowlAt(.32, .42); R3.show(CAT3, BOWL3);
   BOWL3.rotation.z = tap * .05; BOWL3.position.y = tap * .015;
@@ -72,12 +72,12 @@ SHOT(2, { tr: 'whip', cues: L => [[L.find('שקית') - .1, 'whoosh', .6], [L.fi
 } });
 
 // 3 · THE BUT (dark): a single treat-pillow turning slowly in a spotlight. "The secret isn't the taste."
-SHOT(3, { but: true, dark: true, cues: L => [[L.find('הסוד'), 'impact', .5], [L.find('טעם'), 'sparkle', .7]], draw(ctx, lt, t, L) {
-  const sd = L.find('הסוד'), tm = L.find('טעם');
+SHOT(3, { but: true, dark: true, cues: L => [[L.find('הסוד'), 'impact', .5], [L.find('קראנץ') - .02, 'impact', .9], [L.find('קראנץ') + .08, 'tick', .8]], draw(ctx, lt, t, L) {
+  const sd = L.find('הסוד'), tm = L.find('קראנץ');
   const cam = angleCam(pushCam(t, lt, { push: .04, shake: 1.5 }), lt, [[0, 'wide'], [tm - .05, 'dutch']]);
-  R3.show(PIL); PIL.position.set(0, .95, 2.6); PIL.rotation.set(.5, lt * 1.1, .2); R3.openPillow(PIL, 0); PIL.scale.setScalar(3.4);
+  R3.show(PIL); PIL.position.set(0, .95, 2.6); PIL.rotation.set(.5, lt * 1.1, .2); R3.openPillow(PIL, .12 * easeOut(inv(tm, tm + .15, lt))); PIL.scale.setScalar(3.4); { const h = hit(lt, tm, 16); cam.x += h[0]; cam.y += h[1]; }
   R3.frame(ctx, cam, BASE, { bg: '#0F2218', floor: '#3A4A3E', key: 2.4, hemi: .15, rim: 2.2 });
-  headline(ctx, 'לא הטעם.', 470, inv(tm - .15, tm + .2, lt), { size: 124, col: PAL.cream });
+  headline(ctx, 'הקראנץ׳', 470, inv(tm - .15, tm + .2, lt), { size: 124, col: PAL.cream });
 } });
 
 // 4 · THE ANSWER: macro on the pillow — it cracks on "פריכה", the soft filling shows on "מילוי"
