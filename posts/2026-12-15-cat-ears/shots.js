@@ -131,7 +131,6 @@ SHOT(1, { tr: 'whip', cues: L => [[L.find('ישן'), 'tick', .5], [L.find('רש�
     earL: awake ? -.3 : .35, earR: awake ? .3 : -.35, headTilt: landed ? .14 * Math.sin(lt * 6) : (awake ? -.1 : .28),
     face: { eyes: landed ? 'happy' : (awake ? 'wide' : 'open'), blink: awake ? 0 : 1, look: [-.9, -.3], mouth: landed ? 'grin' : (awake ? 'o' : 'flat'), brow: awake ? .5 : 0 } });
   zzz(ctx, 900, 830, t, awake ? 0 : 1);
-  note(ctx, 'החדר השני', 820, 600, 0, 0, inv(.1, .6, lt), { noLine: true, size: 70, col: PAL.forest });
 } });
 
 // 2 · the hearing gap: two bars (us vs cat), the cat's bar runs almost 3× longer; his ears swivel like antennas
