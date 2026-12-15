@@ -85,7 +85,7 @@ def prep_media(reel):
         print(f"OK clip {name}: {n} frames ({n / FPS:.1f}s)")
 
 def open_page(p, reel):
-    b = p.chromium.launch(executable_path=CHROME, args=["--allow-file-access-from-files", "--font-render-hinting=none", "--disable-web-security"])
+    b = p.chromium.launch(executable_path=CHROME, args=["--allow-file-access-from-files", "--font-render-hinting=none", "--disable-web-security", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))

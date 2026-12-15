@@ -1,0 +1,215 @@
+// ============================================================
+//  R3 — the 3D layer (three.js r149, WebGL, rendered frame by frame in headless Chromium).
+//  A shot calls R3.frame(ctx, cam2d, setup) inside draw(): the 3D world is rendered and drawn
+//  onto the 2D canvas, then the 2D layer (titles, notes, captions, brand, end card) goes on top.
+//  Units: metres-ish. Floor y = 0, the cat is ~1.1 tall, the camera looks down -z.
+//  15.12.2026 — Liron: "from today the reels are 3D, as professional as possible".
+// ============================================================
+const R3 = (() => {
+  const T = THREE;
+  const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
+  renderer.outputEncoding = T.sRGBEncoding;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(30, W / H, .05, 60);
+
+  // ---------- materials ----------
+  const C = (h) => new T.Color(h);
+  function stripeTex(base, stripe, n = 7, w = 512, h = 256, o = {}) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const R = rng(o.seed || 3);
+    for (let i = 0; i < n; i++) {   // soft tabby stripes running around the body
+      const x = (i + .5) / n * w + (R() - .5) * 20, ww = 14 + R() * 14;
+      const gr = g.createLinearGradient(x - ww, 0, x + ww, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, stripe); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(x - ww, 0); g.bezierCurveTo(x + 20, h * .3, x - 20, h * .6, x - ww * .2, h * (o.len || .55)); g.lineTo(x + ww * .2, h * (o.len || .55)); g.bezierCurveTo(x + 10, h * .6, x + 30, h * .3, x + ww, 0); g.fill();
+    }
+    // fine fur noise
+    const id = g.getImageData(0, 0, w, h); for (let i = 0; i < id.data.length; i += 4) { const v = (R() - .5) * 14; id.data[i] += v; id.data[i + 1] += v; id.data[i + 2] += v; } g.putImageData(id, 0, 0);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  function noiseTex(base, amp = 30, seed = 5, size = 256) {
+    const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, size, size);
+    const id = g.getImageData(0, 0, size, size), R = rng(seed);
+    for (let i = 0; i < id.data.length; i += 4) { const v = (R() - .5) * amp; id.data[i] += v; id.data[i + 1] += v * .9; id.data[i + 2] += v * .8; }
+    g.putImageData(id, 0, 0); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+  }
+  const M = {
+    fur: new T.MeshPhysicalMaterial({ map: stripeTex('#CF4B10', 'rgba(150,48,6,.6)', 9), roughness: .8, sheen: .35, sheenColor: C('#FFB979'), sheenRoughness: .6 }),
+    furHead: new T.MeshPhysicalMaterial({ color: '#CF4B10', map: null, roughness: .8, sheen: .35, sheenColor: C('#FFB979'), sheenRoughness: .6 }),
+    furPlain: new T.MeshPhysicalMaterial({ color: '#CF4B10', roughness: .8, sheen: .35, sheenColor: C('#FFB979'), sheenRoughness: .6 }),
+    cream: new T.MeshPhysicalMaterial({ color: '#F6E2CB', roughness: .85, sheen: .3, sheenColor: C('#FFFFFF'), sheenRoughness: .6 }),
+    pink: new T.MeshStandardMaterial({ color: '#E88A8F', roughness: .6 }),
+    nose: new T.MeshPhysicalMaterial({ color: '#D9667A', roughness: .35, clearcoat: .6 }),
+    iris: new T.MeshPhysicalMaterial({ color: '#F4B63C', roughness: .2, clearcoat: 1, clearcoatRoughness: .05, emissive: C('#5a3000'), emissiveIntensity: .25 }),
+    pupil: new T.MeshPhysicalMaterial({ color: '#120C08', roughness: .15, clearcoat: 1 }),
+    glint: new T.MeshBasicMaterial({ color: '#FFFFFF' }),
+    mouth: new T.MeshStandardMaterial({ color: '#3A1A14', roughness: .7 }),
+    bandana: new T.MeshPhysicalMaterial({ color: '#078B45', roughness: .7, sheen: .6, sheenColor: C('#7FE0A8') }),
+    paper: new T.MeshStandardMaterial({ color: '#FFF4EA', roughness: .6 }),
+    floor: new T.MeshStandardMaterial({ map: (() => { const t = noiseTex('#D7B487', 22, 7); t.repeat.set(6, 6); return t; })(), roughness: .82 }),
+    wall: new T.MeshStandardMaterial({ color: '#F4E5D2', roughness: .95 }),
+    pillow: new T.MeshStandardMaterial({ map: (() => { const t = noiseTex('#8A4A22', 70, 13, 128); t.repeat.set(2, 2); return t; })(), roughness: .9 }),
+    filling: new T.MeshPhysicalMaterial({ color: '#FFF6E8', roughness: .35, clearcoat: .4 }),
+    red: new T.MeshPhysicalMaterial({ color: '#D3171F', roughness: .32, clearcoat: .7, clearcoatRoughness: .2 }),
+    white: new T.MeshPhysicalMaterial({ color: '#F7F3EE', roughness: .3, clearcoat: .5 }),
+    green: new T.MeshPhysicalMaterial({ color: '#0A6E3A', roughness: .45, clearcoat: .3 }),
+    ceramic: new T.MeshPhysicalMaterial({ color: '#1A9FD9', roughness: .25, clearcoat: .8 }),
+  };
+
+  // ---------- lights & set ----------
+  const hemi = new T.HemisphereLight('#FFF4E6', '#9C6B43', .6); scene.add(hemi);
+  const key = new T.DirectionalLight('#FFF0DA', 1.6); key.position.set(-2.4, 4.2, 3.4); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -2;
+  key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02; scene.add(key);
+  const rim = new T.DirectionalLight('#FFD39C', 1.4); rim.position.set(2.6, 2.4, -3); scene.add(rim);
+  const fill = new T.PointLight('#FFE7CF', .5, 12); fill.position.set(2.2, 1.4, 3.5); scene.add(fill);
+  const SET = new T.Group(); scene.add(SET);
+  const floor = new T.Mesh(new T.PlaneGeometry(30, 30), M.floor); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; SET.add(floor);
+  // a curved cyclorama: the wall bends into the floor, no hard seam (studio look)
+  const cyc = (() => { const s = new T.Shape(); const g = new T.Group();
+    const geo = new T.PlaneGeometry(30, 12, 1, 24); const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const v = p.getY(i) + 6; const bend = Math.min(v, 1.2); const ang = (bend / 1.2) * Math.PI / 2; const r = 1.2 / (Math.PI / 2);
+      const y = v <= 1.2 ? r - r * Math.cos(ang) : r + (v - 1.2), z = v <= 1.2 ? -r * Math.sin(ang) : -r; p.setY(i, y); p.setZ(i, z - 3); }
+    geo.computeVertexNormals(); const m = new T.Mesh(geo, M.wall); m.receiveShadow = true; g.add(m); return g; })();
+  SET.add(cyc);
+  scene.background = C('#F4E5D2'); scene.fog = new T.Fog('#F4E5D2', 9, 20);
+
+  // ---------- builders ----------
+  const sph = (r, mat, seg = 40) => { const m = new T.Mesh(new T.SphereGeometry(r, seg, Math.round(seg * .75)), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  const at = (o, x, y, z, sx = 1, sy = 1, sz = 1) => { o.position.set(x, y, z); o.scale.set(sx, sy, sz); return o; };
+
+  function makeCat() {
+    const root = new T.Group(), body = new T.Group(), head = new T.Group(); root.add(body); body.add(head);
+    const torso = at(sph(.27, M.fur), 0, .34, 0, 1, 1.05, .95); torso.rotation.y = Math.PI / 2; body.add(torso);
+    body.add(at(sph(.17, M.cream), 0, .38, .16, 1, 1.3, .62));
+    const haunch = s => { const m = at(sph(.15, M.furPlain), s * .17, .16, -.04, 1, 1.05, 1.25); body.add(m); body.add(at(sph(.075, M.cream), s * .21, .04, .14, 1.1, .7, 1.4)); };
+    haunch(-1); haunch(1);
+    const legs = [];
+    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .1, .28, .15);
+      const leg = new T.Mesh(new T.CapsuleGeometry(.062, .2, 6, 16), M.furPlain); leg.position.y = -.12; leg.castShadow = true; g.add(leg);
+      g.add(at(sph(.07, M.cream, 24), 0, -.25, .03, 1, .7, 1.2)); body.add(g); legs.push(g); }
+    // collar + bandana with the logo heart
+    const collar = new T.Mesh(new T.TorusGeometry(.2, .045, 12, 40), M.bandana); collar.rotation.x = Math.PI / 2 - .25; collar.position.set(0, .58, .03); collar.scale.setScalar(.85); collar.castShadow = true; body.add(collar);
+    const tri = new T.Mesh(new T.ConeGeometry(.16, .22, 3), M.bandana); tri.rotation.set(Math.PI, 0, 0); tri.scale.set(1, 1, .35); tri.position.set(0, .5, .17); tri.scale.multiplyScalar(.85); tri.rotation.x = Math.PI + .35; tri.castShadow = true; body.add(tri);
+    const hs = new T.Shape(); hs.moveTo(0, -.035); hs.bezierCurveTo(-.06, .0, -.04, .05, 0, .025); hs.bezierCurveTo(.04, .05, .06, 0, 0, -.035);
+    const heart = new T.Mesh(new T.ExtrudeGeometry(hs, { depth: .01, bevelEnabled: false }), M.paper); heart.position.set(0, .52, .226); heart.rotation.x = -.35; body.add(heart);
+    // head
+    head.position.set(0, .86, .05); head.scale.setScalar(1.22); body.add(head);
+    head.add(at(sph(.3, M.furHead), 0, 0, 0, 1.13, .95, .95));
+    for (const s of [-1, 1]) head.add(at(sph(.13, M.furPlain, 24), s * .23, -.09, .06, 1.1, .85, .9));
+    head.add(at(sph(.12, M.cream), 0, -.1, .22, 1.35, .82, .8));
+    const nose = at(sph(.034, M.nose, 20), 0, -.035, .305, 1.35, .8, .8); head.add(nose);
+    // eyes: iris + pupil + glint, scaled in y for blinks / squints
+    const eyes = [];
+    for (const s of [-1, 1]) { const e = new T.Group(); e.position.set(s * .125, .035, .245); e.rotation.y = s * .22;
+      e.add(at(sph(.088, M.iris, 32), 0, 0, 0, 1, 1.12, .55)); const pu = at(sph(.058, M.pupil, 24), 0, 0, .03, .85, 1.2, .45); e.add(pu);
+      e.add(at(sph(.016, M.glint, 12), -.025, .03, .055)); e.add(at(sph(.008, M.glint, 8), .02, -.02, .056)); head.add(e); eyes.push({ g: e, pu }); }
+    // brows (little fur ridges) for expression
+    const brows = []; for (const s of [-1, 1]) { const b = new T.Mesh(new T.CapsuleGeometry(.018, .07, 4, 8), M.furPlain); b.rotation.z = Math.PI / 2; b.position.set(s * .125, .19, .24); head.add(b); brows.push(b); }
+    // mouth: a small 'w' made of two arcs, and an 'o'
+    const mW = new T.Group(); for (const s of [-1, 1]) { const a = new T.Mesh(new T.TorusGeometry(.028, .007, 6, 16, Math.PI), M.mouth); a.rotation.z = Math.PI; a.position.set(s * .027, -.075, .31); mW.add(a); } head.add(mW);
+    const mO = at(sph(.03, M.mouth, 16), 0, -.09, .3, 1, 1.2, .5); head.add(mO);
+    // whiskers
+    const wm = new T.LineBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: .85 });
+    for (const s of [-1, 1]) for (const k of [0, 1]) { const g = new T.BufferGeometry().setFromPoints([new T.Vector3(s * .1, -.07 - k * .025, .3), new T.Vector3(s * .36, -.04 - k * .07, .24)]); head.add(new T.Line(g, wm)); }
+    // ears
+    const ears = [];
+    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .19, .2, -.01); g.rotation.z = -s * .32;
+      const o = new T.Mesh(new T.ConeGeometry(.115, .22, 24), M.furPlain); o.position.y = .09; o.scale.z = .55; o.castShadow = true; g.add(o);
+      const i = new T.Mesh(new T.ConeGeometry(.07, .15, 20), M.pink); i.renderOrder = 1; i.position.set(0, .07, .035); i.scale.z = .3; g.add(i); head.add(g); ears.push(g); }
+    // forehead stripes
+    const sm = new T.MeshStandardMaterial({ color: '#9C3E0C', roughness: .85 });
+    [[0, .2, .22], [-.07, .19, .2], [.07, .19, .2]].forEach(([x, y, z], k) => { const m = at(sph(.022, sm, 12), x, y, z, 1, 2.4, .5); m.rotation.z = x * 3; head.add(m); });
+    // tail: a chain of spheres along a curve that sways
+    const tail = []; for (let i = 0; i < 22; i++) { const m = sph(.055 - i * .0008, i > 18 ? M.cream : M.furPlain, 16); body.add(m); tail.push(m); }
+    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso };
+    return root;
+  }
+  // pose: {x, z, yaw, hop, squash, headTilt, headYaw, headNod, ear:[l,r], eyes:'open|wide|half|closed|happy', look:[x,y], mouth:'smile|o|flat', pawUp, tail, tailAmp, scale}
+  function poseCat(cat, o = {}) {
+    const u = cat.userData; cat.position.set(o.x || 0, (o.hop || 0) * .35, o.z || 0); cat.rotation.y = o.yaw || 0; const sc = o.scale || 1;
+    const sq = o.squash || 0; cat.scale.set(sc * (1 + sq * .1), sc * (1 - sq * .13), sc * (1 + sq * .1));
+    u.head.rotation.set(o.headNod || 0, o.headYaw || 0, o.headTilt || 0);
+    const e = o.eyes || 'open', ys = { open: 1, wide: 1.22, half: .5, closed: .08, happy: .1 }[e] ?? 1;
+    u.eyes.forEach((E, i) => { E.g.scale.set(e === 'wide' ? 1.12 : 1, ys, 1); E.g.position.y = .035 + (e === 'happy' ? .012 : 0);
+      const lk = o.look || [0, 0]; E.pu.position.x = lk[0] * .022; E.pu.position.y = lk[1] * .022; E.pu.scale.set(e === 'wide' ? .7 : .85, e === 'wide' ? 1.0 : 1.2, .45); });
+    const br = o.brow || 0; u.brows.forEach((b, i) => { b.position.y = .19 + br * .02; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * br * .35; });
+    const m = o.mouth || 'smile'; u.mW.visible = m !== 'o'; u.mO.visible = m === 'o'; u.mW.scale.set(m === 'grin' ? 1.3 : 1, m === 'flat' ? .4 : (m === 'grin' ? 1.4 : 1), 1);
+    const er = o.ear || [0, 0]; u.ears[0].rotation.z = .32 + er[0]; u.ears[1].rotation.z = -.32 - er[1];
+    u.legs[1].rotation.x = -(o.pawUp || 0) * 1.6; u.legs[0].rotation.x = -(o.pawUpL || 0) * 1.6;
+    const ph = o.tail || 0, amp = o.tailAmp ?? .35;
+    u.tail.forEach((s, i) => { const k = i / (u.tail.length - 1); const sw = Math.sin(ph - k * 2) * amp * k;
+      s.position.set(-.05 - k * .28 + sw * .4, .12 + k * .5 + Math.sin(k * 2.4) * .1, -.26 - Math.sin(k * 2.5) * .1 + sw * .2); });
+  }
+
+  // the product: a Premio-style red tub; lid = the real catalog photo, masked to the round lid
+  function lidTexture(img, o = {}) {
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
+    const cx = (o.cx ?? .47) * img.width, cy = (o.cy ?? .45) * img.height, r = (o.r ?? .335) * img.width;
+    g.fillStyle = o.bg || '#D3171F'; g.fillRect(0, 0, 1024, 1024);
+    g.save(); g.beginPath(); g.arc(512, 512, 512, 0, Math.PI * 2); g.clip(); g.drawImage(img, cx - r, cy - r, 2 * r, 2 * r, 0, 0, 1024, 1024); g.restore();
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t;
+  }
+  function makeTub(img, o = {}) {
+    const g = new T.Group(), R = .36, h = .2;
+    const side = new T.Mesh(new T.CylinderGeometry(R, R * .86, h, 64, 1, true), M.red); side.position.y = h / 2; side.castShadow = true; g.add(side);
+    const band = new T.Mesh(new T.CylinderGeometry(R * .985, R * .93, h * .45, 64, 1, true), M.white); band.position.y = h * .42; g.add(band);
+    const rimM = new T.Mesh(new T.TorusGeometry(R * 1.01, .018, 10, 64), M.red); rimM.rotation.x = Math.PI / 2; rimM.position.y = h; rimM.castShadow = true; g.add(rimM);
+    const lid = new T.Mesh(new T.CircleGeometry(R * 1.02, 64), new T.MeshPhysicalMaterial({ map: img ? lidTexture(img, o) : null, color: img ? '#ffffff' : '#D3171F', roughness: .25, clearcoat: .9, clearcoatRoughness: .12 }));
+    lid.rotation.x = -Math.PI / 2; lid.rotation.z = o.spin ?? 0; lid.position.y = h + .002; g.add(lid);
+    const bottom = new T.Mesh(new T.CircleGeometry(R * .86, 48), M.red); bottom.rotation.x = Math.PI / 2; g.add(bottom);
+    g.userData = { lid, h }; return g;
+  }
+  // a crunchy treat pillow; open = 0..1 splits it to show the soft filling
+  // a crunchy treat pillow (puffy square cushion, crimped edges); open = 0..1 splits it to show the soft filling
+  function pillowHalf(sign) {
+    const hx = .11, hy = .07, hz = .09, geo = new T.BoxGeometry(hx, hy * 2, hz * 2, 10, 6, 12), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { let x = p.getX(i) + sign * hx / 2, y = p.getY(i), z = p.getZ(i);
+      const e = Math.max(Math.abs(x) / hx, Math.abs(z) / hz); y *= (1 - .88 * Math.pow(e, 2.2)); x *= 1 - .04 * Math.abs(y) / hy;
+      p.setXYZ(i, x - sign * hx / 2, y, z); }
+    geo.computeVertexNormals(); const m = new T.Mesh(geo, M.pillow); m.castShadow = true; m.receiveShadow = true; m.position.x = sign * hx / 2; return m;
+  }
+  function makePillow(o = {}) {
+    const g = new T.Group(), a = new T.Group(), b = new T.Group();
+    a.add(pillowHalf(-1)); b.add(pillowHalf(1));
+    const fillM = at(sph(.045, M.filling, 24), 0, 0, 0, .5, .8, 1.6); g.add(a); g.add(b); g.add(fillM);
+    g.userData = { a, b, fillM }; return g;
+  }
+  function openPillow(p, k) { const u = p.userData; u.a.position.x = -k * .05; u.b.position.x = k * .05; u.a.rotation.z = k * .35; u.b.rotation.z = -k * .35; u.fillM.visible = true; u.fillM.scale.set(.5 + k * .5, .8 + k * .15, 1.6); }
+  function makeBowl(mat = M.ceramic) {
+    const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new T.Vector2(.18 + Math.sin(t * Math.PI / 2) * .14, t * .14)); }
+    pts.push(new T.Vector2(.3, .145), new T.Vector2(.27, .14), new T.Vector2(.17, .03));
+    const m = new T.Mesh(new T.LatheGeometry(pts, 48), mat); m.castShadow = true; m.receiveShadow = true; return m;
+  }
+
+  // ---------- camera from the 2D engine's cam {x,y,z,r} ----------
+  // base: {pos:[x,y,z], look:[x,y,z], fov}. The 2D cam's drift / zoom / roll / angle snaps map onto it.
+  const V = (a) => new T.Vector3(a[0], a[1], a[2]);
+  function setCam(cam2d, base = {}) {
+    const pos = V(base.pos || [0, 1.05, 6.2]), look = V(base.look || [0, .75, 0]);
+    const dir = pos.clone().sub(look); const dist = dir.length() / (cam2d ? cam2d.z : 1); dir.normalize();
+    const dx = cam2d ? (cam2d.x - 540) / 540 * .55 : 0, dy = cam2d ? -(cam2d.y - 960) / 960 * .9 : 0;
+    const l2 = look.clone().add(new T.Vector3(dx, dy, 0));
+    camera.position.copy(l2.clone().add(dir.multiplyScalar(dist)));
+    camera.fov = base.fov || 30; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0); camera.lookAt(l2);
+    camera.rotateZ(-(cam2d ? cam2d.r || 0 : 0) * 1.0);
+  }
+  // world point -> canvas pixels (to pin 2D labels onto 3D things)
+  function toScreen(x, y, z) { const v = new T.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
+
+  // ---------- frame ----------
+  const live = new T.Group(); scene.add(live);
+  function frame(ctx, cam2d, base, o = {}) {
+    if (o.bg) { scene.background = C(o.bg); M.wall.color.set(o.wall || o.bg); scene.fog.color.set(o.bg); } else { scene.background = C('#F4E5D2'); M.wall.color.set('#F4E5D2'); scene.fog.color.set('#F4E5D2'); }
+    key.intensity = o.key ?? 1.6; hemi.intensity = o.hemi ?? .6; rim.intensity = o.rim ?? 1.4; M.floor.color.set(o.floor || '#FFFFFF');
+    setCam(cam2d, base);
+    renderer.render(scene, camera);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(renderer.domElement, 0, 0, W, H); ctx.restore();
+  }
+  // keep only the objects a shot wants visible
+  function show(...objs) { live.children.slice().forEach(c => live.remove(c)); objs.filter(Boolean).forEach(o => live.add(o)); }
+  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeTub, makePillow, openPillow, makeBowl, setCam, toScreen, frame, show, sph, at };
+})();
