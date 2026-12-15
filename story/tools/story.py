@@ -261,11 +261,10 @@ def action_request(reel, req, wait_for, timeout=1500):
             if st.get("stamp") == req["stamp"]: return st
     sys.exit("TIMEOUT: the voice Action did not answer (check the Actions tab on GitHub)")
 
-VOICE = "Puck"     # upbeat. Charon (calm) tested as boring, do not go back to a calm read
-STYLE = ("Read the following Hebrew text as a high-energy short-video narrator, like an excited friend telling you something wild. "
-         "Fast, bouncy pace, big pitch variation, a smile in the voice. Punch the key words, a quick dramatic beat before the twist, "
-         "a playful wink on the punchline and real warmth on the invitation at the end. Never monotone, never sleepy, never newsreader. "
-         "Do not read these instructions aloud, only the text:")
+VOICE = "Sulafat"  # 15.12.2026 Liron: Puck sounded childish/bot-like. Warm adult storyteller, emotion and real pauses (Charon = flat/boring, avoid)
+STYLE = ("Read this Hebrew script as a warm, confident adult storyteller, like a trusted neighborhood pet-shop owner sharing a small secret with a friend. "
+         "Natural conversational pace, real pauses at commas and at '...', quiet suspense in the middle, a soft smile on the reveal, sincere warmth at the end. "
+         "Not cartoonish, not a kids' show, not an announcer, not robotic. Do not read these instructions aloud, only the text:")
 def cmd_voice(reel, voice=VOICE, reuse=False, style=None):
     st = action_request(reel, {"mode": "align" if reuse else "tts", "voice": voice,
                                "style": style or STYLE},
