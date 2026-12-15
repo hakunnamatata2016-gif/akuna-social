@@ -49,14 +49,15 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4892130253580776879",
   "slug": "2026-12-03-blue-panther",
   "stats": {
-   "ig_views": 77,
-   "ig_avg_watch_s": 4.06,
-   "ig_skip3s_pct": 78.5,
+   "ig_views": 85,
+   "ig_avg_watch_s": 4.5,
+   "ig_skip3s_pct": 79.4,
    "ig_shares": 0,
    "ig_saves": 0,
    "ig_reach": 60,
-   "tt_views": 121,
-   "as_of": "2026-12-06"
+   "tt_views": 125,
+   "as_of": "2026-12-06",
+   "updated": "2026-12-15"
   }
  },
  {
@@ -74,7 +75,10 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=1795832451911470125",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6036360886097102007",
   "slug": "2026-12-06-rain-paws",
-  "stats": {}
+  "stats": {
+   "tt_views": 229,
+   "updated": "2026-12-15"
+  }
  },
  {
   "date": "2026-12-10",
@@ -92,7 +96,16 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-6084018758116095814",
   "slug": "2026-12-10-cat-water",
   "blind_review": "6/5/7/6 → 5/6/7/6, פורסם לבקשת לירון",
-  "stats": {}
+  "stats": {
+   "ig_views": 164,
+   "ig_avg_watch_s": 6.2,
+   "ig_skip3s_pct": 68.8,
+   "ig_shares": 1,
+   "ig_saves": 0,
+   "ig_reach": 140,
+   "tt_views": 193,
+   "updated": "2026-12-15"
+  }
  },
  {
   "date": "2026-12-13",
@@ -128,5 +141,27 @@
   "stats": {},
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-120250727506949326",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5452868220025851027"
+ },
+ {
+  "date": "2026-12-15",
+  "pillar": "story-reel",
+  "kind": "trivia",
+  "concept": "הידעתם?",
+  "format": "explainer + bar graph (hearing range)",
+  "hook_id": 22,
+  "animal": "cat",
+  "template": "story/",
+  "bg": "paper/kraft + dark-forest",
+  "hook": "איך הוא שומע את השקית?",
+  "product_url": "Blue Panther טונה וטאורין (תמונת CDN photos/21004755; האתר לא נגיש, בלי מחיר)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=89634601260302858",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=8858541243370328060",
+  "slug": "2026-12-15-cat-ears",
+  "time": "20:00",
+  "blind_review": [
+   "4/6/7/5",
+   "3/6/6/4"
+  ],
+  "stats": {}
  }
 ]
