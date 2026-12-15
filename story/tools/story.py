@@ -164,7 +164,7 @@ def cmd_render(reel, workers=3, only=None):
     seg = os.path.join(reel, "build", "seg"); os.makedirs(seg, exist_ok=True)
     spans = [(f"shot_{i:02d}", int(round(s["s"] * FPS)), int(round(s["e"] * FPS))) for i, s in enumerate(meta["spans"])]
     spans.append(("shot_zz_end", int(round(meta["endStart"] * FPS)), meta["frames"]))
-    keep = {f"shot_{int(i):02d}" for i in only.split(",")} if only else None
+    keep = {(f"shot_{int(i):02d}" if i.isdigit() else f"shot_{i}") for i in only.split(",")} if only else None   # --only 3,zz_end re-renders the end card too
     todo = [s for s in spans if (keep is None or s[0] in keep) and s[2] > s[1]]
     if keep is None:
         for f in glob.glob(os.path.join(seg, "*.mp4")): os.remove(f)
