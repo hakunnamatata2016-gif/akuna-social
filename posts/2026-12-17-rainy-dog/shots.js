@@ -40,7 +40,7 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.02, 'whoosh', .6], [.5, 't
   // zoomies: he dashes left-right across the rug, skids and turns at each end (side view, face readable)
   const ph = (lt * .75 + .22) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
   const dx = dir * lerp(-.7, .7, easeIO(u)), turning = u > .85;
-  R3.poseDog(DOG3, { x: dx - .1, z: .05, yaw: dir * (turning ? lerp(1.3, 0, inv(.85, 1, u)) : 1.3), hop: Math.abs(Math.sin(lt * 10)) * .4, squash: beat(lt, [ms], .7) + (turning ? .5 : 0), tail: t * 14, tailAmp: .6,
+  R3.poseDog(DOG3, { x: dx - .1, z: .05, yaw: dir * (turning ? lerp(.85, 0, inv(.85, 1, u)) : .85), hop: Math.abs(Math.sin(lt * 10)) * .4, squash: beat(lt, [ms], .7) + (turning ? .5 : 0), tail: t * 14, tailAmp: .6,
     headTilt: Math.sin(lt * 7) * .12, ear: [Math.sin(lt * 18) * .35, -Math.sin(lt * 18) * .35], eyes: 'wide', look: [0, 0], mouth: 'grin', tongue: 1, scale: 1.0 });
   const duck = Math.max(0, 1 - Math.abs(dx - .7) * 2);       // Matata flinches each time the dog skids past him
   R3.poseCat(CAT3, { x: .72, z: -1.0, yaw: -.5, squash: duck * .8 + beat(lt, [ms], .6), hop: hop(lt, [ms + .05]) * .5, tail: t * 3, tailAmp: .3,
@@ -103,7 +103,8 @@ SHOT(3, { tr: 'cut', cues: L => [[L.find('אף') - .02, 'impact', .9], [L.find('
     squash: beat(lt, [hd, sm, bb], .5), tail: t * 6, tailAmp: .45, eyes: lt > hd ? 'happy' : 'open', mouth: 'smug', brow: .2, ear: [-.1, -.1], look: [-.4, -.2], scale: .8 });
   R3.frame(ctx, cam, BASE);
   const kA = inv(af - .1, af + .2, lt) * (1 - inv(hd - .2, hd, lt));
-  headline(ctx, 'זה האף.', 430, kA, { size: 150, col: PAL.forest });
+  if (kA > 0) { const [nx, ny] = R3.toScreen(DOG3.position.x, 1.0, DOG3.position.z + .5); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(kA * 1.5);
+    ctx.strokeStyle = PAL.sun; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(nx, ny, 90 + 14 * Math.sin(lt * 9), 0, TAU * easeOut(clamp(kA * 1.4))); ctx.stroke(); ctx.restore(); }
   if (lt > ch - .1) { const S = spots.map(p => R3.toScreen(p[0], .08, p[2])); const [dx, dy] = R3.toScreen(tx, .5, tz + .3); trail(ctx, [[dx, dy], S[0], S[2], S[1]], inv(ch - .1, ch + 1.4, lt)); }
   hand(ctx, 'חפש!', 760, 420, inv(ch - .05, ch + .3, lt), { col: PAL.tang, size: 120, rot: .06 });
 } });
