@@ -38,7 +38,7 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.02, 'whoosh', .6], [.5, 't
   const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [ms - .05, 'dutch']]);
   WIN.userData.draw(t); R3.show(WIN, DOG3, CAT3);
   // zoomies: he dashes left-right across the rug, skids and turns at each end (side view, face readable)
-  const ph = (lt * .5 + .25) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
+  const ph = (lt * .5 + .44) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
   const dx = dir * lerp(-.7, .7, easeIO(u)), turning = u > .85;
   R3.poseDog(DOG3, { x: dx - .1, z: .05, yaw: dir * (turning ? lerp(.85, 0, inv(.85, 1, u)) : .85), hop: Math.abs(Math.sin(lt * 6.5)) * .3, squash: beat(lt, [ms], .7) + (turning ? .5 : 0), tail: t * 14, tailAmp: .6,
     headTilt: Math.sin(lt * 7) * .12, ear: [Math.sin(lt * 18) * .35, -Math.sin(lt * 18) * .35], eyes: 'wide', look: [0, 0], mouth: 'grin', tongue: 1, scale: 1.0 });
@@ -64,7 +64,7 @@ SHOT(1, { tr: 'whip', cues: L => [[L.find('נעל'), 'pop', .7], [L.find('נלע
     headTilt: -.2, eyes: 'half', mouth: 'flat', brow: -.6, ear: [.3, .3], look: [-.9, 0], scale: .8 });
   R3.frame(ctx, cam, BASE, { bg: '#E6E0D6', key: 1.3, hemi: .7 });
   const [sx, sy] = R3.toScreen(.1, .15, 1.05);
-  hand(ctx, 'נעל מס׳ 1', sx - 210, sy - 40, inv(ch - .05, ch + .3, lt), { col: PAL.ember, size: 90, rot: -.08 });
+  hand(ctx, 'נעל מס׳ 1', sx - 250, sy - 150, inv(ch - .05, ch + .3, lt), { col: PAL.ember, size: 90, rot: -.08 });
 } });
 
 // 2 · THE BUT (dark): the dog alone in a spotlight. "What'll tire him today... isn't the LEGS." — the legs get struck out
