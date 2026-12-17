@@ -35,7 +35,7 @@ function treatsAt(list, open = 0) { list.forEach(([p, x, y, z, s, r]) => { p.pos
 // 0 · HOOK — moving from frame 0: rain on the window, the dog does zoomies round the rug, Matata ducks. "...going CRAZY indoors?"
 SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.02, 'whoosh', .6], [.5, 'tick', .5], [L.find('משתגע') - .08, 'whoosh', .7], [L.find('משתגע'), 'impact', .8]], draw(ctx, lt, t, L) {
   const ms = L.find('משתגע');
-  const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [ms - .05, 'dutch']]); cam.z += .2 * (1 - easeOut(inv(0, .6, lt)));
+  const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [ms - .05, 'dutch']]);
   WIN.userData.draw(t); R3.show(WIN, DOG3, CAT3);
   // zoomies: he dashes left-right across the rug, skids and turns at each end (side view, face readable)
   const ph = (lt * .75 + .22) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
