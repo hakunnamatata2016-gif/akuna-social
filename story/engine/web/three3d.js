@@ -145,6 +145,97 @@ const R3 = (() => {
       s.position.set(-.05 - k * .28 + sw * .4, .12 + k * .5 + Math.sin(k * 2.4) * .1, -.26 - Math.sin(k * 2.5) * .1 + sw * .2); });
   }
 
+  // ---------- the dog (17.12.2026): golden, floppy ears, long muzzle, orange collar. Posed with poseDog (same options as poseCat + tongue) ----------
+  const DM = {
+    fur: new T.MeshPhysicalMaterial({ map: noiseTex('#E2A85C', 18, 21, 256), roughness: .85, sheen: .4, sheenColor: C('#FFE2B0'), sheenRoughness: .6 }),
+    furD: new T.MeshPhysicalMaterial({ color: '#A8652B', roughness: .85, sheen: .3, sheenColor: C('#FFC98A'), sheenRoughness: .6 }),
+    light: new T.MeshPhysicalMaterial({ color: '#F8E6C6', roughness: .85, sheen: .3, sheenColor: C('#FFFFFF'), sheenRoughness: .6 }),
+    nose: new T.MeshPhysicalMaterial({ color: '#1E1512', roughness: .3, clearcoat: .8 }),
+    iris: new T.MeshPhysicalMaterial({ color: '#6B3A17', roughness: .2, clearcoat: 1, clearcoatRoughness: .05 }),
+    collar: new T.MeshPhysicalMaterial({ color: '#E8641E', roughness: .5, clearcoat: .3 }),
+    tag: new T.MeshPhysicalMaterial({ color: '#FFC83D', roughness: .25, metalness: .6 }),
+    tongue: new T.MeshPhysicalMaterial({ color: '#E86A78', roughness: .4, clearcoat: .5 }),
+  };
+  function makeDog() {
+    const root = new T.Group(), body = new T.Group(), head = new T.Group(); root.add(body);
+    const torso = at(sph(.29, DM.fur), 0, .36, -.05, 1, .98, 1.15); body.add(torso);
+    body.add(at(sph(.18, DM.light), 0, .4, .17, 1, 1.25, .6));
+    const haunch = s => { body.add(at(sph(.16, DM.fur), s * .17, .17, -.1, 1, 1.05, 1.3)); body.add(at(sph(.08, DM.light), s * .21, .04, .12, 1.1, .7, 1.5)); };
+    haunch(-1); haunch(1);
+    const legs = [];
+    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .11, .3, .16);
+      const leg = new T.Mesh(new T.CapsuleGeometry(.068, .22, 6, 16), DM.fur); leg.position.y = -.13; leg.castShadow = true; g.add(leg);
+      g.add(at(sph(.078, DM.light, 24), 0, -.27, .04, 1, .7, 1.25)); body.add(g); legs.push(g); }
+    const collar = new T.Mesh(new T.TorusGeometry(.2, .04, 12, 40), DM.collar); collar.rotation.x = Math.PI / 2 - .25; collar.position.set(0, .6, .03); collar.scale.setScalar(.88); collar.castShadow = true; body.add(collar);
+    const tg = new T.Mesh(new T.CylinderGeometry(.045, .045, .012, 24), DM.tag); tg.rotation.x = Math.PI / 2 - .3; tg.position.set(0, .5, .2); body.add(tg);
+    head.position.set(0, .88, .07); head.scale.setScalar(1.18); body.add(head);
+    head.add(at(sph(.29, DM.fur), 0, 0, 0, 1.05, .98, 1));
+    head.add(at(sph(.17, DM.light), 0, -.1, .22, 1.05, .78, 1.15));              // muzzle
+    head.add(at(sph(.05, DM.light), 0, .14, .23, 1.2, 1.6, .6));                 // blaze
+    const nose = at(sph(.052, DM.nose, 24), 0, -.05, .41, 1.3, .9, .9); head.add(nose);
+    const eyes = [];
+    for (const s of [-1, 1]) { const e = new T.Group(); e.position.set(s * .12, .07, .245); e.rotation.y = s * .25;
+      e.add(at(sph(.07, DM.iris, 32), 0, 0, 0, 1, 1.1, .55)); const pu = at(sph(.05, M.pupil, 24), 0, 0, .025, .9, 1.1, .45); e.add(pu);
+      e.add(at(sph(.016, M.glint, 12), -.022, .026, .045)); e.add(at(sph(.008, M.glint, 8), .018, -.018, .047)); head.add(e); eyes.push({ g: e, pu }); }
+    const brows = []; for (const s of [-1, 1]) { const b = new T.Mesh(new T.CapsuleGeometry(.02, .06, 4, 8), DM.furD); b.rotation.z = Math.PI / 2; b.position.set(s * .12, .19, .24); head.add(b); brows.push(b); }
+    const mW = new T.Group(); for (const s of [-1, 1]) { const a = new T.Mesh(new T.TorusGeometry(.04, .008, 6, 16, Math.PI), M.mouth); a.rotation.z = Math.PI; a.position.set(s * .04, -.15, .35); mW.add(a); } head.add(mW);
+    const mO = at(sph(.045, M.mouth, 16), 0, -.17, .34, 1, 1.1, .5); head.add(mO);
+    const tongue = at(sph(.05, DM.tongue, 20), 0, -.21, .33, .9, 1.4, .45); head.add(tongue);
+    const ears = [];
+    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .25, .14, -.02);
+      const inner = new T.Group(); inner.rotation.z = -s * .32; g.add(inner);       // cancels poseCat's base cat-ear angle
+      const o = at(sph(.13, DM.furD, 24), s * .05, -.16, 0, .55, 1.25, .32); o.rotation.z = s * .25; inner.add(o); head.add(g); ears.push(g); }
+    const tail = []; for (let i = 0; i < 12; i++) { const m = sph(.06 - i * .002, i > 9 ? DM.light : DM.fur, 16); body.add(m); tail.push(m); }
+    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, tongue, dog: true };
+    return root;
+  }
+  function poseDog(dog, o = {}) {
+    poseCat(dog, o); const u = dog.userData;
+    u.tongue.visible = !!o.tongue; u.tongue.position.y = -.21 - (o.tongue || 0) * .03;
+    u.head.position.y = .88 - (o.headDrop || 0) * .3; u.head.position.z = .07 + (o.headDrop || 0) * .18;
+    u.tail.forEach((s, i) => { s.position.y = s.position.y * .8 + .14; s.position.z -= .1; });
+  }
+  // a stand-up pouch (the real catalog photo on its front); img region = [x0,y0,x1,y1] in 0..1 of the photo
+  function makeBag(img, o = {}) {
+    const g = new T.Group(), w = o.w || .62, h = o.h || .78, d = o.d || .2;
+    const c = document.createElement('canvas'); c.width = 768; c.height = 960; const cx = c.getContext('2d');
+    const [x0, y0, x1, y1] = o.crop || [0, 0, 1, 1];
+    cx.fillStyle = o.bg || '#7A3E8C'; cx.fillRect(0, 0, 768, 960);
+    if (img) cx.drawImage(img, x0 * img.width, y0 * img.height, (x1 - x0) * img.width, (y1 - y0) * img.height, 0, 0, 768, 960);
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8;
+    const geo = new T.BoxGeometry(w, h, d, 24, 24, 6), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const ex = 1 - Math.pow(Math.abs(x) / (w / 2), 2), ey = 1 - Math.pow((y + h / 2) / h, 3) * .85;   // pillowed middle, flat crimped top
+      p.setZ(i, z * Math.max(.08, Math.sqrt(Math.max(0, ex)) * ey)); }
+    geo.computeVertexNormals();
+    const side = new T.MeshPhysicalMaterial({ color: o.side || '#6E3680', roughness: .35, clearcoat: .6 });
+    const face = new T.MeshPhysicalMaterial({ map: tex, roughness: .3, clearcoat: .7, clearcoatRoughness: .15 });
+    const m = new T.Mesh(geo, [side, side, side, side, face, side]); m.castShadow = true; m.receiveShadow = true; m.position.y = h / 2; g.add(m);
+    g.userData = { m }; return g;
+  }
+  // a rainy window on the back wall: canvas texture redrawn every frame (drops sliding down the glass)
+  function makeWindow(o = {}) {
+    const g = new T.Group(), c = document.createElement('canvas'); c.width = 512; c.height = 640; const cx = c.getContext('2d');
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+    const glass = new T.Mesh(new T.PlaneGeometry(1.6, 2), new T.MeshBasicMaterial({ map: tex })); g.add(glass);
+    const fm = new T.MeshStandardMaterial({ color: '#FFF4EA', roughness: .6 });
+    for (const [x, y, w, h] of [[0, 1.04, 1.76, .1], [0, -1.04, 1.86, .14], [-.84, 0, .1, 2.14], [.84, 0, .1, 2.14], [0, 0, .06, 2], [0, .1, 1.6, .06]]) { const b = new T.Mesh(new T.BoxGeometry(w, h, .08), fm); b.position.set(x, y, .04); b.castShadow = true; g.add(b); }
+    g.userData.draw = (t, k = 1) => { const gr = cx.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, '#5D7484'); gr.addColorStop(1, '#8FA3AE'); cx.fillStyle = gr; cx.fillRect(0, 0, 512, 640);
+      const R = rng(9); cx.strokeStyle = 'rgba(235,245,250,.55)'; cx.lineWidth = 2;
+      for (let i = 0; i < 90 * k; i++) { const x = R() * 560 - 20, sp = 600 + R() * 500, y = ((R() * 700 + t * sp) % 760) - 60; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - 10, y + 38); cx.stroke(); }
+      cx.fillStyle = 'rgba(240,248,252,.5)'; const R2 = rng(4); for (let i = 0; i < 26; i++) { const x = R2() * 512, y = (R2() * 640 + t * 40 * (0.3 + R2())) % 660; cx.beginPath(); cx.ellipse(x, y, 4, 6, 0, 0, 6.28); cx.fill(); }
+      tex.needsUpdate = true; };
+    return g;
+  }
+  // a chewed slipper
+  function makeSlipper(col = '#1A9FD9') {
+    const g = new T.Group(), m = new T.MeshPhysicalMaterial({ color: col, roughness: .7, sheen: .5, sheenColor: C('#ffffff') });
+    const sole = at(new T.Mesh(new T.CapsuleGeometry(.09, .26, 6, 16), new T.MeshStandardMaterial({ color: '#F4EDE2', roughness: .8 })), 0, .03, 0, 1, .35, 1); sole.rotation.x = Math.PI / 2; sole.castShadow = true; g.add(sole);
+    const top = at(sph(.11, m), 0, .07, .07, 1, .55, 1.3); g.add(top);
+    for (let i = 0; i < 4; i++) { const b = at(sph(.018, M.mouth, 10), -.06 + i * .04, .11, .18 - (i % 2) * .02, 1, .6, 1); g.add(b); }   // bite marks
+    return g;
+  }
+
   // the product: a Premio-style red tub; lid = the real catalog photo, masked to the round lid
   function lidTexture(img, o = {}) {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
@@ -211,5 +302,5 @@ const R3 = (() => {
   }
   // keep only the objects a shot wants visible
   function show(...objs) { live.children.slice().forEach(c => live.remove(c)); objs.filter(Boolean).forEach(o => live.add(o)); }
-  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeTub, makePillow, openPillow, makeBowl, setCam, toScreen, frame, show, sph, at };
+  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeDog, poseDog, makeBag, makeWindow, makeSlipper, makeTub, makePillow, openPillow, makeBowl, setCam, toScreen, frame, show, sph, at };
 })();
