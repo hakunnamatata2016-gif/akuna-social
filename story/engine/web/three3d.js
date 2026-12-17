@@ -170,8 +170,7 @@ const R3 = (() => {
     const tg = new T.Mesh(new T.CylinderGeometry(.045, .045, .012, 24), DM.tag); tg.rotation.x = Math.PI / 2 - .3; tg.position.set(0, .5, .2); body.add(tg);
     head.position.set(0, .88, .07); head.scale.setScalar(1.18); body.add(head);
     head.add(at(sph(.29, DM.fur), 0, 0, 0, 1.05, .98, 1));
-    head.add(at(sph(.17, DM.light), 0, -.1, .22, 1.05, .78, 1.15));              // muzzle
-    head.add(at(sph(.05, DM.light), 0, .14, .23, 1.2, 1.6, .6));                 // blaze
+    head.add(at(sph(.17, DM.light), 0, -.1, .24, 1.0, .74, 1.3));               // muzzle
     const nose = at(sph(.052, DM.nose, 24), 0, -.05, .41, 1.3, .9, .9); head.add(nose);
     const eyes = [];
     for (const s of [-1, 1]) { const e = new T.Group(); e.position.set(s * .12, .07, .245); e.rotation.y = s * .25;
@@ -182,10 +181,10 @@ const R3 = (() => {
     const mO = at(sph(.045, M.mouth, 16), 0, -.17, .34, 1, 1.1, .5); head.add(mO);
     const tongue = at(sph(.05, DM.tongue, 20), 0, -.21, .33, .9, 1.4, .45); head.add(tongue);
     const ears = [];
-    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .25, .14, -.02);
+    for (const s of [-1, 1]) { const g = new T.Group(); g.position.set(s * .27, .17, .02);
       const inner = new T.Group(); inner.rotation.z = -s * .32; g.add(inner);       // cancels poseCat's base cat-ear angle
-      const o = at(sph(.13, DM.furD, 24), s * .05, -.16, 0, .55, 1.25, .32); o.rotation.z = s * .25; inner.add(o); head.add(g); ears.push(g); }
-    const tail = []; for (let i = 0; i < 12; i++) { const m = sph(.06 - i * .002, i > 9 ? DM.light : DM.fur, 16); body.add(m); tail.push(m); }
+      const o = at(sph(.15, DM.furD, 24), s * .09, -.17, .02, .6, 1.35, .35); o.rotation.z = s * .3; o.rotation.y = s * .35; inner.add(o); head.add(g); ears.push(g); }
+    const tail = []; for (let i = 0; i < 8; i++) { const m = sph(.055 - i * .004, i > 6 ? DM.light : DM.fur, 16); body.add(m); tail.push(m); }
     root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, tongue, dog: true };
     return root;
   }
@@ -193,7 +192,9 @@ const R3 = (() => {
     poseCat(dog, o); const u = dog.userData;
     u.tongue.visible = !!o.tongue; u.tongue.position.y = -.21 - (o.tongue || 0) * .03;
     u.head.position.y = .88 - (o.headDrop || 0) * .3; u.head.position.z = .07 + (o.headDrop || 0) * .18;
-    u.tail.forEach((s, i) => { s.position.y = s.position.y * .8 + .14; s.position.z -= .1; });
+    const ph = o.tail || 0, amp = o.tailAmp ?? .35;            // a short thick tail that curls up and wags side to side
+    u.tail.forEach((s, i) => { const k = i / (u.tail.length - 1), sw = Math.sin(ph * 1.4 - k * 1.2) * amp * k;
+      s.position.set(sw * .45, .38 + k * .26, -.38 - k * .1 + k * k * .06); });
   }
   // a stand-up pouch (the real catalog photo on its front); img region = [x0,y0,x1,y1] in 0..1 of the photo
   function makeBag(img, o = {}) {
