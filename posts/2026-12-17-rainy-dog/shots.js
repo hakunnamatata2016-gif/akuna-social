@@ -64,7 +64,7 @@ SHOT(1, { tr: 'whip', cues: L => [[L.find('נעל'), 'pop', .7], [L.find('נלע
     headTilt: -.2, eyes: 'half', mouth: 'flat', brow: -.6, ear: [.3, .3], look: [-.9, 0], scale: .8 });
   R3.frame(ctx, cam, BASE, { bg: '#E6E0D6', key: 1.3, hemi: .7 });
   const [sx, sy] = R3.toScreen(.1, .15, 1.05);
-  hand(ctx, 'נעל מס׳ 1', sx - 250, sy - 150, inv(ch - .05, ch + .3, lt), { col: PAL.ember, size: 90, rot: -.08 });
+  hand(ctx, 'נעל מס׳ 1', 215, sy - 60, inv(ch - .05, ch + .3, lt), { col: PAL.ember, size: 90, rot: -.08 });
 } });
 
 // 2 · THE BUT (dark): the dog alone in a spotlight. "What'll tire him today... isn't the LEGS." — the legs get struck out
