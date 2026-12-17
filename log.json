@@ -97,14 +97,15 @@
   "slug": "2026-12-10-cat-water",
   "blind_review": "6/5/7/6 → 5/6/7/6, פורסם לבקשת לירון",
   "stats": {
-   "ig_views": 164,
-   "ig_avg_watch_s": 6.2,
-   "ig_skip3s_pct": 68.8,
+   "ig_views": 165,
+   "ig_avg_watch_s": 6.17,
+   "ig_skip3s_pct": 69.1,
    "ig_shares": 1,
    "ig_saves": 0,
    "ig_reach": 140,
-   "tt_views": 193,
-   "updated": "2026-12-15"
+   "tt_views": 199,
+   "updated": "2026-12-15",
+   "as_of": "2026-12-17"
   }
  },
  {
@@ -121,7 +122,10 @@
   "product_url": "https://www.a-matata.co.il/items/9024314 (בלי מחיר, האתר לא נגיש בריצה)",
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5219470324658585096",
   "slug": "2026-12-13-monge-label",
-  "stats": {},
+  "stats": {
+   "tt_views": 319,
+   "as_of": "2026-12-17"
+  },
   "time": "21:00"
  },
  {
@@ -138,7 +142,10 @@
   "product_url": "https://www.a-matata.co.il/search?q=vetlife",
   "slug": "2026-12-14-vetlife10",
   "time": "19:30",
-  "stats": {},
+  "stats": {
+   "tt_views": 114,
+   "as_of": "2026-12-17"
+  },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-120250727506949326",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5452868220025851027"
  },
@@ -185,6 +192,42 @@
   "blind_review": [
    "4/5/7/4/4 (v1)"
   ],
+  "stats": {
+   "ig_views": 56,
+   "ig_avg_watch_s": 3.97,
+   "ig_skip3s_pct": 77.3,
+   "ig_reach": 44,
+   "tt_views": 20,
+   "as_of": "2026-12-17"
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "pillar": "store-ad (3D)",
+  "kind": "store-ad",
+  "concept": "פרסומת לחנות",
+  "format": "3D open-loop chaos → calm",
+  "hook_id": 10,
+  "animal": "dog",
+  "template": "story/R3 + makeDog",
+  "bg": "cyclorama beige + rainy window + dark-forest but",
+  "hook": "גשם בחוץ... והכלב משתגע בבית?",
+  "product_url": "https://www.a-matata.co.il/items/9024488 (סופר לקר 1 ק\"ג, 30 ₪, נבדק 17.12)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4009536144591242044",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-2745456058119600761",
+  "slug": "2026-12-17-rainy-dog",
+  "voice": "Sulafat",
+  "review": {
+   "self": [
+    "r1 7-9",
+    "r2 8-9",
+    "r3 9 all"
+   ],
+   "blind": [
+    "3/6/6/3",
+    "4/6/6/3"
+   ]
+  },
   "stats": {}
  }
 ]
