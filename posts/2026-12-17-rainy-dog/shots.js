@@ -38,12 +38,12 @@ SHOT(0, { captions: false, tr: 'whip', cues: L => [[0.02, 'whoosh', .6], [.5, 't
   const cam = angleCam(pushCam(t, lt, { push: .03, shake: 3 }), lt, [[0, 'wide'], [ms - .05, 'dutch']]); cam.z += .2 * (1 - easeOut(inv(0, .6, lt)));
   WIN.userData.draw(t); R3.show(WIN, DOG3, CAT3);
   // zoomies: he dashes left-right across the rug, skids and turns at each end (side view, face readable)
-  const ph = (lt * .75 + .62) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
-  const dx = dir * lerp(-.85, .85, easeIO(u)), turning = u > .85;
+  const ph = (lt * .75 + .22) % 1, dir = ph < .5 ? 1 : -1, u = ph < .5 ? ph * 2 : (ph - .5) * 2;
+  const dx = dir * lerp(-.7, .7, easeIO(u)), turning = u > .85;
   R3.poseDog(DOG3, { x: dx - .1, z: .05, yaw: dir * (turning ? lerp(1.3, 0, inv(.85, 1, u)) : 1.3), hop: Math.abs(Math.sin(lt * 10)) * .4, squash: beat(lt, [ms], .7) + (turning ? .5 : 0), tail: t * 14, tailAmp: .6,
     headTilt: Math.sin(lt * 7) * .12, ear: [Math.sin(lt * 18) * .35, -Math.sin(lt * 18) * .35], eyes: 'wide', look: [0, 0], mouth: 'grin', tongue: 1, scale: 1.0 });
-  const duck = Math.max(0, 1 - Math.abs(dx - .9) * 2);       // Matata flinches each time the dog skids past him
-  R3.poseCat(CAT3, { x: 1.0, z: -.55, yaw: -.5, squash: duck * .8 + beat(lt, [ms], .6), hop: hop(lt, [ms + .05]) * .5, tail: t * 3, tailAmp: .3,
+  const duck = Math.max(0, 1 - Math.abs(dx - .7) * 2);       // Matata flinches each time the dog skids past him
+  R3.poseCat(CAT3, { x: .72, z: -1.0, yaw: -.5, squash: duck * .8 + beat(lt, [ms], .6), hop: hop(lt, [ms + .05]) * .5, tail: t * 3, tailAmp: .3,
     headTilt: -.15 + duck * .1, ear: [.45, .45], eyes: lt > ms ? 'wide' : 'half', mouth: lt > ms ? 'o' : 'flat', brow: -.5, look: [-.8, 0], scale: .8 });
   R3.frame(ctx, cam, BASE, { bg: '#E6E0D6', key: 1.3, hemi: .7 });
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -98,8 +98,8 @@ SHOT(3, { tr: 'cut', cues: L => [[L.find('אף') - .02, 'impact', .9], [L.find('
   R3.poseDog(DOG3, { x: tx, z: tz, yaw: searching ? -.9 : 0, headDrop: searching ? .5 : (lt < hd ? .1 : 0), headNod: (lt < hd ? .1 : 0) + sniff, squash: beat(lt, [af, ch], .7),
     hop: hop(lt, [af + .05]) * .3, tail: t * 9, tailAmp: .5, ear: [-.2, -.2], eyes: lt < hd ? 'wide' : 'open', look: searching ? [-.6, -.6] : [0, 0], mouth: 'smile', scale: 1.12 });
   const ci = lt < sm ? 0 : lt < bb ? 1 : 2;                    // Matata trots to each spot as the treats appear
-  const cx = lerp(.55, spots[ci][0] * .7 + .25, easeOut(inv([hd, sm, bb][ci] - .3, [hd, sm, bb][ci], lt)));
-  R3.poseCat(CAT3, { x: lt < hd ? .9 : cx, z: lt < hd ? -.3 : .5, yaw: -.3, pawUp: [hd, sm, bb].some(a => lt > a - .05 && lt < a + .3) ? 1 : 0, hop: hop(lt, [hd - .25, sm - .25, bb - .25]) * .4,
+  const back = easeIO(inv(bb + .35, bb + .9, lt)); const cx = lerp(lerp(.55, spots[ci][0] * .7 + .25, easeOut(inv([hd, sm, bb][ci] - .3, [hd, sm, bb][ci], lt))), .95, back);
+  R3.poseCat(CAT3, { x: lt < hd ? .9 : cx, z: lt < hd ? -.3 : lerp(.5, -.2, back), yaw: -.3, pawUp: [hd, sm, bb].some(a => lt > a - .05 && lt < a + .3) ? 1 : 0, hop: hop(lt, [hd - .25, sm - .25, bb - .25]) * .4,
     squash: beat(lt, [hd, sm, bb], .5), tail: t * 6, tailAmp: .45, eyes: lt > hd ? 'happy' : 'open', mouth: 'smug', brow: .2, ear: [-.1, -.1], look: [-.4, -.2], scale: .8 });
   R3.frame(ctx, cam, BASE);
   const kA = inv(af - .1, af + .2, lt) * (1 - inv(hd - .2, hd, lt));
