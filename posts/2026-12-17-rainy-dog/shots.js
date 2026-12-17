@@ -97,10 +97,9 @@ SHOT(3, { tr: 'cut', cues: L => [[L.find('אף') - .02, 'impact', .9], [L.find('
   const sniff = Math.sin(lt * 34) * .03;
   R3.poseDog(DOG3, { x: tx, z: tz, yaw: searching ? -.9 : 0, headDrop: searching ? .5 : (lt < hd ? .1 : 0), headNod: (lt < hd ? .1 : 0) + sniff, squash: beat(lt, [af, ch], .7),
     hop: hop(lt, [af + .05]) * .3, tail: t * 9, tailAmp: .5, ear: [-.2, -.2], eyes: lt < hd ? 'wide' : 'open', look: searching ? [-.6, -.6] : [0, 0], mouth: 'smile', scale: 1.12 });
-  const ci = lt < sm ? 0 : lt < bb ? 1 : 2;                    // Matata trots to each spot as the treats appear
-  const back = easeIO(inv(bb + .35, bb + .9, lt)); const cx = lerp(lerp(.55, spots[ci][0] * .7 + .25, easeOut(inv([hd, sm, bb][ci] - .3, [hd, sm, bb][ci], lt))), .95, back);
-  R3.poseCat(CAT3, { x: lt < hd ? .9 : cx, z: lt < hd ? -.3 : lerp(.5, -.2, back), yaw: -.3, pawUp: [hd, sm, bb].some(a => lt > a - .05 && lt < a + .3) ? 1 : 0, hop: hop(lt, [hd - .25, sm - .25, bb - .25]) * .4,
-    squash: beat(lt, [hd, sm, bb], .5), tail: t * 6, tailAmp: .45, eyes: lt > hd ? 'happy' : 'open', mouth: 'smug', brow: .2, ear: [-.1, -.1], look: [-.4, -.2], scale: .8 });
+  // Matata stays beside the bowl (behind the dog's line) and flicks each treat out with a paw as it appears
+  R3.poseCat(CAT3, { x: .92, z: -.45, yaw: -.55, pawUp: [hd, sm, bb].some(a => lt > a - .1 && lt < a + .25) ? 1 : 0, hop: hop(lt, [hd - .1, sm - .1, bb - .1]) * .45,
+    squash: beat(lt, [hd, sm, bb], .5), tail: t * 6, tailAmp: .45, eyes: lt > hd ? 'happy' : 'open', mouth: 'grin', brow: .2, ear: [-.1, -.1], look: [-.4, -.2], scale: .8 });
   R3.frame(ctx, cam, BASE);
   const kA = inv(af - .1, af + .2, lt) * (1 - inv(hd - .2, hd, lt));
   if (kA > 0) { const [nx, ny] = R3.toScreen(DOG3.position.x, 1.0, DOG3.position.z + .5); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(kA * 1.5);
