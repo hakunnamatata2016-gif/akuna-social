@@ -97,15 +97,12 @@
   "slug": "2026-12-10-cat-water",
   "blind_review": "6/5/7/6 → 5/6/7/6, פורסם לבקשת לירון",
   "stats": {
-   "ig_views": 166,
-   "ig_avg_watch_s": 6.13,
-   "ig_skip3s_pct": 69.3,
+   "ig_views": 167,
+   "ig_avg_watch_s": 6.1,
+   "ig_skip3s_pct": 68.8,
    "ig_shares": 1,
-   "ig_saves": 0,
-   "ig_reach": 140,
-   "tt_views": 199,
-   "updated": "2026-12-15",
-   "as_of": "2026-12-18"
+   "ig_reach": 141,
+   "tt_views": 199
   }
  },
  {
@@ -123,8 +120,7 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5219470324658585096",
   "slug": "2026-12-13-monge-label",
   "stats": {
-   "tt_views": 319,
-   "as_of": "2026-12-17"
+   "tt_views": 322
   },
   "time": "21:00"
  },
@@ -143,8 +139,7 @@
   "slug": "2026-12-14-vetlife10",
   "time": "19:30",
   "stats": {
-   "tt_views": 114,
-   "as_of": "2026-12-17"
+   "tt_views": 117
   },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-120250727506949326",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5452868220025851027"
@@ -194,11 +189,11 @@
   ],
   "stats": {
    "ig_views": 59,
-   "ig_avg_watch_s": 5.58,
+   "ig_avg_watch_s": 5.6,
    "ig_skip3s_pct": 75.6,
+   "ig_shares": 0,
    "ig_reach": 44,
-   "tt_views": 20,
-   "as_of": "2026-12-18"
+   "tt_views": 241
   }
  },
  {
@@ -229,13 +224,34 @@
    ]
   },
   "stats": {
-   "ig_views": 74,
-   "ig_avg_watch_s": 3.54,
-   "ig_skip3s_pct": 73.8,
-   "ig_reach": 60,
+   "ig_views": 108,
+   "ig_avg_watch_s": 3.4,
+   "ig_skip3s_pct": 78.5,
    "ig_shares": 1,
-   "as_of": "2026-12-18 (פחות מיממה)"
+   "ig_reach": 92,
+   "tt_views": 203
   },
   "honest_rating": "5/10 (ניתוח 18.12, references/reel-playbook.md)"
+ },
+ {
+  "date": "2026-12-20",
+  "pillar": "product (tip-led, no price)",
+  "kind": "problem",
+  "format": "carousel-7",
+  "hook_id": 3,
+  "animal": "cat",
+  "template": "carousel (new: cover cat + rule per slide + shelf tag)",
+  "bg": "forest/paper/tang/kraft",
+  "hook": "אתם לא מריחים. הוא כן.",
+  "product_url": "https://www.a-matata.co.il/items/9024120 (ריגור מתגבש פחם פעיל 10 ל׳; בלי מחיר, האתר לא נגיש בריצה)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6889745688066671504",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4906698645756136803",
+  "slug": "2026-12-20-litter-nose",
+  "scheduled": "2026-12-20T20:00:00+02:00",
+  "blind_review": [
+   "4/5/5/6",
+   "5/6/6/7"
+  ],
+  "stats": {}
  }
 ]

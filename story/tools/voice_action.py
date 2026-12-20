@@ -44,15 +44,20 @@ def tts(text, voice, style):
         legacy = model.startswith("gemini-2.5")
         body = {"contents": [{"parts": [{"text": (f"{style}\n\n{text}" if legacy and style else text)}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-        if not legacy and style: body["systemInstruction"] = {"parts": [{"text": style}]}
-        for attempt in range(4):
+        # 20.12.2026 (decision 18.12): on gemini-3.x the style goes in speech_metadata.style, never in the spoken text.
+        # Fallbacks if the API rejects that field: systemInstruction, then a short inline directive.
+        if not legacy and style: body["contents"][0]["parts"][0]["speech_metadata"] = {"style": style}
+        for attempt in range(5):
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=300)
             if r.status_code == 429: time.sleep(20 * (attempt + 1)); continue
+            if r.status_code == 400 and "speech_metadata" in body["contents"][0]["parts"][0]:
+                body["contents"][0]["parts"][0].pop("speech_metadata"); body["systemInstruction"] = {"parts": [{"text": style}]}
+                print(f"  {model}: speech_metadata rejected ({r.text[:120]}), trying systemInstruction"); continue
             if r.status_code == 400 and "systemInstruction" in body and ("system" in r.text.lower() or "instruction" in r.text.lower()):
                 # newer TTS models reject a developer/system instruction: put the style inline, as Google's TTS docs do
                 body.pop("systemInstruction")
                 # keep it to one short directive: gemini-3.8 read a long inline style aloud (6.12.2026)
-                say = style if style and len(style) <= 200 else "Say excitedly, fast and smiling, like a fun Hebrew TikTok narrator:"
+                say = style if style and len(style) <= 200 else "Warm, intimate storyteller, calm and sincere:"
                 body["contents"][0]["parts"][0]["text"] = f"{say} {text}"
                 print(f"  {model}: style moved inline (no system instruction support)"); continue
             break
