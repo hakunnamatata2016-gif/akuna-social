@@ -89,10 +89,12 @@ async () => {
 """
 
 def open_page(p, html, w, h):
-    b = p.chromium.launch(executable_path=CHROME, args=["--font-render-hinting=none", "--disable-background-networking", "--no-first-run"])
+    b = p.chromium.launch(executable_path=CHROME, args=["--font-render-hinting=none", "--disable-background-networking", "--no-first-run", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"])
     pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
     pg.goto("file://" + os.path.abspath(html))
     pg.wait_for_load_state("networkidle")
+    # pages with async work (3D scenes) set window.__ready = false at start and true when the frame is drawn
+    pg.wait_for_function("() => window.__ready !== false", timeout=180000)
     rep = pg.evaluate(PREP_JS)
     if rep["missing"]:
         sys.exit(f"FONT FALLBACK — not loaded: {rep['missing']}. Fix @font-face paths before posting.")
