@@ -69,53 +69,37 @@ function fabricTex(base, line, s = 512) { return canvasTex(s, s, (g) => { g.fill
 function blobShadow(r, op, x, z) { const t = canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, `rgba(80,20,0,${op})`); gr.addColorStop(1, 'rgba(80,20,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
   const m = new T.Mesh(new T.PlaneGeometry(r * 2, r * 2), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, .002, z); scene.add(m); }
 
-// ---------- the bottle ----------
+// ---------- the bottle: Solano Solpreme Spray 750 ml (real label from the store's product photo) ----------
 const bottle = new T.Group(); scene.add(bottle);
-const S = 1.0;   // body height ~0.8, total ~1.07
+const labelImg = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = 'media/label.png'; });
 {
-  const prof = [[0, 0], [.15, 0], [.185, .008], [.205, .03], [.212, .07], [.212, .6], [.205, .66], [.18, .71], [.13, .755], [.092, .78], [.088, .8], [.088, .83]].map(([r, y]) => new T.Vector2(r, y));
-  const body = new T.Mesh(new T.LatheGeometry(prof, 96), new T.MeshPhysicalMaterial({ color: '#F7F4EF', roughness: .32, clearcoat: .7, clearcoatRoughness: .18, sheen: .2 }));
-  body.castShadow = true; body.receiveShadow = true; bottle.add(body);
-
-  // label: wraps ~200° of the body
-  const L = Math.PI * 1.12;
-  const lab = canvasTex(1400, 900, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0B7A3F'); gr.addColorStop(1, '#075A2F'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(255,255,255,.06)'; for (let i = -h; i < w; i += 46) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h * .5, 0); g.lineTo(i + h * .5 + 16, 0); g.lineTo(i + 16, h); g.fill(); }
-    g.fillStyle = '#FFC83D'; g.fillRect(0, 0, w, 18); g.fillRect(0, h - 18, w, 18);
-    g.direction = 'rtl'; g.textAlign = 'center'; const cx = w / 2;
-    g.fillStyle = '#FFF4EA'; g.font = '700 150px Fredoka'; g.fillText('סולפרים', cx, 250);
-    g.font = '700 74px Fredoka'; g.fillStyle = '#FFF4EA'; g.fillText('ספריי', cx, 345);
-    g.direction = 'ltr'; g.font = '700 40px Rubik'; g.fillStyle = 'rgba(255,244,234,.75)'; g.fillText('SOLPREME SPRAY', cx, 420);
-    g.fillStyle = '#FFC83D'; g.beginPath(); g.roundRect(cx - 230, 470, 460, 170, 85); g.fill();
-    g.fillStyle = '#0A4D2C'; g.font = '700 150px Karantina'; g.direction = 'ltr'; g.fillText('750', cx + 70, 612);
-    g.direction = 'rtl'; g.font = '700 70px Fredoka'; g.fillText('מ״ל', cx - 110, 600);
-    g.fillStyle = '#FFF4EA'; g.font = '500 56px Rubik'; g.fillText('נגד פרעושים וקרציות', cx, 740);
-    g.font = '500 46px Rubik'; g.fillStyle = 'rgba(255,244,234,.85)'; g.fillText('לכלב ולחתול', cx, 812);
-  });
-  const lg = new T.CylinderGeometry(.2135, .2135, .46, 128, 1, true, -L / 2, L);
-  const label = new T.Mesh(lg, new T.MeshPhysicalMaterial({ map: lab, roughness: .38, clearcoat: .5, clearcoatRoughness: .25 }));
-  label.position.y = .33; bottle.add(label);
-
-  // trigger head: neck, collar, shroud, trigger, nozzle (nozzle points to -x)
-  const green = new T.MeshPhysicalMaterial({ color: '#0B6B37', roughness: .28, clearcoat: .8, clearcoatRoughness: .12 });
-  const dark = new T.MeshPhysicalMaterial({ color: '#08401F', roughness: .35, clearcoat: .6 });
-  const collar = new T.Mesh(new T.CylinderGeometry(.1, .1, .07, 64), green); collar.position.y = .865; collar.castShadow = true; bottle.add(collar);
-  const ribs = new T.Mesh(new T.TorusGeometry(.1, .006, 8, 64), dark); ribs.rotation.x = Math.PI / 2; ribs.position.y = .84; bottle.add(ribs);
-  const ext = (pts, depth, mat, z = 0) => { const sh = new T.Shape(pts.map(([x, y]) => new T.Vector2(x, y)));
-    const g = new T.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 5, curveSegments: 24 }); g.translate(0, 0, -depth / 2 + z);
-    const m = new T.Mesh(g, mat); m.castShadow = true; bottle.add(m); return m; };
-  const shroud = new T.Shape(); shroud.moveTo(.08, .9); shroud.lineTo(.08, 1.0); shroud.quadraticCurveTo(.075, 1.065, .01, 1.07); shroud.lineTo(-.15, 1.065);
-  shroud.quadraticCurveTo(-.215, 1.06, -.225, 1.02); shroud.lineTo(-.225, .995); shroud.quadraticCurveTo(-.2, .975, -.12, .975); shroud.lineTo(-.07, .96); shroud.lineTo(-.06, .9); shroud.lineTo(.08, .9);
-  { const g = new T.ExtrudeGeometry(shroud, { depth: .12, bevelEnabled: true, bevelThickness: .018, bevelSize: .016, bevelSegments: 6, curveSegments: 24 }); g.translate(0, 0, -.06); const m = new T.Mesh(g, green); m.castShadow = true; bottle.add(m); }
-  const trig = new T.Shape(); trig.moveTo(-.075, .955); trig.quadraticCurveTo(-.15, .96, -.165, .9); trig.quadraticCurveTo(-.17, .82, -.14, .79); trig.quadraticCurveTo(-.125, .78, -.12, .8); trig.quadraticCurveTo(-.11, .88, -.07, .91); trig.lineTo(-.075, .955);
-  { const g = new T.ExtrudeGeometry(trig, { depth: .06, bevelEnabled: true, bevelThickness: .01, bevelSize: .008, bevelSegments: 4, curveSegments: 20 }); g.translate(0, 0, -.03); const m = new T.Mesh(g, green); m.castShadow = true; bottle.add(m); }
-  const noz = new T.Mesh(new T.CylinderGeometry(.03, .034, .04, 32), dark); noz.rotation.z = Math.PI / 2; noz.position.set(-.245, 1.02, 0); bottle.add(noz);
-  const tip = new T.Mesh(new T.CircleGeometry(.008, 16), new T.MeshBasicMaterial({ color: '#021a0c' })); tip.rotation.y = -Math.PI / 2; tip.position.set(-.266, 1.02, 0); bottle.add(tip);
+  const black = new T.MeshPhysicalMaterial({ color: '#060606', roughness: .3, clearcoat: 1, clearcoatRoughness: .06, metalness: 0, envMapIntensity: .7 });
+  const prof = [[0, 0], [.16, 0], [.19, .01], [.2, .04], [.2, .93], [.193, .99], [.17, 1.05], [.13, 1.1], [.09, 1.135], [.078, 1.15], [.078, 1.2]].map(([r, y]) => new T.Vector2(r, y));
+  const body = new T.Mesh(new T.LatheGeometry(prof, 128), black); body.castShadow = true; body.receiveShadow = true; bottle.add(body);
+  // label: the real one, cropped from the catalog photo, wrapped over the front (~112°)
+  const L = 1.86;
+  const lab = canvasTex(820, 1400, (g, w, h) => { g.drawImage(labelImg, 0, 0, w, h); });
+  const label = new T.Mesh(new T.CylinderGeometry(.2025, .2025, .59, 128, 1, true, -L / 2, L), new T.MeshPhysicalMaterial({ map: lab, roughness: .4, clearcoat: .4, clearcoatRoughness: .3 }));
+  label.position.y = .16 + .59 / 2; bottle.add(label);
+  // trigger sprayer, black, nozzle to -x
+  const dark = new T.MeshPhysicalMaterial({ color: '#070707', roughness: .4, clearcoat: .5, envMapIntensity: .6 });
+  const white = new T.MeshPhysicalMaterial({ color: '#EDEDED', roughness: .4 });
+  const collar = new T.Mesh(new T.CylinderGeometry(.088, .088, .08, 64), dark); collar.position.y = 1.23; collar.castShadow = true; bottle.add(collar);
+  for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(.088, .004, 6, 64), black); r.rotation.x = Math.PI / 2; r.position.y = 1.205 + i * .02; bottle.add(r); }
+  const sh = new T.Shape(); sh.moveTo(.07, 1.27); sh.lineTo(.07, 1.37); sh.quadraticCurveTo(.065, 1.43, .0, 1.44); sh.lineTo(-.2, 1.43);
+  sh.quadraticCurveTo(-.27, 1.425, -.285, 1.39); sh.lineTo(-.285, 1.365); sh.quadraticCurveTo(-.25, 1.345, -.16, 1.345); sh.lineTo(-.07, 1.33); sh.lineTo(-.055, 1.27); sh.lineTo(.07, 1.27);
+  { const g = new T.ExtrudeGeometry(sh, { depth: .11, bevelEnabled: true, bevelThickness: .018, bevelSize: .016, bevelSegments: 6, curveSegments: 24 }); g.translate(0, 0, -.055); const m = new T.Mesh(g, dark); m.castShadow = true; bottle.add(m); }
+  // the long trigger lever hanging down-left, like the real one
+  const tr = new T.Shape(); tr.moveTo(-.075, 1.33); tr.quadraticCurveTo(-.17, 1.33, -.2, 1.26); tr.quadraticCurveTo(-.235, 1.17, -.215, 1.12); tr.quadraticCurveTo(-.2, 1.1, -.185, 1.12); tr.quadraticCurveTo(-.15, 1.23, -.07, 1.28); tr.lineTo(-.075, 1.33);
+  { const g = new T.ExtrudeGeometry(tr, { depth: .055, bevelEnabled: true, bevelThickness: .01, bevelSize: .008, bevelSegments: 4, curveSegments: 20 }); g.translate(0, 0, -.0275); const m = new T.Mesh(g, dark); m.castShadow = true; bottle.add(m); }
+  // white inner part visible under the shroud (as in the photo)
+  const wp = new T.Mesh(new T.BoxGeometry(.06, .05, .07), white); wp.position.set(-.09, 1.31, 0); bottle.add(wp);
+  const noz = new T.Mesh(new T.BoxGeometry(.05, .06, .075), dark); noz.position.set(-.3, 1.39, 0); bottle.add(noz);
+  const tip = new T.Mesh(new T.CircleGeometry(.009, 16), new T.MeshBasicMaterial({ color: '#000' })); tip.rotation.y = -Math.PI / 2; tip.position.set(-.326, 1.39, 0); bottle.add(tip);
 }
-bottle.scale.setScalar(1.2);
+bottle.scale.setScalar(.92);
 bottle.position.set(STORY ? .2 : .28, 0, .75);
-bottle.rotation.y = .32;       // label faces camera a bit to the right, nozzle aims left-front
+bottle.rotation.y = -.22;       // label faces camera a bit to the right, nozzle aims left-front
 bottle.rotation.z = .04;
 blobShadow(.42, .55, bottle.position.x, bottle.position.z);
 
@@ -144,7 +128,7 @@ blobShadow(.5, .45, DOG.position.x, DOG.position.z);
 // ---------- mist: from the nozzle toward the cushion ----------
 {
   scene.updateMatrixWorld(true);
-  const from = new T.Vector3(-.275, 1.02, 0).applyMatrix4(bottle.matrixWorld);
+  const from = new T.Vector3(-.33, 1.39, 0).applyMatrix4(bottle.matrixWorld);
   const to = new T.Vector3(bed.position.x + .2, .24, bed.position.z + .1);
   const dir = to.clone().sub(from);
   const sprite = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
