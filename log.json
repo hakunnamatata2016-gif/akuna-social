@@ -244,14 +244,31 @@
   "bg": "forest/paper/tang/kraft",
   "hook": "אתם לא מריחים. הוא כן.",
   "product_url": "https://www.a-matata.co.il/items/9024120 (ריגור מתגבש פחם פעיל 10 ל׳; בלי מחיר, האתר לא נגיש בריצה)",
-  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6889745688066671504",
-  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4906698645756136803",
+  "planner_url": "",
   "slug": "2026-12-20-litter-nose",
   "scheduled": "2026-12-20T20:00:00+02:00",
   "blind_review": [
    "4/5/5/6",
    "5/6/6/7"
   ],
+  "stats": {},
+  "status": "לא פורסם: הוחלף לבקשת לירון בפוסט סולפרים (20.12). מוכן לשימוש בעתיד"
+ },
+ {
+  "date": "2026-12-20",
+  "pillar": "product (Liron's pick)",
+  "kind": "product",
+  "format": "post",
+  "hook_id": 10,
+  "animal": "dog+cat",
+  "template": "product scene (illustrated bottle + bed, 3 fact cards)",
+  "bg": "tang",
+  "hook": "טיפלתם בפרעושים? תרססו גם את המיטה.",
+  "product_url": "סולפרים ספריי 750 מ\"ל (Solano Solpreme); קישור לחיפוש באתר; בלי מחיר לבחירת לירון",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6889745688066671504",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4906698645756136803",
+  "slug": "2026-12-20-solpreme",
+  "scheduled": "2026-12-20T20:00:00+02:00",
   "stats": {}
  }
 ]
