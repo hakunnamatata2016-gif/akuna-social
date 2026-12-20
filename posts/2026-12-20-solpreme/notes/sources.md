@@ -1,0 +1,5 @@
+# מקורות: סולפרים ספריי 750 מ"ל (פוסט ראשון 20.12.2026, לבקשת לירון במקום קרוסלת ארגז החול)
+- לירון ביקש: "פרסום על מוצר 750 מ"ל - סולפרם ספריי נגד פרעושים וקרציות לכלב וחתול". בלי מחיר בפוסט (לירון בחר). האתר לא נגיש מכאן, ולכן אין תמונת קטלוג: בקבוק מאויר עם תווית שלנו.
+- יצרן (Solano): https://solano.co.il/?p=662 — "Kills and prevents fleas, ticks, chewing lice, flies and mosquitoes." · "Allowed to use from 1 week of age." · "Do not spray directly on the mouth, eyes and internal ear."
+- 750 מ"ל: https://petproject.hk/products/solano-smart-products-solpreme-spray-flea-tick-home-spray-750ml — "Kills fleas, ticks, and their eggs on contact within seconds." · "Suitable for dogs, cats, and rabbits starting from 7 days (1 week) of age." · "For surrounding areas, spray evenly on bedding, carpets, and resting spots." · "Protects pets and treated household areas for up to 30 days." · מינון 2 לחיצות לק"ג בשיער קצר, 5 בשיער ארוך · נגד כיוון השיער עד שהפרווה לחה מעט.
+- לא נכתב: "טבעי" (החומר הפעיל דינוטפורן, סינתטי), הריון והנקה (מקורות סותרים), תדירות.
