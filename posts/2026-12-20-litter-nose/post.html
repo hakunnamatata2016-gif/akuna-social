@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/brand.css">
+<style>
+/* 20.12 · cats · litter box. Forest field (prev posts: kraft 13.12, paper/leaf 14.12).
+   Hook: "you can't smell it, he can". Illustration: Matata sniffing the box, nose wrinkled.
+   Then a shelf-talker card with 3 rules (sources: WHS, Purina, Richmond SPCA). No price: site not reachable today. */
+.canvas{background:var(--forest)}
+.super{width:1500px;left:-760px;top:-360px;transform:rotate(10deg);--c:rgba(255,255,255,.05)}
+.kicker{position:absolute;top:78px;right:84px;font:700 32px/1 var(--body);color:var(--sun);display:flex;align-items:center;gap:14px}
+.kicker i{display:block;width:46px;height:4px;background:var(--sun);border-radius:4px}
+h1{position:absolute;top:132px;right:80px;width:940px;font:700 128px/1.0 var(--display);color:var(--cream-ink);margin:0;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--sun)}
+.art{position:absolute;left:20px;top:300px;width:600px;height:420px;z-index:2}
+.sub{position:absolute;right:84px;top:420px;width:420px;font:500 34px/1.32 var(--body);color:var(--cream-ink)}
+.sub b{color:var(--sun);font-weight:700}
+.card{position:absolute;left:64px;right:64px;top:724px;height:426px;background:var(--paper);border-radius:22px;padding:34px 44px 0;
+  box-shadow:0 36px 60px -30px rgba(0,0,0,.6);z-index:3}
+.card h2{font:700 30px/1 var(--body);color:var(--ember);margin:0 0 22px;letter-spacing:.5px}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.rules li{position:relative;padding-top:70px}
+.rules .n{position:absolute;top:0;right:0;width:56px;height:56px;border-radius:50%;background:var(--tang);color:#fff;font:700 34px/56px var(--display);text-align:center}
+.rules b{display:block;font:700 40px/1.08 var(--display);color:var(--forest)}
+.rules span{display:block;font:400 28px/1.3 var(--body);color:var(--ink);margin-top:10px}
+.shelf{position:absolute;left:44px;right:44px;bottom:26px;border-top:3px dashed rgba(22,38,28,.22);padding-top:14px;
+  font:500 28px/1.2 var(--body);color:var(--ink);display:flex;justify-content:space-between}
+.shelf b{color:var(--leaf)}
+</style></head>
+<body><div class="canvas grain">
+  <div class="super" data-overlap-ok></div>
+  <div class="kicker"><i></i>חתולים · ארגז חול</div>
+  <h1>אתם לא מריחים. <em>הוא כן.</em></h1>
+
+  <svg class="art" viewBox="0 0 600 420" aria-hidden="true" data-overlap-ok>
+    <!-- floor shadow -->
+    <ellipse cx="250" cy="398" rx="250" ry="16" fill="rgba(0,0,0,.28)"/>
+    <!-- cat body behind the box (sitting, leaning in from the right) -->
+    <ellipse cx="420" cy="300" rx="110" ry="96" fill="#E8641E"/>
+    <path d="M340 250 q30 -10 40 20 M372 236 q30 -8 36 22 M410 228 q28 -2 30 26" stroke="#B84A10" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- tail -->
+    <path d="M520 330 C 575 300, 560 220, 520 210" stroke="#E8641E" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <path d="M548 268 l20 -6 M546 238 l18 -10" stroke="#B84A10" stroke-width="9" stroke-linecap="round"/>
+    <!-- head, tilted down over the box -->
+    <g transform="translate(300 196) rotate(-14)">
+      <path d="M-78 -40 L-62 -122 L-10 -70 Z" fill="#E8641E"/><path d="M-66 -52 L-58 -100 L-28 -68 Z" fill="#F4A9A0"/>
+      <path d="M78 -40 L62 -122 L10 -70 Z" fill="#E8641E"/><path d="M66 -52 L58 -100 L28 -68 Z" fill="#F4A9A0"/>
+      <ellipse cx="0" cy="0" rx="98" ry="84" fill="#E8641E"/>
+      <path d="M-16 -80 l6 26 M16 -80 l-6 26 M0 -84 v28" stroke="#B84A10" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="0" cy="34" rx="50" ry="34" fill="#FFF4EA"/>
+      <!-- squeezed eyes + wavy mouth: "ugh" -->
+      <path d="M-62 -16 l30 12 l-30 12" stroke="#16261C" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 -16 l-30 12 l30 12" stroke="#16261C" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-64 -34 l28 8 M64 -34 l-28 8" stroke="#B84A10" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-12 12 h24 l-12 13 z" fill="#E77F86"/>
+      <path d="M-26 2 q7 -6 14 0 M12 2 q7 -6 14 0" stroke="#B84A10" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-22 42 q5.5 -7 11 0 t11 0 t11 0 t11 0" stroke="#16261C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-46 30 h-50 M-46 40 l-46 10 M46 30 h50 M46 40 l46 10" stroke="#FFF4EA" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <!-- green bandana with the heart -->
+      <path d="M-70 62 Q0 96 70 62 L40 104 Q0 120 -40 104 Z" fill="#078B45"/>
+      <path d="M0 108 c-8 -10 -20 -4 -14 6 l14 12 l14 -12 c6 -10 -6 -16 -14 -6z" fill="#FFF4EA"/>
+    </g>
+    <!-- smell lines rising from the box to the nose -->
+    <g fill="none" stroke="#FFC83D" stroke-width="8" stroke-linecap="round">
+      <path d="M150 250 c-14 -22 14 -36 0 -58 s14 -36 0 -58"/>
+      <path d="M200 248 c-14 -22 14 -36 0 -58"/>
+      <path d="M100 252 c-12 -18 12 -30 0 -48"/>
+    </g>
+    <!-- litter box: blue tray, sand, two clumps -->
+    <path d="M10 286 H390 L370 392 H30 Z" fill="#1A9FD9"/>
+    <rect x="2" y="270" width="396" height="26" rx="10" fill="#1588BB"/>
+    <path d="M18 276 q60 -18 120 -4 t130 -6 t112 6 V282 H18Z" fill="#E9D2AE"/>
+    <ellipse cx="130" cy="272" rx="26" ry="13" fill="#C9A97B"/>
+    <ellipse cx="270" cy="268" rx="20" ry="11" fill="#C9A97B"/>
+    <path d="M60 340 h290" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+
+  <div class="sub">הסיבה מספר 1 שחתול מסרב לארגז: <b>הארגז לא נקי מספיק בשבילו.</b> גם כשלכם נראה שהכול בסדר.</div>
+
+  <div class="card">
+    <h2>3 כללים לארגז שהחתול לא יחרים</h2>
+    <ol class="rules">
+      <li><span class="n">1</span><b>גורפים כל יום</b><span>גושים שנשארים בארגז שולחים אותו לחפש פינה אחרת.</span></li>
+      <li><span class="n">2</span><b>חתול אחד, <span class="num" style="display:inline;font:inherit;color:inherit;margin:0">2</span> ארגזים</b><span>הכלל: ארגז לכל חתול, ועוד אחד.</span></li>
+      <li><span class="n">3</span><b>שוטפים פעם בחודש</b><span>מים חמים וסבון בלי ריח. בושם מרחיק חתולים.</span></li>
+    </ol>
+    <div class="shelf"><span>חול מתגבש נגרף בקלות · <b>ריגור פחם פעיל, 10 ליטר</b></span><span>אצלנו על המדף</span></div>
+  </div>
+
+  <div class="strip">
+    <img class="lockup" src="../../brand/lockup-h.png" alt="אקונה מטטה">
+    <div class="where"><b>ויצמן 24, נתניה</b><br><span class="phone">052-5284448</span> · a-matata.co.il</div>
+  </div>
+</div></body></html>

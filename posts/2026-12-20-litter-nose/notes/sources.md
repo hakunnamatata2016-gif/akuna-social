@@ -1,0 +1,8 @@
+# מקורות: ארגז חול לחתול, "אתם לא מריחים. הוא כן." (פוסט ראשון, קרוסלה, 20.12.2026)
+- **הסיבה הכי נפוצה לסירוב לארגז = ארגז מלוכלך:** Wisconsin Humane Society, Litter Box Success — "The single most common reason for a cat's refusal to use a litter box is because the box is dirty." · "Bacteria left in the litter boxes will smell to the cat, even if you can't smell it." https://www.wihumane.org/resource/litter-box-success/
+- **ארגז לכל חתול ועוד אחד:** WHS — "one per cat, plus one extra." · Purina — "one cat = two boxes." https://www.purina.com/articles/cat/litter/cat-litter-box-tips · https://www.purina.com/articles/cat/behavior/litter/how-many-litter-boxes-per-cat
+- **גורפים כל יום / גושים מרחיקים:** WHS — "The litter should be scooped daily" · Richmond SPCA — "cats are less likely to use a box with clumps left in it." https://richmondspca.org/wp-content/uploads/2026/01/Tips-for-Litter-Box-Success.pdf
+- **שטיפה חודשית, סבון בלי ריח, בושם מרחיק:** Purina — "Wash the litter box monthly with water and a mild detergent" · WHS — "hot water and an unscented dishwashing liquid" · "Perfumed, chemical scents repel cats."
+- **חול מתגבש קל לגריפה:** Purina — "Clumping is generally easier to scoop out" · WHS — "clumps into a firm ball, making scooping easier and cleaner." (לא נטען שפחם פעיל מונע ריח: אין מקור.)
+- **וטרינר קודם:** Richmond SPCA — elimination outside the box "deserves immediate attention", vet check first.
+- **המוצר:** "חול חתולים ריגור מתגבש ואיכותי פחם פעיל (10 ליטר)", https://www.a-matata.co.il/items/9024120 (כותרת העמוד מחיפוש ברשת). האתר לא נגיש בריצה (WebFetch: אישור הרשאה לא נענה), ולכן אין מחיר ואין תמונת מוצר. המוצר לא הופיע קודם ב-log.json.
