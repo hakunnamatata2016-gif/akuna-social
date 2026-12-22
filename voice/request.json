@@ -1,8 +1,7 @@
 {
- "mode": "check",
- "files": [
-  "posts/2026-12-17-rainy-dog/audio/check.wav"
- ],
- "reel": "posts/2026-12-17-rainy-dog",
- "stamp": "20261217-103955"
+ "mode": "tts",
+ "voice": "Algieba",
+ "style": "Warm, intimate storyteller, like a film narrator sharing a secret. Calm and unhurried, quiet suspense, a gentle smile at the end. Sincere, never salesy or hyped.",
+ "reel": "posts/2026-12-22-scratch-sofa",
+ "stamp": "20261222-103054"
 }
