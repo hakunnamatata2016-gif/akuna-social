@@ -9,6 +9,7 @@
 SERIES({ badge: 'נחשו מה זה', look: 'editorial' });
 
 const CAT3 = R3.makeCat(), SOFA = R3.makeSofa(), POST = R3.makeScratcher();
+const EVID = R3.sph(.06, R3.M.filling, 16); EVID.scale.set(1.3, .9, 1.1);   // the evidence: a stuffing tuft stuck on his paw
 const easeIO = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 const sm = (lt, keys) => kf(lt, keys, easeIO);                    // every face/limb channel goes through keyframes, never a 1-frame switch
 const camAt = (lt, a, b, dur, fov) => { const u = easeIO(clamp(lt / dur)); return { pos: a.pos.map((v, i) => lerp(v, b.pos[i], u)), look: a.look.map((v, i) => lerp(v, b.look[i], u)), fov }; };
@@ -54,15 +55,17 @@ const WARM = { bg: '#F3DFC6', key: 1.25, rim: 1.0, noTone: true };
 SHOT(0, { captions: false, cues: L => [[.05, 'pop', .5], [L.find('זה') - .02, 'impact', .7]], draw(ctx, lt, t, L) {
   const zh = L.find('זה');
   const cam = camAt(lt, { pos: [2.2, 1.05, 4.3], look: [1.45, .8, .3] }, { pos: [2.12, 1.03, 3.95], look: [1.45, .82, .3] }, 2.6, 30);
-  R3.show(SOFA, CAT3);
+  R3.show(SOFA, CAT3, EVID);
   fluffFall(lt + .55, 0, FL);
   R3.poseCat(CAT3, { t, x: 1.78, z: .72, yaw: -.32, scale: 1.0,
-    pawUp: sm(lt, [[0, .85], [zh - .2, .85], [zh + .15, .1]]),
+    pawUp: sm(lt, [[0, 0], [zh - .25, 0], [zh + .05, .95], [zh + .9, .95], [zh + 1.3, .35]]),   // 'who, me?' paw down... then the paw with the tuft comes up on THIS
     eyes: 'open', eyeK: sm(lt, [[0, 1.18], [zh - .1, 1.18], [zh + .12, .62], [zh + .9, .7]]),     // big innocent eyes -> a guilty half-squint on "THIS"
     look: sm(lt, [[0, [-.2, 0]], [zh - .15, [-.2, 0]], [zh + .1, [-.9, -.3]], [zh + .7, [0, 0]]]),
     brow: sm(lt, [[0, .5], [zh, .5], [zh + .15, -.3]]), mouthO: 0, grin: sm(lt, [[zh, 0], [zh + .2, .8]]),
     headTilt: sm(lt, [[0, .12], [zh + .1, -.14]]), headYaw: sm(lt, [[0, 0], [zh, 0], [zh + .2, -.25], [zh + .9, 0]]),
     ear: [sm(lt, [[0, -.1], [zh + .1, .25]]), sm(lt, [[0, -.1], [zh + .1, .25]])], tail: t * 2.2, tailAmp: .28 });
+  CAT3.updateMatrixWorld(true); const pp = CAT3.userData.legs[1].localToWorld(new R3.T.Vector3(0, -.3, .06)); EVID.position.copy(pp);
+  EVID.scale.setScalar(.001 + 1.1 * easeOut(inv(zh - .2, zh + .1, lt))); EVID.rotation.z = lt * .6;
   R3.frame(ctx, null, cam, WARM);
   const [dx, dy] = R3.toScreen(1.28, .6, .55);
   headline(ctx, 'נחשו מי עשה את זה?', 380, 1, { size: 104 });
