@@ -1,7 +1,8 @@
 {
- "mode": "tts",
- "voice": "Algieba",
- "style": "Warm, intimate storyteller, like a film narrator sharing a secret. Calm and unhurried, quiet suspense, a gentle smile at the end. Sincere, never salesy or hyped.",
+ "mode": "check",
+ "files": [
+  "posts/2026-12-22-scratch-sofa/audio/check.wav"
+ ],
  "reel": "posts/2026-12-22-scratch-sofa",
- "stamp": "20261222-103054"
+ "stamp": "20261222-104351"
 }
