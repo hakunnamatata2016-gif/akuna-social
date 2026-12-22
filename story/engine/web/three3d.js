@@ -308,11 +308,11 @@ const R3 = (() => {
     const arms = []; for (const s of [-1, 1]) { const a = new T.Group(); a.position.set(s * 1.28, 0, 0);
       a.add(mesh(roundBox(.28, .5, 1.02, .1), fab, 0, .45, 0)); const roll = mesh(new T.CapsuleGeometry(.17, .78, 8, 24), fab, 0, .72, .02); roll.rotation.x = Math.PI / 2; a.add(roll); g.add(a); arms.push(a); }
     // damage on the right arm's front face (x>0): pale torn stripes + loose threads + stuffing
-    const torn = new T.MeshStandardMaterial({ color: '#F1E6D2', roughness: .95 }), thread = new T.MeshStandardMaterial({ color: '#2C7A4E', roughness: .9 });
+    const torn = new T.MeshStandardMaterial({ color: '#5E9C78', roughness: .95 }), thread = new T.MeshStandardMaterial({ color: '#2C7A4E', roughness: .9 });
     const R = rng(5), dmg = new T.Group(); dmg.position.set(1.28, 0, .52); g.add(dmg);
     for (let i = 0; i < 4; i++) { const m = mesh(new T.BoxGeometry(.012, .22 + R() * .1, .008), torn, -.08 + i * .05, .56 + R() * .05, .005); m.rotation.z = (R() - .5) * .2; dmg.add(m); }
     for (let i = 0; i < 14; i++) { const th = mesh(new T.CylinderGeometry(.004, .003, .08 + R() * .12, 5), thread, -.12 + R() * .24, .34 + R() * .1, .03); th.rotation.set(R() * .5, 0, (R() - .5) * .9); dmg.add(th); }
-    const fluff = []; for (let i = 0; i < 4; i++) { const f = sph(.045 + R() * .03, M.filling, 14); f.scale.set(1.2, .8, 1); f.position.set(-.06 + R() * .14, .64 + R() * .1, .05); dmg.add(f); fluff.push(f); }
+    const fluff = []; for (let i = 0; i < 4; i++) { const f = sph(.022 + R() * .014, M.filling, 14); f.scale.set(1.3, .8, 1); f.position.set(-.06 + R() * .14, .64 + R() * .1, .05); dmg.add(f); fluff.push(f); }
     g.userData = { arms, dmg, fluff, fab }; return g;
   }
   // a cat scratching post: carpeted base, sisal-rope post, carpeted top, a pom-pom on a string (generic shape, no brand)

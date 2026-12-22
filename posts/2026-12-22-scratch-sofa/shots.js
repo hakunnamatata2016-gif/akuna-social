@@ -65,7 +65,7 @@ SHOT(0, { captions: false, cues: L => [[.05, 'pop', .5], [L.find('זה') - .02, 
     headTilt: sm(lt, [[0, .12], [zh + .1, -.14]]), headYaw: sm(lt, [[0, 0], [zh, 0], [zh + .2, -.25], [zh + .9, 0]]),
     ear: [sm(lt, [[0, -.1], [zh + .1, .25]]), sm(lt, [[0, -.1], [zh + .1, .25]])], tail: t * 2.2, tailAmp: .28 });
   CAT3.updateMatrixWorld(true); const pp = CAT3.userData.legs[1].localToWorld(new R3.T.Vector3(0, -.3, .06)); EVID.position.copy(pp);
-  EVID.scale.setScalar(.001 + 1.1 * easeOut(inv(zh - .2, zh + .1, lt))); EVID.rotation.z = lt * .6;
+  EVID.scale.setScalar(.001 + .75 * easeOut(inv(zh - .2, zh + .1, lt))); EVID.rotation.z = lt * .6;
   R3.frame(ctx, null, cam, WARM);
   const [dx, dy] = R3.toScreen(1.28, .6, .55);
   headline(ctx, 'נחשו מי עשה את זה?', 380, 1, { size: 104 });
