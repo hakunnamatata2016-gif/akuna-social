@@ -270,5 +270,22 @@
   "slug": "2026-12-20-solpreme",
   "scheduled": "2026-12-20T20:00:00+02:00",
   "stats": {}
+ },
+ {
+  "date": "2026-12-22",
+  "pillar": "story-reel (3D)",
+  "kind": "trivia",
+  "format": "3D guess-who open-loop",
+  "concept": "נחשו מה זה",
+  "hook_id": 16,
+  "animal": "cat",
+  "template": "story/ R3 (sofa + scratcher)",
+  "bg": "cream + forest-green sofa",
+  "hook": "נחשו... מי עשה את זה?",
+  "product_url": "(בלי מוצר ספציפי: עמוד גירוד גנרי; קטגוריית משטחי גירוד https://www.a-matata.co.il/items~92~228.htm; האתר לא נגיש בריצה, בלי מחיר ובלי תמונה)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=7224169273126503613",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5914120298029300641",
+  "slug": "2026-12-22-scratch-sofa",
+  "stats": {}
  }
 ]
