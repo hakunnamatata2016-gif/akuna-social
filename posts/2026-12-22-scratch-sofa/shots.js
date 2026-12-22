@@ -96,7 +96,7 @@ SHOT(1, { cues: L => [[L.find('בוקר') - .1, 'sparkle', .5], [L.find('מתע�
 } });
 
 // 2 · THE BUT: the room goes dark, one warm spot from above, the sofa falls away into shadow. He sits, calm, and gives a slow blink.
-SHOT(2, { but: true, cues: L => [[L.find('הורס'), 'tick', .5], [L.find('מדבר') - .05, 'sparkle', .6]], draw(ctx, lt, t, L) {
+SHOT(2, { but: true, dark: true, cues: L => [[L.find('הורס'), 'tick', .5], [L.find('מדבר') - .05, 'sparkle', .6]], draw(ctx, lt, t, L) {
   const hr = L.find('הורס'), md = L.find('מדבר');
   const cam = camAt(lt, { pos: [.2, 1.1, 5.0], look: [.2, .78, .6] }, { pos: [.2, 1.08, 4.45], look: [.2, .8, .6] }, L.le + .8, 28);
   R3.show(SOFA, CAT3);
