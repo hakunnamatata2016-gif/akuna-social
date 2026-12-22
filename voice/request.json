@@ -1,8 +1,7 @@
 {
- "mode": "check",
- "files": [
-  "posts/2026-12-22-scratch-sofa/audio/check.wav"
- ],
+ "mode": "tts",
+ "voice": "Achird",
+ "style": "Warm, cheerful and smiling, like a friendly neighbourhood pet-shop owner telling a funny little story about his cat to a customer. Bright, relaxed, natural conversational pace, light playful humour. Clear full voice, never whispery, never dramatic, no suspense, no deep movie-trailer tone.",
  "reel": "posts/2026-12-22-scratch-sofa",
- "stamp": "20261222-105757"
+ "stamp": "20261222-112049"
 }
