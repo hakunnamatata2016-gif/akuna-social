@@ -55,6 +55,11 @@ def sfx(kind):
         tt = t(.8); f = 140 + 70 * np.sin(tt * 23) + 40 * np.sin(tt * 61)
         s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.55 + .45 * np.sin(tt * 37))
         return .6 * s * np.minimum(1, tt / .03) * np.exp(-tt / .45)
+    if kind == "mrrp":       # Matata's signature: a short rising-falling trill, the same in every reel
+        tt = t(.34); f = 520 + 380 * np.sin(np.clip(tt / .34, 0, 1) * np.pi) ** .7
+        trill = .75 + .25 * np.sin(2 * np.pi * 28 * tt)
+        s = (np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * trill
+        return .7 * s * np.minimum(1, tt / .015) * np.exp(-np.maximum(0, tt - .18) / .07)
     if kind == "whoosh":
         return st.sfx("whoosh")
     return st.sfx(kind)

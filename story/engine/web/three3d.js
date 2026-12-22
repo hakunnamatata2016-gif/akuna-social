@@ -66,6 +66,12 @@ const R3 = (() => {
   key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02; scene.add(key);
   const rim = new T.DirectionalLight('#FFD39C', 1.4); rim.position.set(2.6, 2.4, -3); scene.add(rim);
   const fill = new T.PointLight('#FFE7CF', .5, 12); fill.position.set(2.2, 1.4, 3.5); scene.add(fill);
+  { const pm = new T.PMREMGenerator(renderer), es = new T.Scene(), bg = new T.BoxGeometry();
+    const room = new T.Mesh(bg, new T.MeshBasicMaterial({ color: '#8C7A68', side: T.BackSide })); room.scale.set(12, 8, 12); room.position.y = 3; es.add(room);
+    const panel = (x, y, z, sx, sy, sz, k, col = '#FFF3E2') => { const m = new T.Mesh(bg, new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k) })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); es.add(m); };
+    panel(-3, 6.8, 2, 3, .1, 3, 3.2); panel(5.8, 3, -1, .1, 2.4, 3.2, 1.6); panel(0, 2.4, 5.8, 3.4, 2, .1, 1.0); panel(-5.8, 2, -2, .1, 1.6, 2, .8, '#FFD9B0');
+    room.material.color.set('#3A322B');
+    scene.environment = pm.fromScene(es, .035).texture; }
   const SET = new T.Group(); scene.add(SET);
   const floor = new T.Mesh(new T.PlaneGeometry(30, 30), M.floor); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; SET.add(floor);
   // a curved cyclorama: the wall bends into the floor, no hard seam (studio look)
@@ -125,19 +131,25 @@ const R3 = (() => {
     [[0, .2, .22], [-.07, .19, .2], [.07, .19, .2]].forEach(([x, y, z], k) => { const m = at(sph(.022, sm, 12), x, y, z, 1, 2.4, .5); m.rotation.z = x * 3; head.add(m); });
     // tail: a chain of spheres along a curve that sways
     const tail = []; for (let i = 0; i < 22; i++) { const m = sph(.055 - i * .0008, i > 18 ? M.cream : M.furPlain, 16); body.add(m); tail.push(m); }
-    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso };
+    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, torsoS: torso.scale.clone() };
     return root;
   }
   // pose: {x, z, yaw, hop, squash, headTilt, headYaw, headNod, ear:[l,r], eyes:'open|wide|half|closed|happy', look:[x,y], mouth:'smile|o|flat', pawUp, tail, tailAmp, scale}
   function poseCat(cat, o = {}) {
     const u = cat.userData; cat.position.set(o.x || 0, (o.hop || 0) * .35, o.z || 0); cat.rotation.y = o.yaw || 0; const sc = o.scale || 1;
     const sq = o.squash || 0; cat.scale.set(sc * (1 + sq * .1), sc * (1 - sq * .13), sc * (1 + sq * .1));
-    u.head.rotation.set(o.headNod || 0, o.headYaw || 0, o.headTilt || 0);
-    const e = o.eyes || 'open', ys = { open: 1, wide: 1.22, half: .5, closed: .08, happy: .1 }[e] ?? 1;
+    u.head.rotation.set((o.headNod || 0) + (o.rear || 0) * .8, o.headYaw || 0, o.headTilt || 0);
+    const e = o.eyes || 'open'; let ys = typeof o.eyeK === 'number' ? o.eyeK : ({ open: 1, wide: 1.22, half: .5, closed: .08, happy: .1 }[e] ?? 1);
+    if (o.t != null) ys *= 1 - .92 * blinkK(o.t, o.blinkSeed || 1);
+    if (o.t != null && u.torso && u.torsoS) { const b = 1 + .016 * Math.sin(o.t * TAU / 3); u.torso.scale.set(u.torsoS.x * b, u.torsoS.y * b, u.torsoS.z * (1 + .008 * Math.sin(o.t * TAU / 3))); }
+    const rear = o.rear || 0; u.body.rotation.x = -rear * .95; u.body.position.y = rear * .06; u.body.position.z = -rear * .12;
+    if (o.stretch) { const s2 = o.stretch; cat.scale.z *= 1 + .22 * s2; cat.scale.y *= 1 - .1 * s2; }
     u.eyes.forEach((E, i) => { E.g.scale.set(e === 'wide' ? 1.12 : 1, ys, 1); E.g.position.y = .035 + (e === 'happy' ? .012 : 0);
       const lk = o.look || [0, 0]; E.pu.position.x = lk[0] * .022; E.pu.position.y = lk[1] * .022; E.pu.scale.set(e === 'wide' ? .7 : .85, e === 'wide' ? 1.0 : 1.2, .45); });
     const br = o.brow || 0; u.brows.forEach((b, i) => { b.position.y = .19 + br * .02; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * br * .35; });
     const m = o.mouth || 'smile'; u.mW.visible = m !== 'o'; u.mO.visible = m === 'o'; u.mW.scale.set(m === 'grin' ? 1.3 : 1, m === 'flat' ? .4 : (m === 'grin' ? 1.4 : 1), 1);
+    if (typeof o.mouthO === 'number') { const k = clamp(o.mouthO); u.mO.visible = k > .03; u.mO.scale.set(.4 + .6 * k, (.4 + .8 * k) * 1.2, .5); u.mW.visible = k < .5; }
+    if (typeof o.grin === 'number') u.mW.scale.set(1 + .3 * o.grin, 1 + .4 * o.grin, 1);
     const er = o.ear || [0, 0]; u.ears[0].rotation.z = .32 + er[0]; u.ears[1].rotation.z = -.32 - er[1];
     u.legs[1].rotation.x = -(o.pawUp || 0) * 1.6; u.legs[0].rotation.x = -(o.pawUpL || 0) * 1.6;
     const ph = o.tail || 0, amp = o.tailAmp ?? .35;
@@ -185,7 +197,7 @@ const R3 = (() => {
       const inner = new T.Group(); inner.rotation.z = -s * .32; g.add(inner);       // cancels poseCat's base cat-ear angle
       const o = at(sph(.15, DM.furD, 24), s * .09, -.17, .02, .6, 1.35, .35); o.rotation.z = s * .3; o.rotation.y = s * .35; inner.add(o); head.add(g); ears.push(g); }
     const tail = []; for (let i = 0; i < 8; i++) { const m = sph(.055 - i * .004, i > 6 ? DM.light : DM.fur, 16); body.add(m); tail.push(m); }
-    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, tongue, dog: true };
+    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, tongue, dog: true, torsoS: torso.scale.clone() };
     return root;
   }
   function poseDog(dog, o = {}) {
@@ -277,6 +289,49 @@ const R3 = (() => {
     const m = new T.Mesh(new T.LatheGeometry(pts, 48), mat); m.castShadow = true; m.receiveShadow = true; return m;
   }
 
+  // blink: 3-5 frames closing, short hold, 2-4 opening, every 2.4-4 s (deterministic per seed)
+  function blinkK(t, seed = 1) { const R = rng(seed * 7 + 3); let a = .7 + R() * 1.2; while (a < t + .5) { const d = t - a; if (d >= 0 && d < .3) return d < .12 ? d / .12 : d < .16 ? 1 : 1 - (d - .16) / .14; a += 2.4 + R() * 1.6; } return 0; }
+  // rounded box: every vertex pushed out from an inner box by r (soft upholstery, no hard edges)
+  function roundBox(w, h, d, r, seg = 10) { const g = new T.BoxGeometry(w, h, d, seg, seg, seg), p = g.attributes.position, v = new T.Vector3(), c = new T.Vector3();
+    const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(clamp(v.x, -hx, hx), clamp(v.y, -hy, hy), clamp(v.z, -hz, hz)); const n = v.clone().sub(c); if (n.lengthSq() > 1e-9) n.normalize().multiplyScalar(r); v.copy(c).add(n); p.setXYZ(i, v.x, v.y, v.z); }
+    g.computeVertexNormals(); return g; }
+  const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; };
+  // a velvet sofa (forest green) with a scratched right arm: shredded threads + stuffing tufts (userData.fluff to animate)
+  function makeSofa(o = {}) {
+    const g = new T.Group(), fab = new T.MeshPhysicalMaterial({ map: (() => { const t = noiseTex(o.col || '#0E5A35', 26, 21); t.repeat.set(3, 3); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })(), roughness: .92, sheen: 1, sheenColor: C('#7ED3A2'), sheenRoughness: .45 });
+    const wood = new T.MeshStandardMaterial({ color: '#5A3A22', roughness: .55 });
+    g.add(mesh(roundBox(2.7, .34, 1.0, .08), fab, 0, .33, 0));
+    for (const s of [-1, 1]) g.add(mesh(roundBox(1.12, .2, .82, .09), fab, s * .58, .6, .07));
+    g.add(mesh(roundBox(2.7, .82, .3, .12), fab, 0, .84, -.38));
+    for (const s of [-1, 1]) for (const z of [-.38, .38]) g.add(mesh(new T.CylinderGeometry(.035, .025, .16, 12), wood, s * 1.22, .08, z));
+    const arms = []; for (const s of [-1, 1]) { const a = new T.Group(); a.position.set(s * 1.28, 0, 0);
+      a.add(mesh(roundBox(.28, .5, 1.02, .1), fab, 0, .45, 0)); const roll = mesh(new T.CapsuleGeometry(.17, .78, 8, 24), fab, 0, .72, .02); roll.rotation.x = Math.PI / 2; a.add(roll); g.add(a); arms.push(a); }
+    // damage on the right arm's front face (x>0): pale torn stripes + loose threads + stuffing
+    const torn = new T.MeshStandardMaterial({ color: '#F1E6D2', roughness: .95 }), thread = new T.MeshStandardMaterial({ color: '#2C7A4E', roughness: .9 });
+    const R = rng(5), dmg = new T.Group(); dmg.position.set(1.28, 0, .52); g.add(dmg);
+    for (let i = 0; i < 4; i++) { const m = mesh(new T.BoxGeometry(.012, .22 + R() * .1, .008), torn, -.08 + i * .05, .56 + R() * .05, .005); m.rotation.z = (R() - .5) * .2; dmg.add(m); }
+    for (let i = 0; i < 14; i++) { const th = mesh(new T.CylinderGeometry(.004, .003, .08 + R() * .12, 5), thread, -.12 + R() * .24, .34 + R() * .1, .03); th.rotation.set(R() * .5, 0, (R() - .5) * .9); dmg.add(th); }
+    const fluff = []; for (let i = 0; i < 4; i++) { const f = sph(.045 + R() * .03, M.filling, 14); f.scale.set(1.2, .8, 1); f.position.set(-.06 + R() * .14, .64 + R() * .1, .05); dmg.add(f); fluff.push(f); }
+    g.userData = { arms, dmg, fluff, fab }; return g;
+  }
+  // a cat scratching post: carpeted base, sisal-rope post, carpeted top, a pom-pom on a string (generic shape, no brand)
+  function makeScratcher(o = {}) {
+    const g = new T.Group(), H = o.h || 1.15;
+    const carpet = new T.MeshPhysicalMaterial({ map: (() => { const t = noiseTex(o.carpet || '#E8D4B4', 30, 31); t.repeat.set(2, 2); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })(), roughness: .95, sheen: .8, sheenColor: C('#FFFFFF'), sheenRoughness: .6 });
+    const sc = document.createElement('canvas'); sc.width = 64; sc.height = 512; const sx = sc.getContext('2d'); sx.fillStyle = '#C9A06A'; sx.fillRect(0, 0, 64, 512);
+    for (let y = 0; y < 512; y += 8) { const gr = sx.createLinearGradient(0, y, 0, y + 8); gr.addColorStop(0, '#8E6A3C'); gr.addColorStop(.45, '#E2BE88'); gr.addColorStop(1, '#8E6A3C'); sx.fillStyle = gr; sx.fillRect(0, y, 64, 8); }
+    const st2 = new T.CanvasTexture(sc); st2.encoding = T.sRGBEncoding; st2.wrapS = st2.wrapT = T.RepeatWrapping; st2.repeat.set(3, 3); st2.anisotropy = 8;
+    const sisal = new T.MeshStandardMaterial({ map: st2, roughness: .95 });
+    g.add(mesh(roundBox(.72, .09, .72, .035), carpet, 0, .045, 0));
+    g.add(mesh(new T.CylinderGeometry(.115, .115, H, 40, 1), sisal, 0, .09 + H / 2, 0));
+    g.add(mesh(roundBox(.5, .07, .5, .03), carpet, 0, .09 + H + .035, 0));
+    const pom = new T.Group(); pom.position.set(.2, .09 + H, .2); g.add(pom);
+    const str = mesh(new T.CylinderGeometry(.006, .006, .3, 6), new T.MeshStandardMaterial({ color: '#F4EDE2' }), 0, -.15, 0); pom.add(str);
+    const ball = sph(.055, new T.MeshPhysicalMaterial({ color: '#E8641E', roughness: .95, sheen: 1, sheenColor: C('#FFC08A') }), 20); ball.position.y = -.33; pom.add(ball);
+    g.userData = { pom, top: .09 + H + .07 }; return g;
+  }
+
   // ---------- camera from the 2D engine's cam {x,y,z,r} ----------
   // base: {pos:[x,y,z], look:[x,y,z], fov}. The 2D cam's drift / zoom / roll / angle snaps map onto it.
   const V = (a) => new T.Vector3(a[0], a[1], a[2]);
@@ -296,12 +351,13 @@ const R3 = (() => {
   const live = new T.Group(); scene.add(live);
   function frame(ctx, cam2d, base, o = {}) {
     if (o.bg) { scene.background = C(o.bg); M.wall.color.set(o.wall || o.bg); scene.fog.color.set(o.bg); } else { scene.background = C('#F4E5D2'); M.wall.color.set('#F4E5D2'); scene.fog.color.set('#F4E5D2'); }
-    key.intensity = o.key ?? 1.6; hemi.intensity = o.hemi ?? .6; rim.intensity = o.rim ?? 1.4; M.floor.color.set(o.floor || '#FFFFFF');
+    key.intensity = o.key ?? 1.6; hemi.intensity = o.hemi ?? (scene.environment ? .32 : .6); rim.intensity = o.rim ?? 1.4; M.floor.color.set(o.floor || '#FFFFFF');
+    renderer.toneMapping = o.noTone ? T.NoToneMapping : T.ACESFilmicToneMapping; renderer.toneMappingExposure = o.exposure ?? .9;   // NoToneMapping keeps the brand orange (ACES turns it peach)
     setCam(cam2d, base);
     renderer.render(scene, camera);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(renderer.domElement, 0, 0, W, H); ctx.restore();
   }
   // keep only the objects a shot wants visible
   function show(...objs) { live.children.slice().forEach(c => live.remove(c)); objs.filter(Boolean).forEach(o => live.add(o)); }
-  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeDog, poseDog, makeBag, makeWindow, makeSlipper, makeTub, makePillow, openPillow, makeBowl, setCam, toScreen, frame, show, sph, at };
+  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeDog, poseDog, makeBag, makeWindow, makeSlipper, makeTub, makePillow, openPillow, makeBowl, makeSofa, makeScratcher, roundBox, blinkK, setCam, toScreen, frame, show, sph, at };
 })();
