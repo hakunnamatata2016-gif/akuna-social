@@ -261,10 +261,11 @@ def action_request(reel, req, wait_for, timeout=1500):
             if st.get("stamp") == req["stamp"]: return st
     sys.exit("TIMEOUT: the voice Action did not answer (check the Actions tab on GitHub)")
 
-VOICE = "Algieba"  # 18.12.2026 Liron: male, emotional, a real narrator (Puck childish, Charon flat, Sulafat female). Compare: Achird, Enceladus
-# short English style, as Google recommends; voice_action.py sends it in speech_metadata.style (not in the spoken text)
-STYLE = ("Warm, intimate storyteller, like a film narrator sharing a secret. Calm and unhurried, quiet suspense, "
-         "a gentle smile at the end. Sincere, never salesy or hyped.")
+VOICE = "Achird"  # 22.12.2026 Liron: Algieba + the "film narrator, quiet suspense" style sounded creepy. Achird + a friendly shop-owner style: "the voice is excellent".
+# (history: Puck childish, Charon flat, Sulafat female, Algieba creepy with the suspense style)
+# short English style (<= 200 chars, so every fallback path in voice_action.py keeps it); sent in speech_metadata.style, not in the spoken text
+STYLE = ("Warm, cheerful, smiling neighbourhood pet-shop owner telling a customer a funny story about his cat. Bright, relaxed, conversational. Never whispery, dramatic or suspenseful.")
+
 def cmd_voice(reel, voice=VOICE, reuse=False, style=None):
     st = action_request(reel, {"mode": "align" if reuse else "tts", "voice": voice,
                                "style": style or STYLE},

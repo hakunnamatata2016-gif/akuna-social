@@ -92,7 +92,8 @@
 | 24–26.5 | **כרטיס סיום** קצר, fade-out ולופ לפריים 0 | – |
 
 ### 5. הקריין (לירון: גבר, רגש, קריין אמיתי, לא "היי")
-- **קול:** גבר. ברירת מחדל **Algieba** ("Smooth", חם וקולנועי). להשוואה: **Achird** ("Friendly") או **Enceladus** ("Breathy", אינטימי). לא: Puck (ילדותי), Charon (שטוח), Fenrir ו-Sadachbia (מתלהבים מדי).
+- **22.12.2026, לירון:** Algieba עם הסגנון למטה נשמע קריפי. **ברירת מחדל: Achird** עם: `Warm, cheerful, smiling neighbourhood pet-shop owner telling a customer a funny story about his cat. Bright, relaxed, conversational. Never whispery, dramatic or suspenseful.` ("הקול מצוין"). מה שלמטה נשאר כהיסטוריה.
+- **קול (עד 22.12):** גבר. ברירת מחדל **Algieba** ("Smooth", חם וקולנועי). להשוואה: **Achird** ("Friendly") או **Enceladus** ("Breathy", אינטימי). לא: Puck (ילדותי), Charon (שטוח), Fenrir ו-Sadachbia (מתלהבים מדי).
 - **סגנון (באנגלית, קצר, כמו שגוגל ממליצה):**
   `Warm, intimate storyteller, like a film narrator sharing a secret. Calm and unhurried, quiet suspense, a gentle smile at the end. Sincere, never salesy or hyped.`
 - **תיקון טכני (לפני ההקלטה הבאה):** ב-gemini-3.8-flash-tts, השדה `text` נקרא מילה במילה. הוראת הסגנון צריכה ללכת ל-`contents[].parts[].speech_metadata.style`, ולא לתוך הטקסט (`voice_action.py`, שורות 52–57). זו כנראה הסיבה שהקריין הקריא את ההוראה באנגלית בקול. ב-2.5 (גיבוי) הסגנון נשאר בתוך הטקסט.
