@@ -84,7 +84,7 @@ SHOT(0, { captions: false, cues: L => [[.03, 'whoosh', .45], [.35, 'tick', .4], 
     look: sm(lt, [[0, [-.6, 0]], [gs - .2, [-.6, 0]], [gs + .1, [0, 0]]]), mouthO: sm(lt, [[0, .15], [gs - .2, .15], [gs + .1, .55]]),
     ear: [sm(lt, [[0, .35], [gs, .35], [gs + .2, -.1]]), sm(lt, [[0, .35], [gs, .35], [gs + .2, -.1]])], pawUp: .25 + .2 * shove * (1 - inv(gs - .2, gs + .1, lt)), tail: t * 2.4, tailAmp: .3 });
   R3.frame(ctx, null, cam, HOME);
-  rainVeil(ctx, t, .16);
+
   headline(ctx, 'סוחבים שק בגשם?', 372, 1, { size: 112, col: PAL.forest });
 } });
 
@@ -108,7 +108,7 @@ SHOT(1, { cues: L => [[L.find('כבד'), 'impact', .6], [L.find('רעב') - .05,
     eyes: 'open', eyeK: sm(lt, [[0, 1.15], [gb + .2, 1.15], [gb + .4, 1.25]]), brow: sm(lt, [[0, .5], [gb, .5], [gb + .3, .8]]), mouthO: 0, grin: .3, tongue: lt < gb ? .7 : 0,
     headTilt: sm(lt, [[0, .18], [ra, .18], [ra + .4, -.12]]), ear: [-.15, -.15], tail: t * 9, tailAmp: .45 });
   R3.frame(ctx, null, cam, HOME);
-  rainVeil(ctx, t, .12);
+
   const [cx, cy] = R3.toScreen(.88, 1.15, .3);
   hand(ctx, 'אוף...', cx + 70, cy - 120, inv(mt - .05, mt + .3, lt), { col: PAL.ember, size: 100, rot: .06 });
 } });
