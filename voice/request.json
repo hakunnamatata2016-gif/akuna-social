@@ -1,8 +1,7 @@
 {
- "mode": "check",
- "files": [
-  "posts/2026-12-22-scratch-sofa/audio/check.wav"
- ],
- "reel": "posts/2026-12-22-scratch-sofa",
- "stamp": "20261222-112710"
+ "mode": "tts",
+ "voice": "Achird",
+ "style": "Warm, cheerful, smiling neighbourhood pet-shop owner telling a customer a funny story about his cat. Bright, relaxed, conversational. Never whispery, dramatic or suspenseful.",
+ "reel": "posts/2026-12-24-rain-delivery",
+ "stamp": "20261224-103021"
 }
