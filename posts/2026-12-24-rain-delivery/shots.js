@@ -55,7 +55,7 @@ function rainVeil(ctx, t, a = .22) {
 // a generic chat on a phone (not any app's UI): header with the store name, two bubbles
 function phone(ctx, k, kMsg, kReply, t) {
   if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const x = 96, y = 470 + (1 - easeOut(k)) * 900, w = 400, h = 660; ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-.05 * easeOut(k)); ctx.translate(-(x + w / 2), -(y + h / 2));
+  const x = 70, y = 300 + (1 - easeOut(k)) * 1000, w = 380, h = 560; ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-.05 * easeOut(k)); ctx.translate(-(x + w / 2), -(y + h / 2));
   ctx.shadowColor = 'rgba(22,38,28,.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; rrect(ctx, x, y, w, h, 54); fill(ctx, '#16261C'); ctx.shadowColor = 'transparent';
   rrect(ctx, x + 16, y + 16, w - 32, h - 32, 42); fill(ctx, '#FFF4EA');
   rrect(ctx, x + 16, y + 16, w - 32, 110, 42); fill(ctx, PAL.forest); ctx.fillRect(x + 16, y + 90, w - 32, 36);
@@ -73,12 +73,12 @@ const HOME = { bg: '#E9E1D6', key: 1.35, hemi: .45, rim: 1.0, noTone: true };
 // 0 · HOOK: frame 0 = mid-shove. Big face beside a big bag, rain on the window. On "גשם" he turns to us, eyes wide: really?
 SHOT(0, { captions: false, cues: L => [[.03, 'whoosh', .45], [.35, 'tick', .4], [L.find('גשם') - .02, 'impact', .7]], draw(ctx, lt, t, L) {
   const gs = L.find('גשם');
-  const cam = camAt(lt, { pos: [.62, 1.02, 3.05], look: [.12, .84, 0] }, { pos: [.58, 1.0, 2.8], look: [.12, .84, 0] }, 2.6, 30);
+  const cam = camAt(lt, { pos: [.42, 1.08, 3.9], look: [.08, .86, 0] }, { pos: [.4, 1.07, 3.6], look: [.08, .86, 0] }, 2.6, 30);
   WIN.userData.draw(t); const B = bagM(); R3.show(WIN, B, CAT3);
   const shove = Math.max(0, Math.sin(lt * 5.2 + 1.2));                       // rhythmic shoves; the bag inches left each time
   const bx = -.5 - .05 * (lt * .9 + .15 * Math.sin(lt * 5.2));
-  B.position.set(bx, 0, -.05); B.rotation.set(0, .42, -.025 * shove); B.scale.setScalar(1.55);
-  R3.poseCat(CAT3, { t, x: bx + .98, z: .32, yaw: -1.05, scale: 1.0, squash: .25 * shove * (1 - inv(gs - .2, gs + .1, lt)),
+  B.position.set(bx, 0, -.05); B.rotation.set(0, .42, -.025 * shove); B.scale.setScalar(1.45);
+  R3.poseCat(CAT3, { t, x: bx + .86, z: .3, yaw: -1.05, scale: 1.0, squash: .25 * shove * (1 - inv(gs - .2, gs + .1, lt)),
     headNod: sm(lt, [[0, .22], [gs - .25, .22], [gs + .05, -.05]]), headYaw: sm(lt, [[0, 0], [gs - .25, 0], [gs + .1, .95]]), headTilt: sm(lt, [[0, 0], [gs, 0], [gs + .2, .14]]),
     eyes: 'open', eyeK: sm(lt, [[0, .3], [gs - .25, .3], [gs + .05, 1.2]]), brow: sm(lt, [[0, -.55], [gs - .2, -.55], [gs + .1, .55]]),
     look: sm(lt, [[0, [-.6, 0]], [gs - .2, [-.6, 0]], [gs + .1, [0, 0]]]), mouthO: sm(lt, [[0, .15], [gs - .2, .15], [gs + .1, .55]]),
@@ -91,25 +91,25 @@ SHOT(0, { captions: false, cues: L => [[.03, 'whoosh', .45], [.35, 'tick', .4], 
 // 1 · ESCALATION, wide: the dog sits by an empty bowl (tail going), Matata shoves... and on "גב" the bag leans onto his back.
 SHOT(1, { cues: L => [[L.find('כבד'), 'impact', .6], [L.find('רעב') - .05, 'boing', .45], [L.find('גב') - .05, 'whoosh', .4], [L.find('גב') + .2, 'impact', .7], [L.find('מתלונן'), 'pop', .5]], draw(ctx, lt, t, L) {
   const kb = L.find('כבד'), ra = L.find('רעב'), gb = L.find('גב'), mt = L.find('מתלונן');
-  const cam = camAt(lt, { pos: [-.15, 1.2, 6.5], look: [-.1, .72, 0] }, { pos: [-.1, 1.18, 6.0], look: [-.1, .74, 0] }, L.le + .8, 30);
+  const cam = camAt(lt, { pos: [0, 1.25, 8.3], look: [0, .74, 0] }, { pos: [0, 1.23, 7.8], look: [0, .76, 0] }, L.le + .8, 30);
   WIN.userData.draw(t); const B = bagM(); R3.show(WIN, B, CAT3, DOG3, BOWL3);
-  BOWL3.position.set(-1.25, 0, 1.0);
+  BOWL3.position.set(-.45, 0, 1.25);
   const lean = sm(lt, [[0, 0], [gb - .1, 0], [gb + .25, .5], [gb + .4, .44], [gb + .55, .48]]);   // tips toward +x, settles on his back
-  B.position.set(.05 + lean * .28, Math.sin(lean) * .25, .1); B.rotation.set(0, .25, -lean); B.scale.setScalar(1.4);
+  B.position.set(.12 + lean * .24, Math.sin(lean) * .22, 0); B.rotation.set(0, .2, -lean); B.scale.setScalar(1.25);
   const push = lt < gb ? Math.max(0, Math.sin(lt * 5)) : 0, under = sm(lt, [[gb + .1, 0], [gb + .35, 1]]);
-  R3.poseCat(CAT3, { t: t + 2, x: .95, z: .25, yaw: -.9, scale: .85, squash: .2 * push + .75 * under,
+  R3.poseCat(CAT3, { t: t + 2, x: .88, z: .3, yaw: -.75, scale: .8, squash: .2 * push + .75 * under,
     eyes: 'open', eyeK: sm(lt, [[0, .45], [gb, .45], [gb + .2, .25], [mt, .25], [mt + .3, .9]]), brow: sm(lt, [[0, -.5], [mt, -.5], [mt + .3, .3]]),
     headYaw: sm(lt, [[0, 0], [mt - .1, 0], [mt + .3, .8]]), look: sm(lt, [[0, [-.5, 0]], [mt, [-.5, 0]], [mt + .3, [0, 0]]]),
     mouthO: sm(lt, [[0, .1], [gb + .15, .1], [gb + .3, .6], [mt + .5, .35]]), ear: [sm(lt, [[0, .3], [gb, .3], [gb + .25, .6]]), sm(lt, [[0, .3], [gb, .3], [gb + .25, .6]])],
     pawUp: .2 + .2 * push, tail: t * 2, tailAmp: .25 });
   const dh = hop(lt, [ra - .05], .4);
-  R3.poseDog(DOG3, { t: t + 4, x: -1.3, z: .45, yaw: .45, scale: .95, hop: dh * .35, squash: .3 * Math.sin(inv(ra - .05, ra + .35, lt) * Math.PI) * (dh > 0 ? 0 : 1),
+  R3.poseDog(DOG3, { t: t + 4, x: -.68, z: .8, yaw: .4, scale: .85, hop: dh * .35, squash: .3 * Math.sin(inv(ra - .05, ra + .35, lt) * Math.PI) * (dh > 0 ? 0 : 1),
     headDrop: sm(lt, [[0, 0], [ra + .3, 0], [ra + .6, .35], [gb, .35], [gb + .3, 0]]), look: sm(lt, [[0, [.5, 0]], [ra + .3, [.5, 0]], [ra + .6, [.3, -.6]], [gb, [.3, -.6]], [gb + .3, [.8, 0]]]),
     eyes: 'open', eyeK: sm(lt, [[0, 1.15], [gb + .2, 1.15], [gb + .4, 1.25]]), brow: sm(lt, [[0, .5], [gb, .5], [gb + .3, .8]]), mouthO: 0, grin: .3, tongue: lt < gb ? .7 : 0,
     headTilt: sm(lt, [[0, .18], [ra, .18], [ra + .4, -.12]]), ear: [-.15, -.15], tail: t * 9, tailAmp: .45 });
   R3.frame(ctx, null, cam, HOME);
   rainVeil(ctx, t, .12);
-  const [cx, cy] = R3.toScreen(.95, 1.15, .25);
+  const [cx, cy] = R3.toScreen(.88, 1.15, .3);
   hand(ctx, 'אוף...', cx + 70, cy - 120, inv(mt - .05, mt + .3, lt), { col: PAL.ember, size: 100, rot: .06 });
 } });
 
@@ -135,25 +135,25 @@ SHOT(2, { but: true, dark: true, cues: L => [[L.find('רגע'), 'tick', .5], [L.
 //     (prep, touch, two soft bounces). Matata and the dog both react. On "השרון": a handwritten "בכל השרון" with a pin.
 SHOT(3, { cues: L => [[L.find('וואטסאפ') - .1, 'whoosh', .5], [L.find('וואטסאפ') + .1, 'pop', .6], [L.find('מביאים'), 'ding', .5], [L.find('הבית') - .02, 'impact', .8], [L.find('שרון'), 'sparkle', .6]], draw(ctx, lt, t, L) {
   const wa = L.find('וואטסאפ'), mb = L.find('מביאים'), hb = L.find('הבית'), sr = L.find('שרון');
-  const cam = camAt(lt, { pos: [-.55, 1.18, 6.3], look: [.42, .72, 0] }, { pos: [-.5, 1.16, 5.9], look: [.42, .74, 0] }, L.le + .8, 30);
+  const cam = camAt(lt, { pos: [.05, 1.22, 8.0], look: [.12, .76, 0] }, { pos: [.05, 1.2, 7.5], look: [.12, .78, 0] }, L.le + .8, 30);
   WIN.userData.draw(t * .6, .4); const B = bagM(); R3.show(WIN, B, CAT3, DOG3);
   const fall = inv(hb - .32, hb, lt), b1 = inv(hb, hb + .26, lt), b2 = inv(hb + .26, hb + .42, lt);
   const py = lt < hb ? lerp(2.8, 0, easeIn(fall)) : (b1 < 1 ? Math.sin(b1 * Math.PI) * .1 : Math.sin(b2 * Math.PI) * .03);
   const psq = lt >= hb && lt < hb + .12 ? Math.sin(inv(hb, hb + .12, lt) * Math.PI) : 0;
-  B.position.set(.45, py, .1); B.rotation.set(0, -.12 + Math.sin(lt * 1.1) * .03, 0); B.scale.set(1.4 * (1 + psq * .05), 1.4 * (1 - psq * .07), 1.4 * (1 + psq * .05)); B.visible = lt > hb - .32;
+  B.position.set(.25, py, 0); B.rotation.set(0, -.12 + Math.sin(lt * 1.1) * .03, 0); B.scale.set(1.4 * (1 + psq * .05), 1.4 * (1 - psq * .07), 1.4 * (1 + psq * .05)); B.visible = lt > hb - .32;
   const J = jump(lt, hb + .15, .38);
-  R3.poseDog(DOG3, { t: t + 4, x: -.35, z: .55, yaw: .5, scale: .95, hop: J.y * .9, squash: J.sq, eyes: 'open', eyeK: sm(lt, [[0, 1], [hb, 1], [hb + .2, 1.2], [hb + 1.2, .2]]),
+  R3.poseDog(DOG3, { t: t + 4, x: -.5, z: .9, yaw: .45, scale: .85, hop: J.y * .9, squash: J.sq, eyes: 'open', eyeK: sm(lt, [[0, 1], [hb, 1], [hb + .2, 1.2], [hb + 1.2, .2]]),
     look: [.6, .1], grin: sm(lt, [[hb, .3], [hb + .3, 1]]), mouthO: 0, tongue: lt > hb + .2 ? 1 : 0, headTilt: sm(lt, [[0, .15], [hb + .6, .15], [hb + 1, -.1]]), ear: [-.2, -.2], tail: t * (lt > hb ? 14 : 6), tailAmp: lt > hb ? .6 : .35 });
-  R3.poseCat(CAT3, { t: t + 2, x: 1.3, z: .5, yaw: -.55, scale: .82, squash: sm(lt, [[0, 0], [hb, 0], [hb + .1, .35], [hb + .3, 0]]),
+  R3.poseCat(CAT3, { t: t + 2, x: .92, z: .55, yaw: -.6, scale: .75, squash: sm(lt, [[0, 0], [hb, 0], [hb + .1, .35], [hb + .3, 0]]),
     eyes: 'open', eyeK: sm(lt, [[0, 1], [hb - .1, 1], [hb + .1, 1.2], [sr, 1.2], [sr + .25, .15]]), look: sm(lt, [[0, [-.6, .2]], [hb, [-.6, .2]], [hb + .3, [-.4, 0]]]),
     grin: sm(lt, [[0, .2], [hb, .2], [hb + .3, .9]]), mouthO: 0, brow: sm(lt, [[0, .1], [hb, .1], [hb + .2, .5]]), headTilt: sm(lt, [[0, -.1], [sr, -.1], [sr + .4, .15]]),
     ear: [-.05, -.05], pawUp: sm(lt, [[0, 0], [sr - .1, 0], [sr + .2, .7], [sr + .9, .7], [sr + 1.2, 0]]), tail: t * 3, tailAmp: .35 });
   R3.frame(ctx, null, cam, { bg: '#EFE6DA', key: 1.4, hemi: .45, rim: 1.0, noTone: true });
   phone(ctx, inv(0, .45, lt), inv(wa - .05, wa + .3, lt), inv(mb - .05, mb + .3, lt), t);
-  const kk = inv(hb + .1, hb + .45, lt); hand(ctx, 'עד הבית', 780, 470, kk, { col: PAL.ember, size: 104, rot: -.06 });
+  const kk = inv(hb + .1, hb + .45, lt); hand(ctx, 'עד הבית', 790, 440, kk, { col: PAL.ember, size: 104, rot: -.06 });
   const ks = inv(sr - .1, sr + .3, lt);
-  if (ks > 0) { hand(ctx, 'בכל השרון', 760, 590, ks, { col: PAL.forest, size: 84, rot: -.05 });
-    const dropY = kf(lt, [[sr - .2, -500], [sr + .1, 0, easeIn]]); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); mapPin(ctx, 960, 545 + dropY, .32, PAL.tang); ctx.restore(); }
+  if (ks > 0) { hand(ctx, 'בכל השרון', 770, 580, ks, { col: PAL.forest, size: 84, rot: -.05 });
+    const dropY = kf(lt, [[sr - .2, -500], [sr + .1, 0, easeIn]]); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); mapPin(ctx, 975, 560 + dropY, .32, PAL.tang); ctx.restore(); }
 } });
 
 // 4 · THE TIP (hero): long lens, slow orbit on the bag. A dashed line draws across its lower part: "a week left" -> order.
@@ -168,11 +168,9 @@ SHOT(4, { cues: L => [[L.find('שבוע') - .05, 'tick', .7], [L.find('שבוע'
     pawUp: sm(lt, [[0, 0], [sv - .15, 0], [sv + .1, .85], [sv + .8, .85], [sv + 1.1, 0]]), grin: sm(lt, [[0, .3], [bh, .3], [bh + .3, 1]]), mouthO: 0,
     headTilt: sm(lt, [[0, 0], [mc, 0], [mc + .4, .16]]), brow: sm(lt, [[0, .2], [mc, .2], [mc + .3, -.2], [bh, -.2], [bh + .3, .4]]), ear: [-.05, -.05], tail: t * 2.6, tailAmp: .3 });
   R3.frame(ctx, null, cam, WARM4);
-  const p1 = R3.toScreen(-.47, BH * 1.45 * .24, .46), p2 = R3.toScreen(.47, BH * 1.45 * .24, .46);
+  const p1 = R3.toScreen(-.47, BH * 1.45 * .3, .46), p2 = R3.toScreen(.47, BH * 1.45 * .3, .46);
   scribble(ctx, [[p1[0] - 20, p1[1]], [p2[0] + 20, p2[1]]], inv(sv - .1, sv + .35, lt), PAL.tang, 11, [26, 18]);
-  hand(ctx, 'נשאר שבוע', p1[0] - 10, p1[1] + 92, inv(sv, sv + .35, lt), { col: PAL.tang, size: 78, rot: -.03 });
   headline(ctx, 'נשאר שבוע? מזמינים', 372, inv(sv - .15, sv + .2, lt), { size: 96, col: PAL.forest });
-  headline(ctx, 'ולא מחליפים אוכל בלחץ', 482, inv(mc - .1, mc + .25, lt), { size: 64, col: PAL.ink, font: FONT.body });
 } });
 const WARM4 = { bg: '#F3DFC6', key: 1.3, rim: 1.0, noTone: true };
 
