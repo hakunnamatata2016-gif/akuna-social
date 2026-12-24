@@ -136,6 +136,9 @@ function drawShot(ctx, i, t) {
 }
 // shot with motion blur: average of sub-frames inside one frame interval
 function shotFrame(i, t, dst) {
+  // real motion blur for fast windows only: shot option mb: lt => n sub-frames over a 180-degree shutter
+  const n = SHOTS[i].mb ? SHOTS[i].mb(t - SHOTS[i].start) : 1;
+  if (n > 1) { const d = dst.getContext('2d'); for (let k = 0; k < n; k++) { drawShot(ctxB, i, Math.max(SHOTS[i].start, t + (k / n - .5) * .5 / FPS)); d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.globalAlpha = 1 / (k + 1); d.drawImage(bufB, 0, 0); d.restore(); } return; }
   drawShot(dst.getContext('2d'), i, t);
   if (MBLUR > 1 && t - .5 / FPS >= SHOTS[i].start) {
     drawShot(ctxB, i, t - .5 / FPS);
