@@ -23,7 +23,7 @@ const REEL = new URLSearchParams(location.search).get('reel');
 function load(src) { return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => bad(new Error('cannot load ' + src)); document.head.appendChild(s); }); }
 function img(src) { return new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
 window.READY = (async () => {
-  for (const f of ['lib.js', 'chars.js', 'env.js', 'vendor/three.min.js', 'three3d.js']) await load(f);
+  for (const f of ['lib.js', 'chars.js', 'env.js', 'vendor/three.min.js', 'three3d.js', 'matata.js']) await load(f);
   await load('file://' + REEL + '/build/words.js');
   for (const f of (window.EXTRA_SCRIPTS || [])) await load('file://' + REEL + '/' + f);
   await load('file://' + REEL + '/shots.js');

@@ -379,6 +379,8 @@ description: Creates, designs and schedules social posts, carousels, narrated 20
 
 **דמות חיה (חובה בכל שוט):**
 - **איך להזיז את הדמות:** `references/animation-masterclass.md`. עוברים על רשימת הבדיקה שבסופו לפני build.
+- **מטטה החדש (24.12.2026):** `MATATA.make()` ב-`story/engine/web/matata.js`: הולך על ארבע, קופץ, זנב ואוזניים קפיציים, עפעפיים. `R3.makeCat` נשאר רק לרילים ישנים.
+- **שק מוצר:** `MATATA.makeBag(front, side)` עם חזית וצד מיושרים מתמונת הקטלוג. כל התווית בפריים, בלי טקסט או קו עליה, ובלי תאורה ששורפת את הלבן.
 - `angleCam(pushCam(...), lt, [[0,'wide'], [L.find('מילה'), 'close']])` – קפיצת זווית על מילה: `wide`, `close`, `face`, `low`, `dutch`.
 - `hop(lt, [זמנים])` לקפיצה (`bob`), `beat(lt, [זמנים])` למעיכה (`squash`), החלפת `face` (eyes: open/wide/half/happy; mouth: smile/grin/o/smug/flat; `blush`, `brow`), `pawUp`, `headTilt`, אוזניים.
 - מטטה לא עומד אותו דבר יותר משנייה: זנב, מצמוץ, תגובה לכל מילת מפתח.
