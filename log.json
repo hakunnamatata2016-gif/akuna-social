@@ -300,8 +300,10 @@
   "bg": "home beige + rainy window + dark-forest but",
   "hook": "סוחבים שק אוכל בגשם?",
   "product_url": "(שירות: משלוח עד הבית, https://www.a-matata.co.il/pages/57792-pet-store-delivery-netanya-sharon; תמונה אמיתית: שק מונג' סלמון 2.5 ק\"ג מה-CDN, בלי שם ובלי מחיר; האתר לא נגיש בריצה)",
-  "planner_url": "(לא תוזמן: Metricool לא מחובר)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=8016055973838669782",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-3776094748120300304",
   "slug": "2026-12-24-rain-delivery",
+  "scheduled": "2026-12-24T12:00:00+02:00",
   "stats": {}
  }
 ]
