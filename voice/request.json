@@ -1,7 +1,8 @@
 {
- "mode": "tts",
- "voice": "Achird",
- "style": "Warm, cheerful, smiling neighbourhood pet-shop owner telling a customer a funny story about his cat. Bright, relaxed, conversational. Never whispery, dramatic or suspenseful.",
+ "mode": "check",
+ "files": [
+  "posts/2026-12-24-rain-delivery/audio/check.wav"
+ ],
  "reel": "posts/2026-12-24-rain-delivery",
- "stamp": "20261224-103021"
+ "stamp": "20261224-104238"
 }
