@@ -287,5 +287,21 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5914120298029300641",
   "slug": "2026-12-22-scratch-sofa",
   "stats": {}
+ },
+ {
+  "date": "2026-12-24",
+  "pillar": "store-ad (3D)",
+  "kind": "store-ad",
+  "concept": "פרסומת לחנות",
+  "format": "3D problem → service (chat + delivery)",
+  "hook_id": 10,
+  "animal": "dog+cat",
+  "template": "story/3D",
+  "bg": "home beige + rainy window + dark-forest but",
+  "hook": "סוחבים שק אוכל בגשם?",
+  "product_url": "(שירות: משלוח עד הבית, https://www.a-matata.co.il/pages/57792-pet-store-delivery-netanya-sharon; תמונה אמיתית: שק מונג' סלמון 2.5 ק\"ג מה-CDN, בלי שם ובלי מחיר; האתר לא נגיש בריצה)",
+  "planner_url": "(לא תוזמן: Metricool לא מחובר)",
+  "slug": "2026-12-24-rain-delivery",
+  "stats": {}
  }
 ]
