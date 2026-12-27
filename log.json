@@ -102,7 +102,8 @@
    "ig_skip3s_pct": 68.8,
    "ig_shares": 1,
    "ig_reach": 141,
-   "tt_views": 199
+   "tt_views": 202,
+   "updated": "2026-12-27"
   }
  },
  {
@@ -120,7 +121,11 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5219470324658585096",
   "slug": "2026-12-13-monge-label",
   "stats": {
-   "tt_views": 322
+   "tt_views": 327,
+   "ig_views": 75,
+   "ig_reach": 47,
+   "ig_shares": 1,
+   "updated": "2026-12-27"
   },
   "time": "21:00"
  },
@@ -139,7 +144,10 @@
   "slug": "2026-12-14-vetlife10",
   "time": "19:30",
   "stats": {
-   "tt_views": 117
+   "tt_views": 121,
+   "ig_views": 25,
+   "ig_reach": 17,
+   "updated": "2026-12-27"
   },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-120250727506949326",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5452868220025851027"
@@ -188,12 +196,13 @@
    "4/5/7/4/4 (v1)"
   ],
   "stats": {
-   "ig_views": 59,
-   "ig_avg_watch_s": 5.6,
-   "ig_skip3s_pct": 75.6,
+   "ig_views": 60,
+   "ig_avg_watch_s": 5.4,
+   "ig_skip3s_pct": 73.9,
    "ig_shares": 0,
    "ig_reach": 44,
-   "tt_views": 241
+   "tt_views": 264,
+   "updated": "2026-12-27"
   }
  },
  {
@@ -224,12 +233,13 @@
    ]
   },
   "stats": {
-   "ig_views": 108,
-   "ig_avg_watch_s": 3.4,
-   "ig_skip3s_pct": 78.5,
+   "ig_views": 109,
+   "ig_avg_watch_s": 3.3,
+   "ig_skip3s_pct": 78.7,
    "ig_shares": 1,
    "ig_reach": 92,
-   "tt_views": 203
+   "tt_views": 352,
+   "updated": "2026-12-27"
   },
   "honest_rating": "5/10 (ניתוח 18.12, references/reel-playbook.md)"
  },
@@ -269,7 +279,13 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=4906698645756136803",
   "slug": "2026-12-20-solpreme",
   "scheduled": "2026-12-20T20:00:00+02:00",
-  "stats": {}
+  "stats": {
+   "ig_views": 69,
+   "ig_reach": 47,
+   "ig_shares": 1,
+   "tt_views": 355,
+   "updated": "2026-12-27"
+  }
  },
  {
   "date": "2026-12-22",
@@ -286,7 +302,16 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=7224169273126503613",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5914120298029300641",
   "slug": "2026-12-22-scratch-sofa",
-  "stats": {}
+  "stats": {
+   "ig_views": 153,
+   "ig_avg_watch_s": 8.1,
+   "ig_skip3s_pct": 49.6,
+   "ig_shares": 0,
+   "ig_reach": 129,
+   "tt_views": 422,
+   "tt_shares": 2,
+   "updated": "2026-12-27"
+  }
  },
  {
   "date": "2026-12-24",
@@ -302,6 +327,36 @@
   "product_url": "(שירות: משלוח עד הבית, https://www.a-matata.co.il/pages/57792-pet-store-delivery-netanya-sharon; תמונה אמיתית: שק מונג' סלמון 2.5 ק\"ג מה-CDN, בלי שם ובלי מחיר; האתר לא נגיש בריצה)",
   "planner_url": "(לא תוזמן: Metricool לא מחובר)",
   "slug": "2026-12-24-rain-delivery",
+  "stats": {
+   "ig_views": 137,
+   "ig_avg_watch_s": 2.8,
+   "ig_skip3s_pct": 84.6,
+   "ig_shares": 1,
+   "ig_reach": 118,
+   "updated": "2026-12-27"
+  },
+  "status": "לא תוזמן בריצה, אבל מופיע באינסטגרם מ-24.12 10:05 (לפי Metricool)"
+ },
+ {
+  "date": "2026-12-27",
+  "pillar": "product",
+  "kind": "product",
+  "concept": null,
+  "format": "carousel-4 (gag: hide / why / tip / product)",
+  "hook_id": "owner-confession",
+  "animal": "cat",
+  "template": "3D scenes (hero.html ?s=1..3) + real catalog photo",
+  "bg": "sun",
+  "hook": "הוצאתם את המנשא? החתול נעלם.",
+  "product_url": "https://www.a-matata.co.il/items/9024959 (Ferplast Atlas 20, 125 ₪, נבדק 27.12)",
+  "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-3225794731047632313",
+  "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=2042945620895090434",
+  "slug": "2026-12-27-cat-carrier",
+  "scheduled": "2026-12-27T13:00:00+02:00",
+  "blind_review": [
+   "5/7/3/7",
+   "5/8/5/8"
+  ],
   "stats": {}
  }
 ]

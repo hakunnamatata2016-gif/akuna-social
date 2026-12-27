@@ -89,8 +89,8 @@ const R3 = (() => {
 
   function makeCat() {
     const root = new T.Group(), body = new T.Group(), head = new T.Group(); root.add(body); body.add(head);
-    const torso = at(sph(.27, M.fur), 0, .34, 0, 1, 1.05, .95); torso.rotation.y = Math.PI / 2; body.add(torso);
-    body.add(at(sph(.17, M.cream), 0, .38, .16, 1, 1.3, .62));
+    const torso = at(sph(.27, M.furPlain), 0, .34, 0, 1, 1.05, .95);   // 27.12: same fur as the head (the striped map read as a red sweater) torso.rotation.y = Math.PI / 2; body.add(torso);
+    body.add(at(sph(.17, M.cream), 0, .38, .2, 1, 1.3, .62));   // 27.12: forward, so the chest patch has a clean edge
     const haunch = s => { const m = at(sph(.15, M.furPlain), s * .17, .16, -.04, 1, 1.05, 1.25); body.add(m); body.add(at(sph(.075, M.cream), s * .21, .04, .14, 1.1, .7, 1.4)); };
     haunch(-1); haunch(1);
     const legs = [];
