@@ -64,6 +64,7 @@ function drawCaption(ctx, t) {
   const k = clamp((t - c.s) / .12), sc = EDITORIAL ? .94 + .06 * easeOut(k) : .78 + .22 * backOut(k), size = EDITORIAL ? 86 : 94;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1338); ctx.scale(sc, sc);
   const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
+  if (SERIES_DEF.plate) { rrect(ctx, -total / 2 - 38, -66, total + 76, 138, 34); fill(ctx, 'rgba(8,30,18,.62)'); }   // readable on light fur / fabric
   let x = total / 2;   // RTL: first word on the right
   c.words.forEach((w, i) => {
     const cx = x - widths[i] / 2;
@@ -175,7 +176,7 @@ function composeEnd(t, f) {
   const lt = t - END_START, last = SHOTS.length - 1;
   shotFrame(last, END_START - 1e-3, bufA);
   out.setTransform(1, 0, 0, 1, 0, 0);
-  const d = easeOut(inv(0, .5, lt)); out.filter = `blur(${(d * 16).toFixed(1)}px) brightness(${(1 - d * .5).toFixed(3)})`;
+  const d = easeOut(inv(0, .5, lt)); out.filter = `blur(${(d * 30).toFixed(1)}px) brightness(${(1 - d * .6).toFixed(3)})`;
   const z = 1 + lt * .02; out.save(); out.translate(540, 960); out.scale(z, z); out.translate(-540, -960); out.drawImage(bufA, 0, 0); out.restore(); out.filter = 'none';
   const push = 1 + lt * .012; out.save(); out.translate(540, 960); out.scale(push, push); out.translate(-540, -960);
   const kb = fadeIn(lt, .05, .3); if (ENDDEF.bridge && kb > 0) { out.globalAlpha = kb; text(out, ENDDEF.bridge, 540, 470 + (1 - kb) * 30, 70, { fill: '#fff', shadow: 'rgba(0,0,0,.4)' }); out.globalAlpha = 1; }
@@ -185,22 +186,22 @@ function composeEnd(t, f) {
     out.shadowColor = 'rgba(0,0,0,.35)'; out.shadowBlur = 40; out.shadowOffsetY = 18; rrect(out, -410, -420, 820, 840, 56); fill(out, PAL.paper); out.shadowColor = 'transparent';
     if (IMG.logo) { const lw = 440, lh = lw * IMG.logo.height / IMG.logo.width; out.drawImage(IMG.logo, -lw / 2, -395, lw, lh); }
     const L = (ENDDEF.lines || []).slice(0, 2);
-    L.forEach((str, k) => { const a = fadeIn(lt, .4 + k * .18, .25); if (a <= 0) return; out.globalAlpha = a; text(out, str, 0, 10 + k * 78 + (1 - a) * 20, 56, { fill: k ? PAL.tang : PAL.leaf }); out.globalAlpha = 1; });
+    L.forEach((str, k) => { const a = fadeIn(lt, .22 + k * .12, .25); if (a <= 0) return; out.globalAlpha = a; text(out, str, 0, 10 + k * 78 + (1 - a) * 20, 56, { fill: k ? PAL.tang : PAL.leaf }); out.globalAlpha = 1; });
     // where: pin + address, always Netanya
-    const ya = L.length > 1 ? 178 : 110, aa = fadeIn(lt, .7, .25);
+    const ya = L.length > 1 ? 178 : 110, aa = fadeIn(lt, .45, .25);
     if (aa > 0) { out.globalAlpha = aa; const adr = ENDDEF.address || 'ויצמן 24, נתניה', aw = textW(out, adr, 50, { font: FONT.body });
       mapPin(out, aw / 2 + 40, ya + 26, .4, PAL.tang); text(out, adr, -12, ya, 50, { fill: PAL.ink, font: FONT.body, weight: 700 }); out.globalAlpha = 1; }
     // the action: a green WhatsApp button that pulses
-    const ab = pop(lt, .9, .4);
+    const ab = pop(lt, .58, .4);
     if (ab > 0) { const pulse = 1 + .035 * Math.sin(Math.max(0, lt - 1.3) * 7), cta = ENDDEF.cta || 'וואטסאפ 052-5284448';
       out.save(); out.translate(0, ya + 128); out.scale(ab * pulse, ab * pulse);
       out.shadowColor = 'rgba(7,139,69,.45)'; out.shadowBlur = 24; out.shadowOffsetY = 8; rrect(out, -300, -50, 600, 100, 50); fill(out, PAL.leaf); out.shadowColor = 'transparent';
       text(out, cta, 0, 4, 46, { fill: '#fff' }); out.restore(); }
     out.restore();
   }
-  const as = fadeIn(lt, 1.1, .3); if (as > 0) { out.globalAlpha = as; text(out, ENDDEF.site || 'a-matata.co.il · משלוחים לכל השרון', 540, 1488, 40, { fill: '#fff', font: FONT.body, weight: 700, shadow: 'rgba(0,0,0,.5)' }); out.globalAlpha = 1; }
+  const as = fadeIn(lt, .8, .3); if (as > 0) { out.globalAlpha = as; text(out, ENDDEF.site || 'a-matata.co.il · משלוחים לכל השרון', 540, 1488, 40, { fill: '#fff', font: FONT.body, weight: 700, shadow: 'rgba(0,0,0,.5)' }); out.globalAlpha = 1; }
   out.restore();
-  grade(out, f); drawBrand(out, t); drawBadge(out, t);
+  grade(out, f);
   // seamless loop: the last moments dissolve into frame 0
   const lx = inv(DUR - LOOP_X, DUR, t);
   if (lx > 0) { composeStoryTo(bufP, 0); out.globalAlpha = easeIn(lx); out.drawImage(bufP, 0, 0); out.globalAlpha = 1; }

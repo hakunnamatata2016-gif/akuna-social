@@ -5,7 +5,7 @@
 //  (the viewer's own eyelids close over the lens), offer a hand, he comes and sniffs. Lick treat from the hand. Store.
 //  One soft camera move per shot, new framing = cut, every face channel keyframed, no grey, no whip, no double figure.
 // ============================================================
-SERIES({ badge: 'מה הוא אומר?', look: 'editorial' });
+SERIES({ badge: 'מה הוא אומר?', look: 'editorial', plate: true });
 MEDIA({});
 
 const T3 = R3.T, MM = R3.M, MAT = R3.makeCat(), SOFA = R3.makeSofa({ col: '#E3C08C' });
@@ -33,7 +33,7 @@ function pose(o) {
   MAT.userData.eyes.forEach(E => { E.pu.position.z = .03 - .016 * inv(.3, .9, k); });
   LIDS.forEach(L => { L.up.rotation.x = lerp(-.95, .42, k); L.lo.rotation.x = lerp(1.0, .5, Math.max(k, q * .8)); });
   MAT.position.y += o.y || 0;
-  const tg = o.tongue || 0; TONGUE.visible = tg > .02; TONGUE.position.set(0, -.1 - .02 * tg, .3 + .03 * tg); TONGUE.scale.set(.85, 1.2 * Math.max(.2, tg), .5);
+  const tg = o.tongue || 0; TONGUE.visible = tg > .02; TONGUE.position.set(0, -.1 - .02 * tg, .3 + .03 * tg); TONGUE.scale.set(1.15, 1.7 * Math.max(.2, tg), .6);
 }
 
 // ---- set dressing: a framed picture with the shop's heart, a floor lamp ----
@@ -49,11 +49,13 @@ const LAMP = new T3.Group(); {
   const sh = new T3.Mesh(new T3.CylinderGeometry(.17, .28, .36, 48, 1, true), new T3.MeshStandardMaterial({ color: '#FFE2A6', emissive: '#FFC768', emissiveIntensity: .55, side: T3.DoubleSide, roughness: .8 })); sh.position.y = 1.86; LAMP.add(sh);
 }
 // ---- the lick treat: a plain unlabelled stick sachet (no invented packaging), torn at the top with the paste showing ----
-function makeStick() { const g = new T3.Group(), foil = new T3.MeshPhysicalMaterial({ color: '#F3F0E8', roughness: .28, metalness: .25, clearcoat: .6 });
-  const geo = new T3.BoxGeometry(.15, .8, .1, 10, 40, 6), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), ex = Math.sqrt(Math.max(0, 1 - Math.pow(x / .078, 2))), ey = Math.min(1, (.41 - Math.abs(y)) / .13); p.setZ(i, p.getZ(i) * Math.max(.07, ex * Math.max(0, ey)) + .004 * Math.sin(y * 60) * ey); } geo.computeVertexNormals();
-  const m = new T3.Mesh(geo, foil); m.castShadow = true; g.add(m);
-  const band = new T3.Mesh(new T3.BoxGeometry(.152, .13, .012), new T3.MeshPhysicalMaterial({ color: '#E8641E', roughness: .4, clearcoat: .5 })); band.position.y = -.34; g.add(band);
-  const paste = R3.sph(.05, new T3.MeshPhysicalMaterial({ color: '#E9A98B', roughness: .3, clearcoat: .8 }), 24); paste.position.y = .42; paste.scale.set(1.15, 1.2, 1); g.add(paste); g.userData = { paste }; return g; }
+const WRAP = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 1300; const g = c.getContext('2d'); g.fillStyle = '#1A9FD9'; g.fillRect(0, 0, 256, 1300); g.fillStyle = '#FFF4EA'; g.fillRect(0, 0, 256, 120); g.fillRect(0, 1210, 256, 90);
+  const fish = (y, k) => { g.save(); g.translate(128, y); g.rotate(-.35); g.scale(k, k); g.fillStyle = '#FFF4EA'; g.beginPath(); g.ellipse(-8, 0, 62, 34, 0, 0, TAU); g.fill(); g.beginPath(); g.moveTo(42, 0); g.lineTo(92, -34); g.lineTo(92, 34); g.fill(); g.fillStyle = '#16261C'; g.beginPath(); g.arc(-42, -8, 7, 0, TAU); g.fill(); g.restore(); };
+  fish(300, 1.1); fish(560, 1.1); fish(820, 1.1); fish(1080, 1.1); const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 8; return t; })();
+function makeStick() { const g = new T3.Group(), side = new T3.MeshPhysicalMaterial({ color: '#1A9FD9', roughness: .4, clearcoat: .5 }), face = new T3.MeshPhysicalMaterial({ map: WRAP, roughness: .38, clearcoat: .55 });
+  const geo = new T3.BoxGeometry(.17, .8, .1, 12, 40, 6), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), ex = Math.sqrt(Math.max(0, 1 - Math.pow(x / .088, 2))), ey = clamp((.41 - Math.abs(y)) / .13); p.setZ(i, p.getZ(i) * Math.max(.07, ex * (y > 0 ? Math.max(.55, ey) : ey))); } geo.computeVertexNormals();
+  const m = new T3.Mesh(geo, [side, side, side, side, face, face]); m.castShadow = true; g.add(m);
+  const pm = new T3.MeshPhysicalMaterial({ color: '#E58F73', roughness: .28, clearcoat: .9 }), paste = new T3.Group(); [[.07, 0], [.056, .045], [.036, .085], [.017, .115]].forEach(([q, y]) => { const b = R3.sph(q, pm, 24); b.scale.y = .62; b.position.y = y; paste.add(b); }); paste.position.y = .4; g.add(paste); g.userData = { paste }; return g; }
 const STICK = makeStick(), STICK2 = makeStick(), STICK3 = makeStick(), STICK4 = makeStick();
 // ---- the viewer's hand, reaching in from below: green sleeve, fist, one finger out (fingertip at the group origin) ----
 const HAND = new T3.Group(); { const sk = new T3.MeshPhysicalMaterial({ color: '#D99A6C', roughness: .6, sheen: .3, sheenColor: new T3.Color('#FFD0B0') }), sl = new T3.MeshPhysicalMaterial({ color: '#0A6E3A', roughness: .85, sheen: .6, sheenColor: new T3.Color('#7FE0A8') });
@@ -86,10 +88,10 @@ const SEAT = .66;
 SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ctx, lt, t, L) {
   const om = L.find('אומר'); set(); R3.show(SOFA, MAT);
   const cam = camAt(lt, { pos: [0, 1.5, 3.72], look: [0, 1.36, .2] }, { pos: [0, 1.5, 3.42], look: [0, 1.36, .2] }, 3, 26);
-  pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.4, .1], [.16, .95], [.34, .95], [.8, 0], [om - .1, 0], [om + .3, .75]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
+  pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.1, .1], [.6, .97], [.85, .97], [1.45, 0]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
     headTilt: sm(lt, [[0, -.05], [.9, .07], [2.2, .1]]), grin: .3, ear: [sm(lt, [[.5, 0], [.65, .16], [.9, 0]]), 0], tail: t * 2, tailAmp: .3 });
   R3.frame(ctx, null, cam, LIGHT);
-  S0(ctx, () => { const g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(8,40,24,0)'); g.addColorStop(.45, 'rgba(8,40,24,.62)'); g.addColorStop(1, 'rgba(8,40,24,.7)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 920); });
+  S0(ctx, () => { const g = ctx.createLinearGradient(0, 1040, 0, 1700); g.addColorStop(0, 'rgba(8,40,24,0)'); g.addColorStop(.35, 'rgba(8,40,24,.55)'); g.addColorStop(1, 'rgba(8,40,24,0)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 920); });
   headline(ctx, 'נחשו', 540, 1215, 1, { size: 170, col: PAL.sun }); headline(ctx, 'מה הוא אומר לכם?', 540, 1375, 1, { size: 112 });
 } });
 
@@ -105,12 +107,13 @@ SHOT(1, { captions: false, cues: L => [[L.find('עייף'), 'pop', .4], [L.find(
     ear: [sm(lt, [[a, 0], [a + .3, .3], [b, .1]]), sm(lt, [[a, 0], [a + .3, .3], [b, .1]])], tail: t * (1.5 + 2 * turn), tailAmp: .25 + .2 * turn });
   R3.frame(ctx, null, cam, LIGHT);
   const row = (s, x, y, k, off, sz = 104) => { headline(ctx, s, x, y, inv(k - .08, k + .22, lt), { size: sz }); if (off) strike(ctx, x, y + 4, textW(ctx, s, sz) + 40, inv(off, off + .25, lt)); };
+  S0(ctx, () => { const g = ctx.createLinearGradient(0, 1230, 0, 1640); g.addColorStop(0, 'rgba(8,40,24,0)'); g.addColorStop(.3, 'rgba(8,40,24,.6)'); g.addColorStop(1, 'rgba(8,40,24,.6)'); ctx.globalAlpha = inv(a - .2, a + .2, lt); ctx.fillStyle = g; ctx.fillRect(0, 1230, W, 690); });
   row('עייף?', 780, 1312, a, b - .12); row('משועמם?', 740, 1430, b, c - .12); row('מתעלם מכם?', 640, 1548, c, 0);
 } });
 
 // 2 · THE BUT: one warm lamp stays on. He is facing us again, close, and the lids come down slowly. No grey, no freeze.
 SHOT(2, { but: true, dark: true, cues: L => [[L.find('שוב'), 'sparkle', .45]], draw(ctx, lt, t, L) {
-  const sh = L.find('שוב'); set(); R3.show(SOFA, MAT, LAMP); LAMP.position.set(.98, 0, -.5);
+  const sh = L.find('שוב'); set(); R3.show(SOFA, MAT, LAMP); LAMP.position.set(1.35, 0, -.5);
   const dim = sm(lt, [[0, .3], [.6, 1]]), cam = camAt(lt, { pos: [-.35, 1.56, 5.1], look: [-.02, 1.44, .1] }, { pos: [-.2, 1.55, 4.35], look: [0, 1.42, .1] }, L.le + .5, 26);
   pose({ t: t + 5, autoBlink: false, y: SEAT, z: .15, scale: .95, yaw: sm(lt, [[0, .5], [.55, 0]]), headYaw: sm(lt, [[0, .15], [.6, -.03]]), lid: sm(lt, [[0, .05], [sh - .15, .05], [sh + .65, 1], [sh + 1.15, 1], [sh + 1.8, .15]]), squeeze: sm(lt, [[sh, 0], [sh + .6, .6], [sh + 2, .3]]),
     headTilt: sm(lt, [[.4, 0], [sh + .4, -.09]]), look: [0, 0], grin: sm(lt, [[sh, 0], [sh + .8, .7]]), ear: [0, 0], tail: t * 1.2, tailAmp: .2 });
@@ -120,28 +123,29 @@ SHOT(2, { but: true, dark: true, cues: L => [[L.find('שוב'), 'sparkle', .45]]
 } });
 
 // 3 · THE ANSWER, wide and warm: he blinks to us, a film subtitle gives the "translation". Light opens up.
-SHOT(3, { cues: L => [[L.find('חיוך') - .05, 'sparkle', .8]], draw(ctx, lt, t, L) {
-  const h = L.find('חיוך'); set(); R3.show(SOFA, MAT, LAMP); LAMP.position.set(.95, 0, -.5);
+SHOT(3, { captions: false, cues: L => [[L.find('חיוך') - .05, 'sparkle', .8]], draw(ctx, lt, t, L) {
+  const h = L.find('חיוך'); set(); R3.show(SOFA, MAT);
   const cam = camAt(lt, { pos: [.4, 1.5, 4.9], look: [.03, 1.3, .1] }, { pos: [.2, 1.5, 4.6], look: [.02, 1.3, .1] }, L.le + .6, 26);
   pose({ t: t + 8, autoBlink: false, y: SEAT, z: .15, scale: .95, yaw: .08, lid: sm(lt, [[0, .1], [.5, .9], [.95, .9], [1.5, .15], [h - .2, .15], [h + .35, 1]]), squeeze: sm(lt, [[0, .2], [h, .3], [h + .35, 1]]), look: [0, 0],
     grin: sm(lt, [[0, .4], [h, .5], [h + .35, 1.6]]), headTilt: sm(lt, [[0, -.08], [h, -.02], [h + .5, .15]]), headNod: sm(lt, [[h, 0], [h + .4, -.07]]), ear: [sm(lt, [[h, 0], [h + .3, .14]]), sm(lt, [[h, 0], [h + .3, .14]])], tail: t * 2.5, tailAmp: .35 });
   R3.frame(ctx, null, cam, { ...LIGHT, key: lerp(.55, .7, easeOut(inv(0, .5, lt))) });
-  const k = inv(h - .05, h + .3, lt); if (k > 0) S0(ctx, () => { ctx.globalAlpha = easeOut(k); ctx.translate(540, 1170 + (1 - easeOut(k)) * 24); const s = '״טוב לי אתכם״', w = textW(ctx, s, 92) + 90; rrect(ctx, -w / 2, -112, w, 206, 26); fill(ctx, 'rgba(8,30,18,.78)');
-    text(ctx, 'תרגום מחתולית:', 0, -62, 42, { font: FONT.body, weight: 400, fill: '#CFE9DA' }); text(ctx, s, 0, 28, 92, { fill: PAL.cream }); });
+  const z = L.find('זה'), k0 = easeOut(inv(.05, .35, lt)), k1 = easeOut(inv(z - .05, z + .3, lt));
+  S0(ctx, () => { ctx.globalAlpha = k0; const hh = lerp(110, 290, k1), y0 = 1190; rrect(ctx, 130, y0, 820, hh, 30); fill(ctx, 'rgba(8,30,18,.82)');
+    text(ctx, 'מצמוץ איטי, תרגום מחתולית:', 540, y0 + 58, 52, { font: FONT.body, weight: 700, fill: PAL.sun }); ctx.globalAlpha = k1; text(ctx, '״טוב לי אתכם״', 540, y0 + 185, 124, { fill: PAL.cream }); });
 } });
 
 // 4 · THE TIP: your own eyelids close slowly over the lens on "לאט", open... and he is suddenly much closer, sniffing the finger you offer.
-SHOT(4, { cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד') + .1, 'mrrp', .8]], draw(ctx, lt, t, L) {
-  const la = L.find('לאט'), hd = L.find('ותושיטו'), yd = L.find('יד', 5), cl = sm(lt, [[la - .35, 0], [la + .35, 1], [la + .62, 1], [la + 1.15, 0]]), near = lt > la + .48;
+SHOT(4, { dark: true, cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד') + .1, 'mrrp', .8]], draw(ctx, lt, t, L) {
+  const la = L.find('לאט'), hd = L.find('ותושיטו'), yd = L.find('יד', 5), cl = sm(lt, [[la - .35, 0], [la + .35, 1], [la + .47, 1], [la + 1.0, 0]]), near = lt > la + .41;
   set(); R3.show(SOFA, MAT, near ? HAND : LAMP); HAND.userData.point.forEach(m => m.visible = true);
-  const cam = near ? camAt(lt - la - .48, { pos: [0, 1.58, 4.5], look: [0, 1.28, .3] }, { pos: [0, 1.57, 4.25], look: [0, 1.27, .3] }, 2.6, 28) : camAt(lt, { pos: [0, 1.6, 6.1], look: [0, 1.4, 0] }, { pos: [0, 1.6, 5.8], look: [0, 1.4, 0] }, la + .5, 28);
+  const cam = near ? camAt(lt - la - .41, { pos: [0, 1.58, 4.5], look: [0, 1.28, .3] }, { pos: [0, 1.57, 4.25], look: [0, 1.27, .3] }, 2.6, 28) : camAt(lt, { pos: [0, 1.6, 6.1], look: [0, 1.4, 0] }, { pos: [0, 1.6, 5.8], look: [0, 1.4, 0] }, la + .5, 28);
   const rise = sm(lt, [[hd - .1, 0], [hd + .5, 1]]), sn = sm(lt, [[hd + .35, 0], [hd + .8, 1]]);
   pose({ t: t + 11, y: SEAT, x: near ? -.08 : 0, z: near ? .34 : .05, scale: .95, lid: near ? sm(lt, [[yd + .3, .05], [yd + .75, .85]]) : sm(lt, [[0, .1], [.6, .1]]), look: near ? sm(lt, [[hd, [0, 0]], [hd + .25, [.35, -.9]]]) : [0, 0], grin: near ? 1 : .3,
     headNod: near ? sn * .2 + .025 * Math.sin(lt * 17) * sn * (1 - inv(yd + .4, yd + .8, lt)) : 0, headTilt: near ? .1 * sn : .06, headYaw: near ? .1 * sn : 0, ear: [-.06 * sn, -.06 * sn], tail: t * 3, tailAmp: .35 });
   const [hx, hy, hz] = [lerp(.5, .12, rise), lerp(.2, 1.27, rise), .98]; HAND.position.set(hx, hy, hz); HAND.rotation.set(-.12, 0, .16); HAND.scale.setScalar(.72);
   R3.frame(ctx, null, cam, LIGHT);
   // the viewer's eyelids: two soft skin-dark curtains with a curved edge
-  if (cl > 0) S0(ctx, () => { const y1 = lerp(-160, 1010, cl), y2 = lerp(2120, 960, cl), bend = 210 * (1 - cl * .55); ctx.shadowColor = 'rgba(20,8,4,.9)'; ctx.shadowBlur = 70; const lg = ctx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, '#6B3322'); lg.addColorStop(.5, '#2A110B'); lg.addColorStop(1, '#5E2C1E'); ctx.fillStyle = lg;
+  if (cl > 0) S0(ctx, () => { const y1 = lerp(-160, 745, cl), y2 = lerp(2120, 905, cl), bend = 210 * (1 - cl * .55); ctx.shadowColor = 'rgba(20,8,4,.9)'; ctx.shadowBlur = 70; const lg = ctx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, '#6B3322'); lg.addColorStop(.5, '#2A110B'); lg.addColorStop(1, '#5E2C1E'); ctx.fillStyle = lg;
     ctx.beginPath(); ctx.moveTo(-90, -90); ctx.lineTo(W + 90, -90); ctx.lineTo(W + 90, y1 + bend * .1); ctx.quadraticCurveTo(540, y1 + bend * (cl > .5 ? 1 : -1) * Math.abs(cl - .5) * 1.2, -90, y1 + bend * .1); ctx.fill();
     ctx.beginPath(); ctx.moveTo(-90, H + 90); ctx.lineTo(W + 90, H + 90); ctx.lineTo(W + 90, y2 + 40 * (1 - cl)); ctx.quadraticCurveTo(540, y2 + 170 * (1 - cl), -90, y2 + 40 * (1 - cl)); ctx.fill(); });
 } });
@@ -149,23 +153,26 @@ SHOT(4, { cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד'
 // 5 · THE TREAT (hero): the hand holds the stick, he licks it, eyes melting shut. Long lens, slow orbit.
 SHOT(5, { cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64, .96, 1.28, 1.6].map(d => [L.find('חטיף') + .25 + d, 'lap', .7])], draw(ctx, lt, t, L) {
   const kh = L.find('חטיף'), yd = L.find('מהיד'); set(); R3.show(SOFA, MAT, HAND, STICK);
-  const orb = lerp(.34, .12, easeIO(clamp(lt / (L.le + .5)))), cam = { pos: [Math.sin(orb) * 7, 1.62, .4 + Math.cos(orb) * 7], look: [.13, 1.3, .4], fov: 17.5 };
-  const up = sm(lt, [[kh - .5, 0], [kh + .1, 1]]), lick = lt > kh + .15 ? Math.max(0, Math.sin((lt - kh - .15) * TAU / .32)) : 0, bliss = sm(lt, [[kh + .3, 0], [kh + .8, 1]]);
+  const orb = lerp(.34, .12, easeIO(clamp(lt / (L.le + .5)))), cam = { pos: [Math.sin(orb) * 7, 1.62, .4 + Math.cos(orb) * 7], look: [-.02, 1.27, .4], fov: 17.8 };
+  const up = sm(lt, [[kh - .95, 0], [kh - .05, 1]]), lick = lt > kh + .15 ? Math.max(0, Math.sin((lt - kh - .15) * TAU / .32)) : 0, bliss = sm(lt, [[kh + .3, 0], [kh + .8, 1]]);
   pose({ t: t + 14, autoBlink: false, y: SEAT, x: -.12, z: .3, yaw: .16, scale: .95, lid: sm(lt, [[0, .1], [kh - .3, .1], [kh - .1, 0], [kh + .3, .1], [kh + .9, .95]]), squeeze: bliss, look: sm(lt, [[0, [0, 0]], [kh - .3, [.4, -.7]]]), tongue: lick, mouthO: .5 * lick * up, grin: 1,
     headNod: .12 * up + .06 * lick, headTilt: .1 * bliss, headYaw: .14, ear: [-.05, -.05], brow: sm(lt, [[kh - .4, 0], [kh - .1, .8], [kh + .6, .1]]), tail: t * 4, tailAmp: .4 });
   MAT.updateMatrixWorld(true); const m = MAT.userData.head.localToWorld(new T3.Vector3(.0, -.13, .37));
-  const bx = lerp(.75, m.x - .075, up), by = lerp(.2, m.y - .33, up), bz = lerp(1, m.z + .03, up);
-  STICK.scale.setScalar(.8); STICK.position.set(bx, by, bz); STICK.rotation.set(0, .1, -.12); STICK.userData.paste.visible = true; STICK.userData.paste.scale.setScalar(1.2 - .4 * bliss);
+  const bx = lerp(m.x + .2, m.x - .05, up), by = lerp(-.45, m.y - .375, up), bz = m.z + .045;
+  STICK.scale.setScalar(.8); STICK.position.set(bx, by, bz); STICK.rotation.set(0, .1, -.12); STICK.userData.paste.visible = true; STICK.userData.paste.scale.setScalar(1.05 - .35 * bliss);
   HAND.userData.point.forEach(m => m.visible = false); HAND.position.set(bx - .12, by + .13, bz + .0); HAND.rotation.set(0, 0, .06); HAND.scale.setScalar(.72);
   R3.frame(ctx, null, cam, LIGHT);
 } });
 
 // 6 · THE STORE: Matata behind the counter next to the jar. Price from the site, street, a pin on Netanya, and one last slow blink that loops into frame 0.
 SHOT(6, { captions: false, cues: L => [[L.find('בעשרה'), 'ding', .7], [L.find('קפצו'), 'pop', .4], [L.find('נתניה') - .25, 'whoosh', .4], [L.find('נתניה'), 'impact', .5], [L.find('מטטה'), 'sparkle', .6]], draw(ctx, lt, t, L) {
+  const st = L.find('קפצו'), sk = sm(lt, [[st - .1, 0], [st + .55, 1]]), lk = lt > st + .9 && lt < L.find('אקונה') + .1 ? Math.max(0, Math.sin((lt - st - .9) * TAU / .36)) : 0;
   const pr = L.find('בעשרה'), vz = L.find('לוויצמן'), nt = L.find('נתניה'), am = L.find('אקונה'); set(); R3.show(SHOP, MAT);
   const cam = camAt(lt, { pos: [.08, 1.75, 6.9], look: [.08, 1.5, 0] }, { pos: [.08, 1.72, 6.45], look: [.08, 1.5, 0] }, L.le + 2, 28);
-  pose({ t: t + 17, autoBlink: lt < am - .6, y: .8, x: -.32, z: .1, scale: .95, yaw: sm(lt, [[0, .35], [pr + .3, .35], [pr + .8, .08]]), pawUp: sm(lt, [[pr - .4, 0], [pr, .85], [pr + 1, .85], [pr + 1.4, 0]]), headYaw: sm(lt, [[0, .1], [pr, .3], [pr + .7, 0]]), look: sm(lt, [[0, [.5, 0]], [pr + .4, [.5, 0]], [pr + .8, [0, 0]]]),
+  pose({ t: t + 17, autoBlink: lt < am - .6, y: .8, x: -.32, z: .1, scale: .95, yaw: sm(lt, [[0, .35], [pr + .3, .35], [pr + .8, .08]]), tongue: lk, mouthO: .5 * lk, headNod: .1 * sk + .05 * lk, pawUp: sm(lt, [[st - .5, 0], [st - .1, .9], [st + .55, .75]]), headYaw: sm(lt, [[0, .1], [pr, .3], [pr + .7, 0], [st - .5, 0], [st - .15, .45], [st + .5, .05]]), look: sm(lt, [[0, [.5, 0]], [pr + .4, [.5, 0]], [pr + .8, [0, 0]]]),
     lid: sm(lt, [[0, .05], [am - .1, .05], [am + .5, .95]]), squeeze: sm(lt, [[am, .1], [am + .5, .9]]), grin: 1, brow: .3, headTilt: sm(lt, [[vz, 0], [vz + .4, .1], [am, .1], [am + .5, -.08]]), ear: [0, 0], tail: t * 2.4, tailAmp: .35 });
+  MAT.updateMatrixWorld(true); const mm = MAT.userData.head.localToWorld(new T3.Vector3(0, -.13, .37)), jp = [.58, 1.24, .26];
+  STICK3.position.set(lerp(jp[0], mm.x + .075, sk), lerp(jp[1], mm.y - .29, sk) + .5 * Math.sin(sk * Math.PI), lerp(jp[2], mm.z + .05, sk)); STICK3.rotation.z = lerp(-.03, .22, sk); STICK3.scale.setScalar(lerp(1, .72, sk)); STICK3.userData.paste.visible = sk > .5;
   R3.frame(ctx, null, cam, { ...LIGHT, floor: '#D9B98C' });
   // the price: a hand-lettered shelf card, pinned to the jar
   const [jx, jy] = R3.toScreen(.55, 1.05, .5), kp = pop(lt, pr - .05, .4);
