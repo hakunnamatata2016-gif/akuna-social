@@ -95,7 +95,7 @@ SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ct
 
 // 1 · QUIZ. Three guesses, each one acted out: he sags asleep / looks away bored / turns his back on you. The treat is lying right there (first product hint).
 SHOT(1, { captions: false, cues: L => [[L.find('עייף'), 'pop', .4], [L.find('משועמם'), 'pop', .4], [L.find('מתעלם') - .1, 'boing', .35]], draw(ctx, lt, t, L) {
-  const a = L.find('עייף'), b = L.find('משועמם'), c = L.find('מתעלם'); set(); R3.show(SOFA, MAT, FRAME, STICK); FRAME.position.set(.78, 2.0, -.72); FRAME.scale.setScalar(.8);
+  const a = L.find('עייף'), b = L.find('משועמם'), c = L.find('מתעלם'); set(); R3.show(SOFA, MAT, FRAME, STICK); FRAME.position.set(.78, 1.84, -.72); FRAME.scale.setScalar(.8);
   const cam = camAt(lt, { pos: [.05, 1.6, 6.2], look: [.05, 1.12, 0] }, { pos: [.05, 1.58, 5.8], look: [.05, 1.14, 0] }, L.le + .6, 30);
   STICK.position.set(.6, .745, .36); STICK.rotation.set(-Math.PI / 2 + .1, 0, .9); STICK.scale.setScalar(.72); STICK.userData.paste.visible = false;
   const turn = sm(lt, [[c - .3, 0], [c + .4, 1]]), hp = Math.sin(inv(c - .3, c + .4, lt) * Math.PI);
@@ -105,7 +105,7 @@ SHOT(1, { captions: false, cues: L => [[L.find('עייף'), 'pop', .4], [L.find(
     ear: [sm(lt, [[a, 0], [a + .3, .3], [b, .1]]), sm(lt, [[a, 0], [a + .3, .3], [b, .1]])], tail: t * (1.5 + 2 * turn), tailAmp: .25 + .2 * turn });
   R3.frame(ctx, null, cam, LIGHT);
   const row = (s, x, y, k, off, sz = 104) => { headline(ctx, s, x, y, inv(k - .08, k + .22, lt), { size: sz }); if (off) strike(ctx, x, y + 4, textW(ctx, s, sz) + 40, inv(off, off + .25, lt)); };
-  row('עייף?', 780, 1240, a, b - .12); row('משועמם?', 740, 1370, b, c - .12); row('מתעלם מכם?', 640, 1500, c, 0);
+  row('עייף?', 780, 1312, a, b - .12); row('משועמם?', 740, 1430, b, c - .12); row('מתעלם מכם?', 640, 1548, c, 0);
 } });
 
 // 2 · THE BUT: one warm lamp stays on. He is facing us again, close, and the lids come down slowly. No grey, no freeze.
@@ -141,7 +141,7 @@ SHOT(4, { cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד'
   const [hx, hy, hz] = [lerp(.5, .12, rise), lerp(.2, 1.27, rise), .98]; HAND.position.set(hx, hy, hz); HAND.rotation.set(-.12, 0, .16); HAND.scale.setScalar(.72);
   R3.frame(ctx, null, cam, LIGHT);
   // the viewer's eyelids: two soft skin-dark curtains with a curved edge
-  if (cl > 0) S0(ctx, () => { const y1 = lerp(-160, 1010, cl), y2 = lerp(2120, 960, cl), bend = 210 * (1 - cl * .55); ctx.shadowColor = 'rgba(20,8,4,.9)'; ctx.shadowBlur = 70; ctx.fillStyle = '#2A130C';
+  if (cl > 0) S0(ctx, () => { const y1 = lerp(-160, 1010, cl), y2 = lerp(2120, 960, cl), bend = 210 * (1 - cl * .55); ctx.shadowColor = 'rgba(20,8,4,.9)'; ctx.shadowBlur = 70; const lg = ctx.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, '#6B3322'); lg.addColorStop(.5, '#2A110B'); lg.addColorStop(1, '#5E2C1E'); ctx.fillStyle = lg;
     ctx.beginPath(); ctx.moveTo(-90, -90); ctx.lineTo(W + 90, -90); ctx.lineTo(W + 90, y1 + bend * .1); ctx.quadraticCurveTo(540, y1 + bend * (cl > .5 ? 1 : -1) * Math.abs(cl - .5) * 1.2, -90, y1 + bend * .1); ctx.fill();
     ctx.beginPath(); ctx.moveTo(-90, H + 90); ctx.lineTo(W + 90, H + 90); ctx.lineTo(W + 90, y2 + 40 * (1 - cl)); ctx.quadraticCurveTo(540, y2 + 170 * (1 - cl), -90, y2 + 40 * (1 - cl)); ctx.fill(); });
 } });
