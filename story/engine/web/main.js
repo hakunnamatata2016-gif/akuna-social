@@ -3,7 +3,7 @@
 //  "But" freeze, series badge, status tag, word-timed captions, end card, loop.
 // ============================================================
 // 22.12.2026 (Liron 18.12): no 2-sub-frame blur (double figure), end card 2.4 s, cuts by default
-const LEAD = .18, TAIL = .3, END_DUR = window.END_DUR ?? 2.4, LOOP_X = .45, WHIP = .2, MBLUR = window.MBLUR ?? 1, DEF_TR = window.DEF_TR || 'cut';
+const LEAD = .18, TAIL = .3, END_DUR = window.END_DUR ?? 2.4, LOOP_X = .25, WHIP = .2, MBLUR = window.MBLUR ?? 1, DEF_TR = window.DEF_TR || 'cut';
 const DEFS = window.__SHOTS || [], ENDDEF = window.__END || {}, SERIES_DEF = window.__SERIES || {};
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const out = canvas.getContext('2d');

@@ -1,124 +1,178 @@
 // ============================================================
-//  "Why doesn't a cat care about cake?"  (concept: הידעתם? · 20-30 s · hook: question · ends in the store)
-//  One shot per script line. lt = seconds inside the shot, L.find('word') = when the narrator says it.
-//  Every action lands on a word. Faces and props stay in x 100-980, y 220-1240; captions own y 1250-1420.
-//  Life in every shot: angleCam() snaps the camera on a word, beat()/hop() make the cat react, key words punch-zoom by themselves.
+//  "Guess... what is he telling you?"  ·  3D (R3)  ·  story reel, concept 4 (מה הוא באמת אומר?)  ·  29.12.2026
+//  A huge face, eye contact, one slow blink already happening at frame 0. A three-option quiz (tired / bored / ignoring you).
+//  BUT (light change): he does it again, slowly. Answer after ~50%: a slow blink is like a smile. Tip: blink back slowly
+//  (the viewer's own eyelids close over the lens), offer a hand, he comes and sniffs. Lick treat from the hand. Store.
+//  One soft camera move per shot, new framing = cut, every face channel keyframed, no grey, no whip, no double figure.
 // ============================================================
-SERIES({ badge: 'הידעתם?' });
-MEDIA({ treat: 'media/treat.jpg' });   // the real product, from the store's site
-// 0 · HOOK — frame 0 is the whole premise with the sound off: a cake, a cat that couldn't care less
-SHOT(0, { captions: false, tag: 'מתוק: ?', tr: 'whip', draw(ctx, lt, t, L) {
-  const cam = pushCam(t, lt, { y: 1000, z: 1.02, push: .03 });
-  room(ctx, cam, t, { window: true, wx: 790, wy: 560, frame: [240, 560] });
-  applyCam(ctx, cam, 1);
-  table(ctx, 700, 1040, 560);
-  cake(ctx, 760, 1040, 1.1, t, {});
-  for (let k = 0; k < 3; k++) sparkle(ctx, 620 + k * 120, 720 - (k % 2) * 60, 26 + 10 * Math.sin(t * 4 + k), .9);
-  drawCat(ctx, { x: 280, y: 1240, s: 470, tail: t * 2, squash: beat(lt, [L.find('עוגה')], .5), earL: Math.sin(lt * 9) > .93 ? .4 : 0, face: { eyes: 'half', look: [.7, .1], mouth: 'flat', blink: (lt > 1.6 && lt < 1.74) ? 1 : 0 }, headTilt: -.05 });
-  // hook text, readable at frame 0
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  text(ctx, 'למה חתול', 540, 410, 116, { fill: PAL.cream, sw: 16, stroke: PAL.forest, shadow: 'rgba(0,0,0,.3)' });
-  text(ctx, 'לא מתרגש מעוגה?', 540, 535, 116, { fill: PAL.sun, sw: 16, stroke: PAL.forest, shadow: 'rgba(0,0,0,.3)' });
+SERIES({ badge: 'מה הוא אומר?', look: 'editorial' });
+MEDIA({});
+
+const T3 = R3.T, MM = R3.M, MAT = R3.makeCat(), SOFA = R3.makeSofa({ col: '#E3C08C' });
+SOFA.userData.dmg.visible = false; SOFA.userData.fab.sheenColor = new T3.Color('#FFE9C8');
+R3.scene.traverse(o => { if (o.isPointLight) o.intensity = .12; });
+R3.hemi.color.set('#FFF8EE'); MM.wall.envMapIntensity = 1.25; MM.floor.envMapIntensity = .95; R3.key.shadow.radius = 9;
+const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new T3.Mesh(R3.roundBox(w, h, d, Math.min(w, h, d) * .3, 6), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+const cyl = (r1, r2, h, mat, x = 0, y = 0, z = 0) => { const m = new T3.Mesh(new T3.CylinderGeometry(r1, r2, h, 40), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+const cap = (r, l, mat, x = 0, y = 0, z = 0) => { const m = new T3.Mesh(new T3.CapsuleGeometry(r, l, 8, 24), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+
+// ---- real eyelids: half shells that sweep over the eyeball (a slow blink is the whole story, a squashed eye would ruin it) ----
+const LIDS = MAT.userData.eyes.map(E => {
+  const g = new T3.Group(); g.scale.set(.096, .107, .064); E.g.add(g);
+  const up = new T3.Mesh(new T3.SphereGeometry(1, 40, 20, 0, TAU, 0, Math.PI / 2), MM.furHead), lo = new T3.Mesh(new T3.SphereGeometry(1, 40, 20, 0, TAU, Math.PI / 2, Math.PI / 2), MM.furHead);
+  const lash = new T3.Mesh(new T3.TorusGeometry(1.0, .05, 8, 48), MM.mouth); lash.rotation.x = Math.PI / 2; up.add(lash);
+  g.add(up); g.add(lo); return { up, lo };
+});
+const TONGUE = R3.sph(.034, new T3.MeshPhysicalMaterial({ color: '#E86A78', roughness: .4, clearcoat: .5 }), 20); MAT.userData.head.add(TONGUE);
+// o.lid 0..1 (1 = closed), o.squeeze 0..1 (lower lid pushes up: a smiling eye), o.tongue 0..1
+function pose(o) {
+  R3.poseCat(MAT, { ...o, eyes: 'open', eyeK: 1 });
+  const auto = o.autoBlink === false ? 0 : R3.blinkK(o.t, o.blinkSeed || 1), k = Math.max(clamp(o.lid || 0), auto), q = o.squeeze || 0;
+  MAT.userData.eyes.forEach(E => E.g.scale.set(1, 1, 1));
+  MAT.userData.eyes.forEach(E => E.g.children.forEach(c => { if (c.material === MM.glint) c.scale.setScalar(Math.max(.001, 1 - inv(.12, .5, k))); }));
+  MAT.userData.eyes.forEach(E => { E.pu.position.z = .03 - .016 * inv(.3, .9, k); });
+  LIDS.forEach(L => { L.up.rotation.x = lerp(-.95, .42, k); L.lo.rotation.x = lerp(1.0, .5, Math.max(k, q * .8)); });
+  MAT.position.y += o.y || 0;
+  const tg = o.tongue || 0; TONGUE.visible = tg > .02; TONGUE.position.set(0, -.1 - .02 * tg, .3 + .03 * tg); TONGUE.scale.set(.85, 1.2 * Math.max(.2, tg), .5);
+}
+
+// ---- set dressing: a framed picture with the shop's heart, a floor lamp ----
+const FRAME = new T3.Group(); {
+  FRAME.add(box(.86, 1.02, .05, new T3.MeshStandardMaterial({ color: '#7A4B26', roughness: .5 })));
+  const c = document.createElement('canvas'); c.width = 512; c.height = 620; const g = c.getContext('2d'); g.fillStyle = '#FFF4EA'; g.fillRect(0, 0, 512, 620);
+  const tex = new T3.CanvasTexture(c); tex.encoding = T3.sRGBEncoding;
+  const p = new T3.Mesh(new T3.PlaneGeometry(.72, .88), new T3.MeshStandardMaterial({ map: tex, roughness: .7 })); p.position.z = .03; FRAME.add(p);
+  FRAME.userData.paint = () => { if (!IMG.emblem || FRAME.userData.done) return; const e = IMG.emblem, w = 330, h = w * e.height / e.width; g.drawImage(e, 256 - w / 2, 310 - h / 2, w, h); tex.needsUpdate = true; FRAME.userData.done = 1; };
+}
+const LAMP = new T3.Group(); {
+  const br = new T3.MeshStandardMaterial({ color: '#B98A3E', roughness: .35, metalness: .5 }); LAMP.add(cyl(.18, .2, .05, br, 0, .025)); LAMP.add(cyl(.018, .018, 1.75, br, 0, .9));
+  const sh = new T3.Mesh(new T3.CylinderGeometry(.17, .28, .36, 48, 1, true), new T3.MeshStandardMaterial({ color: '#FFE2A6', emissive: '#FFC768', emissiveIntensity: .55, side: T3.DoubleSide, roughness: .8 })); sh.position.y = 1.86; LAMP.add(sh);
+}
+// ---- the lick treat: a plain unlabelled stick sachet (no invented packaging), torn at the top with the paste showing ----
+function makeStick() { const g = new T3.Group(), foil = new T3.MeshPhysicalMaterial({ color: '#F3F0E8', roughness: .28, metalness: .25, clearcoat: .6 });
+  const geo = new T3.BoxGeometry(.15, .8, .1, 10, 40, 6), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), ex = Math.sqrt(Math.max(0, 1 - Math.pow(x / .078, 2))), ey = Math.min(1, (.41 - Math.abs(y)) / .13); p.setZ(i, p.getZ(i) * Math.max(.07, ex * Math.max(0, ey)) + .004 * Math.sin(y * 60) * ey); } geo.computeVertexNormals();
+  const m = new T3.Mesh(geo, foil); m.castShadow = true; g.add(m);
+  const band = new T3.Mesh(new T3.BoxGeometry(.152, .13, .012), new T3.MeshPhysicalMaterial({ color: '#E8641E', roughness: .4, clearcoat: .5 })); band.position.y = -.34; g.add(band);
+  const paste = R3.sph(.05, new T3.MeshPhysicalMaterial({ color: '#E9A98B', roughness: .3, clearcoat: .8 }), 24); paste.position.y = .42; paste.scale.set(1.15, 1.2, 1); g.add(paste); g.userData = { paste }; return g; }
+const STICK = makeStick(), STICK2 = makeStick(), STICK3 = makeStick(), STICK4 = makeStick();
+// ---- the viewer's hand, reaching in from below: green sleeve, fist, one finger out (fingertip at the group origin) ----
+const HAND = new T3.Group(); { const sk = new T3.MeshPhysicalMaterial({ color: '#D99A6C', roughness: .6, sheen: .3, sheenColor: new T3.Color('#FFD0B0') }), sl = new T3.MeshPhysicalMaterial({ color: '#0A6E3A', roughness: .85, sheen: .6, sheenColor: new T3.Color('#7FE0A8') });
+  const ix = cap(.052, .3, sk, 0, -.2, 0); HAND.add(ix);                                             // index finger
+  const nail = R3.sph(.034, new T3.MeshPhysicalMaterial({ color: '#F1C3A6', roughness: .3, clearcoat: .6 }), 20); nail.position.set(0, -.02, .042); nail.scale.set(.85, 1.15, .4); HAND.add(nail); HAND.userData.point = [ix, nail];
+  const palm = R3.sph(.17, sk); palm.position.set(.09, -.56, -.01); palm.scale.set(1.12, 1.15, .72); HAND.add(palm);
+  for (let i = 0; i < 3; i++) { const f = cap(.05, .1, sk, .1 + i * .085, -.43 - i * .028, .075); f.rotation.x = .25; HAND.add(f); }   // curled fingers
+  const th = cap(.052, .15, sk, -.06, -.55, .1); th.rotation.z = -.75; HAND.add(th);
+  const arm = cap(.12, .5, sk, .11, -.92, -.02); HAND.add(arm); const sv = cyl(.165, .19, 1.4, sl, .12, -1.55, -.02); HAND.add(sv); const cuff = new T3.Mesh(new T3.TorusGeometry(.165, .035, 12, 40), sl); cuff.rotation.x = Math.PI / 2; cuff.position.set(.12, -.86, -.02); HAND.add(cuff); }
+// ---- the shop counter: wood top, a glass jar full of sticks ----
+const SHOP = new T3.Group(); { const wood = new T3.MeshStandardMaterial({ color: '#A8703C', roughness: .6 }), wood2 = new T3.MeshStandardMaterial({ color: '#0A6E3A', roughness: .7 });
+  SHOP.add(box(3.4, .1, 1.1, wood, 0, .75, 0)); SHOP.add(box(3.2, .72, .95, wood2, 0, .35, 0)); for (let i = 0; i < 9; i++) SHOP.add(box(.03, .6, .02, wood, -1.4 + i * .35, .36, .49));
+  const glass = new T3.MeshPhysicalMaterial({ color: '#EAF7F2', roughness: .05, transparent: true, opacity: .28, clearcoat: 1, side: T3.DoubleSide, depthWrite: false });
+  const jar = new T3.Mesh(new T3.CylinderGeometry(.3, .27, .52, 48, 1, true), glass); jar.position.set(.55, 1.07, .16); jar.renderOrder = 3; SHOP.add(jar); const rim = new T3.Mesh(new T3.TorusGeometry(.3, .016, 10, 48), MM.white); rim.rotation.x = Math.PI / 2; rim.position.set(.55, 1.33, .16); SHOP.add(rim);
+  [[STICK2, -.11, .14, .1], [STICK3, .03, -.03, .16], [STICK4, .15, -.17, .08]].forEach(([s, x, r, z]) => { s.position.set(.55 + x, 1.24, .16 + z - .06); s.rotation.z = r; s.userData.paste.visible = false; SHOP.add(s); });
+}
+
+// ---- helpers ----
+const easeIO = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, sm = (lt, k) => kf(lt, k, easeIO);
+const camAt = (lt, a, b, dur, fov) => { const u = easeIO(clamp(lt / dur)); return { pos: a.pos.map((v, i) => lerp(v, b.pos[i], u)), look: a.look.map((v, i) => lerp(v, b.look[i], u)), fov }; };
+const S0 = (ctx, fn) => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); fn(); ctx.restore(); };
+function headline(ctx, str, x, y, k, o = {}) { if (k <= 0) return; S0(ctx, () => { ctx.globalAlpha = clamp(k * 1.5); ctx.translate(x, y + (1 - easeOut(clamp(k))) * 24); ctx.rotate(o.rot || 0); text(ctx, str, 0, 0, o.size || 96, { font: o.font || FONT.display, fill: o.col || PAL.cream, shadow: o.shadow ?? 'rgba(10,40,24,.45)', blur: 24, sy: 4 }); }); }
+function strike(ctx, x, y, w, k, col = PAL.tang) { if (k <= 0) return; S0(ctx, () => { ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); for (let i = 0; i <= 20 * k; i++) { const u = i / 20; ctx.lineTo(x + w / 2 - u * w, y + 6 * Math.sin(u * 7) + (u - .5) * 14); } ctx.stroke(); }); }
+const spot = (ctx, x, y, r0, r1, a) => S0(ctx, () => { const g = ctx.createRadialGradient(x, y, r0, x, y, r1); g.addColorStop(0, 'rgba(8,24,15,0)'); g.addColorStop(1, `rgba(8,24,15,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
+function set() { FRAME.userData.paint(); SOFA.position.set(0, 0, 0); FRAME.position.set(-.62, 2.3, -.72); LAMP.position.set(1.72, 0, -.35); }
+const LIGHT = { bg: '#2E8B5F', wall: '#2E8B5F', floor: '#E8C79A', key: .66, hemi: .22, rim: .4, noTone: true };
+const SEAT = .66;
+
+// 0 · HOOK. His face fills the screen, looking straight at you. At frame 0 the lids are already half way down: one slow blink. Then again on "אומר".
+SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ctx, lt, t, L) {
+  const om = L.find('אומר'); set(); R3.show(SOFA, MAT);
+  const cam = camAt(lt, { pos: [0, 1.5, 3.72], look: [0, 1.36, .2] }, { pos: [0, 1.5, 3.42], look: [0, 1.36, .2] }, 3, 26);
+  pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.4, .1], [.12, .8], [.34, .8], [.75, 0], [om - .1, 0], [om + .3, .75]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
+    headTilt: sm(lt, [[0, -.05], [.9, .07], [2.2, .1]]), grin: .3, ear: [sm(lt, [[.5, 0], [.65, .16], [.9, 0]]), 0], tail: t * 2, tailAmp: .3 });
+  R3.frame(ctx, null, cam, LIGHT);
+  S0(ctx, () => { const g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(8,40,24,0)'); g.addColorStop(.45, 'rgba(8,40,24,.62)'); g.addColorStop(1, 'rgba(8,40,24,.7)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 920); });
+  headline(ctx, 'נחשו', 540, 1215, 1, { size: 170, col: PAL.sun }); headline(ctx, 'מה הוא אומר לכם?', 540, 1375, 1, { size: 112 });
 } });
 
-// 1 · the premise, unmistakable: slice under the nose, a sniff, and he walks off
-SHOT(1, { tag: 'מתוק: ?', cues: L => [[L.lw(1), 'pop'], [L.find('מריח'), 'tick'], [L.find('הולך'), 'whoosh', .6]], draw(ctx, lt, t, L) {
-  const leave = L.find('הולך');
-  const cam = angleCam(pushCam(t, lt, { x: 540, y: 900, z: 1.05, push: .04 }), lt, [[0, 'wide'], [L.find('מריח') - .1, 'close'], [leave - .05, 'wide']]);
-  fieldBG(ctx, cam, PAL.sky, { emblemCol: 'rgba(255,255,255,.08)' });
-  applyCam(ctx, cam, 1);
-  table(ctx, 540, 1150, 900, { legH: 300 });
-  const sx = kf(lt, [[0, -300], [L.lw(1) + .1, 600, backOut]]);
-  cakeSlice(ctx, sx + 90, 1150, 1.5, -.05);
-  if (lt < leave) {
-    const sniff = Math.sin(lt * 22) * (lt > L.find('מריח') ? 3 : 0);
-    drawCat(ctx, { x: 330, y: 1150, s: 760, shadow: false, tail: t * 2.2, headTilt: kf(lt, [[0, 0], [L.find('מריח'), .14]]) + sniff * .004,
-      face: { eyes: 'open', look: kf(lt, [[0, [0, 0]], [L.lw(2), [.9, .6]]]), mouth: lt > L.find('מריח') ? 'o' : 'flat' } });
-    if (lt > L.find('מריח')) for (let k = 0; k < 3; k++) { const p = ((lt * 1.4) + k / 3) % 1; ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.moveTo(560 - p * 120, 1060 - p * 140 - k * 20); ctx.quadraticCurveTo(520 - p * 120, 1040 - p * 140, 500 - p * 140, 1060 - p * 160); stroke(ctx, '#fff', 8); ctx.globalAlpha = 1; }
-  } else {
-    const w = lt - leave;
-    drawCatSide(ctx, { x: 380 - w * 520, y: 1150, s: 620, walking: true, walk: w * 11, flip: true, shadow: false, face: { eyes: 'half', mouth: 'flat', look: [.8, 0] } });
-    puff(ctx, 470 - w * 300, 1130, 50, clamp(1 - w * 2), '#fff', 8);
-  }
+// 1 · QUIZ. Three guesses, each one acted out: he sags asleep / looks away bored / turns his back on you. The treat is lying right there (first product hint).
+SHOT(1, { captions: false, cues: L => [[L.find('עייף'), 'pop', .4], [L.find('משועמם'), 'pop', .4], [L.find('מתעלם') - .1, 'boing', .35]], draw(ctx, lt, t, L) {
+  const a = L.find('עייף'), b = L.find('משועמם'), c = L.find('מתעלם'); set(); R3.show(SOFA, MAT, FRAME, LAMP, STICK);
+  const cam = camAt(lt, { pos: [.05, 1.62, 6.5], look: [.05, 1.42, 0] }, { pos: [.05, 1.6, 6.05], look: [.05, 1.42, 0] }, L.le + .6, 30);
+  STICK.position.set(-.66, .745, .36); STICK.rotation.set(-Math.PI / 2 + .1, 0, .9); STICK.scale.setScalar(.72); STICK.userData.paste.visible = false;
+  const turn = sm(lt, [[c - .3, 0], [c + .4, 1]]), hp = Math.sin(inv(c - .3, c + .4, lt) * Math.PI);
+  pose({ t: t + 3, autoBlink: lt > a + 1, y: SEAT + hp * .07, x: .2, z: .1, scale: .92, yaw: turn * 2.75, squash: sm(lt, [[0, 0], [a, .9], [b - .35, .9], [b, 0]]),
+    lid: sm(lt, [[0, .3], [a, .85], [b - .3, .85], [b, .42], [c - .3, .42], [c, .2]]), headNod: sm(lt, [[0, 0], [a, .28], [b - .3, .3], [b, -.04]]), headTilt: sm(lt, [[a - .1, 0], [a + .3, .2], [b - .3, .2], [b, 0]]),
+    headYaw: sm(lt, [[b - .15, 0], [b + .25, .6], [c - .3, .6], [c, 0]]), look: sm(lt, [[b - .2, [0, 0]], [b + .1, [.9, .4]], [c - .3, [.9, .4]], [c, [0, 0]]]), brow: sm(lt, [[b, 0], [b + .2, -.6]]), mouthO: 0, grin: 0,
+    ear: [sm(lt, [[a, 0], [a + .3, .3], [b, .1]]), sm(lt, [[a, 0], [a + .3, .3], [b, .1]])], tail: t * (1.5 + 2 * turn), tailAmp: .25 + .2 * turn });
+  R3.frame(ctx, null, cam, LIGHT);
+  const row = (s, x, y, k, off, sz = 104) => { headline(ctx, s, x, y, inv(k - .08, k + .22, lt), { size: sz }); if (off) strike(ctx, x, y + 4, textW(ctx, s, sz) + 40, inv(off, off + .25, lt)); };
+  row('עייף?', 780, 1240, a, b - .12); row('משועמם?', 740, 1370, b, c - .12); row('מתעלם מכם?', 640, 1500, c, 0);
 } });
 
-// 2 · the answer with one number: 247 letters missing from the sweet gene
-SHOT(2, { tag: 'מתוק: 0', cues: L => [[L.find('247') - .05, 'impact'], [L.find('247') + .1, 'whoosh', .5]], draw(ctx, lt, t, L) {
-  const n = L.find('247');
-  const sh = hit(lt, n, 26);
-  const cam = angleCam(pushCam(t, lt, { y: 900, z: 1.02, push: .05 }), lt, [[0, 'wide'], [n - .05, 'dutch']]); cam.x += sh[0]; cam.y += sh[1];
-  fieldBG(ctx, cam, PAL.forest, { emblemCol: 'rgba(255,255,255,.06)', super: { x: 300, y: 1300, rot: -.3 } });
-  applyCam(ctx, cam, 1);
-  tag(ctx, 'הגן של הטעם המתוק', 540, 560, pop(lt, .15), { size: 50 });
-  geneStrip(ctx, 540, 820, 7, t, { tile: 90, seed: 11, gap: [3, 5], fall: inv(n - .15, n + .9, lt) });
-  bigNumber(ctx, 247, 540, 1040, lt, n, { size: 300, count: true, from: 0, countDur: .55 });
+// 2 · THE BUT: one warm lamp stays on. He is facing us again, close, and the lids come down slowly. No grey, no freeze.
+SHOT(2, { but: true, dark: true, cues: L => [[L.find('שוב'), 'sparkle', .45]], draw(ctx, lt, t, L) {
+  const sh = L.find('שוב'); set(); R3.show(SOFA, MAT, LAMP); LAMP.position.set(.98, 0, -.5);
+  const dim = sm(lt, [[0, .3], [.6, 1]]), cam = camAt(lt, { pos: [-.35, 1.56, 5.1], look: [-.02, 1.44, .1] }, { pos: [-.2, 1.55, 4.35], look: [0, 1.42, .1] }, L.le + .5, 26);
+  pose({ t: t + 5, autoBlink: false, y: SEAT, z: .15, scale: .95, yaw: sm(lt, [[0, .5], [.55, 0]]), headYaw: sm(lt, [[0, .15], [.6, -.03]]), lid: sm(lt, [[0, .05], [sh - .15, .05], [sh + .65, 1], [sh + 1.15, 1], [sh + 1.8, .15]]), squeeze: sm(lt, [[sh, 0], [sh + .6, .6], [sh + 2, .3]]),
+    headTilt: sm(lt, [[.4, 0], [sh + .4, -.09]]), look: [0, 0], grin: sm(lt, [[sh, 0], [sh + .8, .7]]), ear: [0, 0], tail: t * 1.2, tailAmp: .2 });
+  R3.frame(ctx, null, cam, { bg: '#17402D', wall: '#17402D', floor: '#6B5A42', key: lerp(.66, .42, dim), hemi: lerp(.22, .1, dim), rim: lerp(.4, 1.1, dim), noTone: true });
+  const [lx, ly] = R3.toScreen(LAMP.position.x, 1.8, -.5); S0(ctx, () => { ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(lx, ly, 20, lx, ly, 760); g.addColorStop(0, 'rgba(255,196,96,.55)'); g.addColorStop(1, 'rgba(255,170,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
+  const [cx, cy] = R3.toScreen(0, 1.4, .3); spot(ctx, cx, cy, 380, 1180, .72 * dim);
 } });
 
-// 4 · "But…" — freeze, colour drains, music stops; then: not a defect
-SHOT(3, { but: true, tag: 'מתוק: 0', cues: L => [[L.find('פגם') + .25, 'tick'], [L.find('בשר'), 'pop'], [L.find('מתוק'), 'boing', .7]], draw(ctx, lt, t, L) {
-  const p = L.find('פגם'), m = L.find('בשר'), sw = L.find('מתוק');
-  const cam = pushCam(t, lt, { y: 960, z: 1.06, push: .02, shake: 2 });
-  fieldBG(ctx, cam, PAL.paper, { emblemCol: 'rgba(232,100,30,.08)' });
-  applyCam(ctx, cam, 1);
-  const kw = pop(lt, p - .15, .4);
-  if (kw > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(kw, kw); text(ctx, 'פגם', 0, 0, 220, { font: FONT.poster, fill: PAL.ink }); ctx.restore(); }
-  const ks = easeOut(inv(p + .2, p + .55, lt)); if (ks > 0) line(ctx, 330, 560, lerp(330, 750, ks), 480, 26, PAL.tang);
-  const km = pop(lt, m - .1); if (km > 0) { ctx.save(); ctx.translate(830, 800); ctx.scale(km, km); steak(ctx, 0, 0, 1.1, -.15); ctx.restore(); tag(ctx, 'בשר', 830, 650, km, { size: 46 }); }
-  const kc = pop(lt, sw - .1); if (kc > 0) { sugarCube(ctx, 250, 800, kc, .2); const kx = easeOut(inv(sw + .15, sw + .4, lt)); if (kx > 0) { line(ctx, 170, 720, lerp(170, 330, kx), lerp(720, 880, kx), 18, PAL.tang); line(ctx, 330, 720, lerp(330, 170, kx), lerp(720, 880, kx), 18, PAL.tang); } }
-  drawCat(ctx, { x: 540, y: 1240, s: 560, tail: t * 1.5, squash: beat(lt, [m, sw], .6), headTilt: lt > sw ? -.1 : 0, pawUp: kf(lt, [[p, 0], [p + .35, .8, backOut]]), pawPoint: .4,
-    face: { eyes: lt > p ? 'open' : 'wide', look: [0, -.4], mouth: lt > p + .3 ? 'smug' : 'o', brow: lt > p ? .6 : 0 } });
+// 3 · THE ANSWER, wide and warm: he blinks to us, a film subtitle gives the "translation". Light opens up.
+SHOT(3, { cues: L => [[L.find('חיוך') - .05, 'sparkle', .8]], draw(ctx, lt, t, L) {
+  const h = L.find('חיוך'); set(); R3.show(SOFA, MAT, LAMP); LAMP.position.set(.95, 0, -.5);
+  const cam = camAt(lt, { pos: [.4, 1.5, 4.9], look: [.03, 1.3, .1] }, { pos: [.2, 1.5, 4.6], look: [.02, 1.3, .1] }, L.le + .6, 26);
+  pose({ t: t + 8, autoBlink: false, y: SEAT, z: .15, scale: .95, yaw: .08, lid: sm(lt, [[0, .1], [.5, .9], [.95, .9], [1.5, .15], [h - .2, .15], [h + .35, 1]]), squeeze: sm(lt, [[0, .2], [h, .3], [h + .35, 1]]), look: [0, 0],
+    grin: sm(lt, [[0, .4], [h, .5], [h + .35, 1.6]]), headTilt: sm(lt, [[0, -.08], [h, -.02], [h + .5, .15]]), headNod: sm(lt, [[h, 0], [h + .4, -.07]]), ear: [sm(lt, [[h, 0], [h + .3, .14]]), sm(lt, [[h, 0], [h + .3, .14]])], tail: t * 2.5, tailAmp: .35 });
+  R3.frame(ctx, null, cam, { ...LIGHT, key: lerp(.55, .7, easeOut(inv(0, .5, lt))) });
+  const k = inv(h - .05, h + .3, lt); if (k > 0) S0(ctx, () => { ctx.globalAlpha = easeOut(k); ctx.translate(540, 1170 + (1 - easeOut(k)) * 24); const s = '״טוב לי אתכם״', w = textW(ctx, s, 92) + 90; rrect(ctx, -w / 2, -112, w, 206, 26); fill(ctx, 'rgba(8,30,18,.78)');
+    text(ctx, 'תרגום מחתולית:', 0, -62, 42, { font: FONT.body, weight: 400, fill: '#CFE9DA' }); text(ctx, s, 0, 28, 92, { fill: PAL.cream }); });
 } });
 
-// 4 · what does work: tuna lights up his tongue
-SHOT(4, { tag: 'טונה: 10/10', cues: L => [[L.find('הלשון'), 'pop'], [L.find('טונה') - .05, 'impact', .8], [L.find('טונה') + .2, 'ding']], draw(ctx, lt, t, L) {
-  const ton = L.find('הלשון'), tu = L.find('טונה'), two = tu - .1;
-  const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .04 }), lt, [[0, 'wide'], [tu - .05, 'low']]);
-  fieldBG(ctx, cam, PAL.tang, { emblemCol: 'rgba(150,50,0,.12)', super: { x: 200, y: 600 } });
-  applyCam(ctx, cam, 1);
-  const kt = pop(lt, tu - .1);
-  if (kt > 0) { ctx.save(); ctx.translate(260, 1080); ctx.scale(kt, kt); tunaCan(ctx, 0, 0, 1.3, { open: lt > tu + .3 }); ctx.restore(); tag(ctx, 'טונה', 260, 880, kt, { size: 52, dot: PAL.sky }); }
-  const lit = easeOut(inv(tu + .1, tu + .5, lt));
-  tongueIcon(ctx, 830, 560, .75 * pop(lt, ton - .2), lit);
-  const lit2 = lt > tu;
-  drawCat(ctx, { x: lit2 ? 640 : 540, y: 1250, s: 520, tail: t * (lit2 ? 5 : 2), tailAmp: lit2 ? .5 : .3, bob: hop(lt, [tu + .05]) * 40, squash: beat(lt, [ton, tu + .4], .6),
-    headTilt: lit2 ? 0 : Math.sin(lt * 2) * .12, pawUp: lit2 ? .6 : 0,
-    face: { eyes: lit2 ? 'happy' : 'open', mouth: lit2 ? 'grin' : 'o', look: lit2 ? [-.8, 0] : [Math.sin(lt * 1.7) * .8, -.4], blush: lit2, brow: lit2 ? 0 : .4 } });
-  if (!lit2) for (let k = 0; k < 3; k++) questionMark(ctx, 300 + k * 230, 520 - (k % 2) * 50, 110 * pop(lt, .2 + k * .15), [PAL.sun, PAL.paper, PAL.sky][k], (k - 1) * .2);
-  for (let k = 0; k < 2; k++) { const p = easeIn(inv(two + k * .25, two + k * .25 + .9, lt)); if (p <= 0 || p >= 1) continue;
-    const x = lerp(360, 740, p), y = lerp(980, 990, p) - Math.sin(p * Math.PI) * 300; circle(ctx, x, y, 26); fill(ctx, k ? PAL.sky : PAL.sun); sparkle(ctx, x, y, 50, 1 - p); }
+// 4 · THE TIP: your own eyelids close slowly over the lens on "לאט", open... and he is suddenly much closer, sniffing the finger you offer.
+SHOT(4, { cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד') + .1, 'mrrp', .8]], draw(ctx, lt, t, L) {
+  const la = L.find('לאט'), hd = L.find('ותושיטו'), yd = L.find('יד', 5), cl = sm(lt, [[la - .35, 0], [la + .35, 1], [la + .62, 1], [la + 1.15, 0]]), near = lt > la + .48;
+  set(); R3.show(SOFA, MAT, near ? HAND : LAMP); HAND.userData.point.forEach(m => m.visible = true);
+  const cam = near ? camAt(lt - la - .48, { pos: [0, 1.58, 4.5], look: [0, 1.28, .3] }, { pos: [0, 1.57, 4.25], look: [0, 1.27, .3] }, 2.6, 28) : camAt(lt, { pos: [0, 1.6, 6.1], look: [0, 1.4, 0] }, { pos: [0, 1.6, 5.8], look: [0, 1.4, 0] }, la + .5, 28);
+  const rise = sm(lt, [[hd - .1, 0], [hd + .5, 1]]), sn = sm(lt, [[hd + .35, 0], [hd + .8, 1]]);
+  pose({ t: t + 11, y: SEAT, x: near ? -.08 : 0, z: near ? .34 : .05, scale: .95, lid: near ? sm(lt, [[yd + .3, .05], [yd + .75, .85]]) : sm(lt, [[0, .1], [.6, .1]]), look: near ? sm(lt, [[hd, [0, 0]], [hd + .25, [.35, -.9]]]) : [0, 0], grin: near ? 1 : .3,
+    headNod: near ? sn * .2 + .025 * Math.sin(lt * 17) * sn * (1 - inv(yd + .4, yd + .8, lt)) : 0, headTilt: near ? .1 * sn : .06, headYaw: near ? .1 * sn : 0, ear: [-.06 * sn, -.06 * sn], tail: t * 3, tailAmp: .35 });
+  const [hx, hy, hz] = [lerp(.5, .12, rise), lerp(.2, 1.27, rise), .98]; HAND.position.set(hx, hy, hz); HAND.rotation.set(-.12, 0, .16); HAND.scale.setScalar(.72);
+  R3.frame(ctx, null, cam, LIGHT);
+  // the viewer's eyelids: two soft skin-dark curtains with a curved edge
+  if (cl > 0) S0(ctx, () => { const y1 = lerp(-160, 1010, cl), y2 = lerp(2120, 960, cl), bend = 210 * (1 - cl * .55); ctx.shadowColor = 'rgba(20,8,4,.9)'; ctx.shadowBlur = 70; ctx.fillStyle = '#2A130C';
+    ctx.beginPath(); ctx.moveTo(-90, -90); ctx.lineTo(W + 90, -90); ctx.lineTo(W + 90, y1 + bend * .1); ctx.quadraticCurveTo(540, y1 + bend * (cl > .5 ? 1 : -1) * Math.abs(cl - .5) * 1.2, -90, y1 + bend * .1); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-90, H + 90); ctx.lineTo(W + 90, H + 90); ctx.lineTo(W + 90, y2 + 40 * (1 - cl)); ctx.quadraticCurveTo(540, y2 + 170 * (1 - cl), -90, y2 + 40 * (1 - cl)); ctx.fill(); });
 } });
 
-// 5 · the useful tip, with the real product from the store (a treat with no sugar)
-SHOT(5, { tag: 'טונה: 10/10', cues: L => [[L.find('במקום'), 'whoosh', .6], [L.find('חטיף') - .05, 'pop'], [L.find('סוכר'), 'impact', .8]], draw(ctx, lt, t, L) {
-  const ins = L.find('במקום'), tr = L.find('חטיף'), su = L.find('סוכר');
-  const cam = angleCam(pushCam(t, lt, { y: 920, z: 1, push: .03 }), lt, [[0, 'wide'], [su - .05, 'close']]);
-  fieldBG(ctx, cam, PAL.sun, { emblemCol: 'rgba(150,90,0,.10)', super: { x: 880, y: 1300, rot: .4 } });
-  applyCam(ctx, cam, 1);
-  const kh = pop(lt, .05); if (kh > 0) { ctx.save(); ctx.translate(540, 440); ctx.scale(kh, kh); ctx.rotate(-.03); text(ctx, 'הטיפ שלנו', 0, 0, 120, { fill: PAL.forest, font: FONT.display }); ctx.restore(); }
-  // the cake slides out, the product slides in
-  const out_ = easeIn(inv(ins, ins + .35, lt)); if (out_ < 1) cakeSlice(ctx, 540 - out_ * 900, 860, 1.6 * pop(lt, .1), -.05);
-  const kp = pop(lt, ins + .25, .55);
-  if (kp > 0) productDisc(ctx, IMG.treat, 640, 820, 520, { k: kp, col: PAL.paper, rot: .04 * Math.sin(t * 2) });
-  const ks = pop(lt, su - .1, .5);
-  if (ks > 0) { ctx.save(); ctx.translate(840, 600); ctx.rotate(.18); ctx.scale(ks, ks); burst(ctx, 0, 0, 120, 14, PAL.tang, 7); text(ctx, 'בלי', 0, -26, 54, { fill: '#fff' }); text(ctx, 'סוכר', 0, 34, 54, { fill: '#fff' }); ctx.restore(); }
-  const hp = hop(lt, [ins + .3, su]);
-  drawCat(ctx, { x: 270, y: 1250, s: 420, tail: t * 4, tailAmp: .5, bob: hp * 26, squash: beat(lt, [tr + .38, su + .38], .5), pawUp: lt > su ? .7 : 0,
-    face: { eyes: lt > tr ? 'happy' : 'open', mouth: lt > tr ? 'grin' : 'o', blush: lt > su, look: [.9, -.3] } });
+// 5 · THE TREAT (hero): the hand holds the stick, he licks it, eyes melting shut. Long lens, slow orbit.
+SHOT(5, { cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64, .96, 1.28, 1.6].map(d => [L.find('חטיף') + .25 + d, 'lap', .7])], draw(ctx, lt, t, L) {
+  const kh = L.find('חטיף'), yd = L.find('מהיד'); set(); R3.show(SOFA, MAT, HAND, STICK);
+  const orb = lerp(.34, .12, easeIO(clamp(lt / (L.le + .5)))), cam = { pos: [Math.sin(orb) * 7, 1.62, .4 + Math.cos(orb) * 7], look: [.13, 1.3, .4], fov: 17.5 };
+  const up = sm(lt, [[kh - .5, 0], [kh + .1, 1]]), lick = lt > kh + .15 ? Math.max(0, Math.sin((lt - kh - .15) * TAU / .32)) : 0, bliss = sm(lt, [[kh + .3, 0], [kh + .8, 1]]);
+  pose({ t: t + 14, autoBlink: false, y: SEAT, x: -.12, z: .3, yaw: .16, scale: .95, lid: sm(lt, [[0, .1], [kh - .3, .1], [kh - .1, 0], [kh + .3, .1], [kh + .9, .95]]), squeeze: bliss, look: sm(lt, [[0, [0, 0]], [kh - .3, [.4, -.7]]]), tongue: lick, mouthO: .5 * lick * up, grin: 1,
+    headNod: .12 * up + .06 * lick, headTilt: .1 * bliss, headYaw: .14, ear: [-.05, -.05], brow: sm(lt, [[kh - .4, 0], [kh - .1, .8], [kh + .6, .1]]), tail: t * 4, tailAmp: .4 });
+  MAT.updateMatrixWorld(true); const m = MAT.userData.head.localToWorld(new T3.Vector3(.0, -.13, .37));
+  const bx = lerp(.75, m.x + .045, up), by = lerp(.2, m.y - .33, up), bz = lerp(1, m.z + .03, up);
+  STICK.scale.setScalar(.8); STICK.position.set(bx, by, bz); STICK.rotation.set(0, .1, -.12); STICK.userData.paste.visible = true; STICK.userData.paste.scale.setScalar(1.2 - .4 * bliss);
+  HAND.userData.point.forEach(m => m.visible = false); HAND.position.set(bx - .12, by + .13, bz + .0); HAND.rotation.set(0, 0, .06); HAND.scale.setScalar(.72);
+  R3.frame(ctx, null, cam, LIGHT);
 } });
 
-// 6 · the invitation: where we are (pin drops on Netanya), the cat runs there
-SHOT(6, { tr: 'cut', cues: L => [[L.find('נתניה') - .25, 'whoosh', .7], [L.find('נתניה'), 'impact'], [L.find('מטטה'), 'sparkle', .7]], draw(ctx, lt, t, L) {
-  const at = L.find('מטטה'), nt = L.find('נתניה'), st = L.find('ויצמן');
-  const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .035 }), lt, [[0, 'wide'], [nt - .05, 'low']]);
-  fieldBG(ctx, cam, PAL.leaf, { emblemCol: 'rgba(255,255,255,.07)', super: { x: 260, y: 520, rot: -.2 } });
-  applyCam(ctx, cam, 1);
-  const kl = pop(lt, at - .25, .5);
-  if (kl > 0) { ctx.save(); ctx.translate(540, 700); ctx.scale(kl, kl); ctx.rotate(-.02); text(ctx, 'אקונה מטטה', 0, 0, 112, { fill: PAL.cream, sw: 18, stroke: PAL.forest, shadow: 'rgba(0,0,0,.3)' }); ctx.restore(); }
-  const ka = pop(lt, st - .1); if (ka > 0) tag(ctx, 'ויצמן 24', 540, 860, ka, { size: 56, bg: PAL.paper });
-  const drop = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) mapPin(ctx, 780, 1150 + drop, 1.1, PAL.tang);
-  const kn = pop(lt, nt + .05); if (kn > 0) tag(ctx, 'נתניה', 780, 1205, kn, { size: 56, bg: PAL.sun });
-  const run = easeOut(inv(0, nt, lt));
-  drawCatSide(ctx, { x: lerp(-120, 330, run), y: 1240 - hop(lt, [nt + .05]) * 70, s: 330, walking: run < 1, walk: lt * 14, face: { eyes: 'happy', mouth: 'grin', look: [.8, 0] } });
+// 6 · THE STORE: Matata behind the counter next to the jar. Price from the site, street, a pin on Netanya, and one last slow blink that loops into frame 0.
+SHOT(6, { captions: false, cues: L => [[L.find('בעשרה'), 'ding', .7], [L.find('קפצו'), 'pop', .4], [L.find('נתניה') - .25, 'whoosh', .4], [L.find('נתניה'), 'impact', .5], [L.find('מטטה'), 'sparkle', .6]], draw(ctx, lt, t, L) {
+  const pr = L.find('בעשרה'), vz = L.find('לוויצמן'), nt = L.find('נתניה'), am = L.find('אקונה'); set(); R3.show(SHOP, MAT);
+  const cam = camAt(lt, { pos: [.08, 1.75, 6.9], look: [.08, 1.5, 0] }, { pos: [.08, 1.72, 6.45], look: [.08, 1.5, 0] }, L.le + 2, 28);
+  pose({ t: t + 17, autoBlink: lt < am - .6, y: .8, x: -.32, z: .1, scale: .95, yaw: sm(lt, [[0, .35], [pr + .3, .35], [pr + .8, .08]]), pawUp: sm(lt, [[pr - .4, 0], [pr, .85], [pr + 1, .85], [pr + 1.4, 0]]), headYaw: sm(lt, [[0, .1], [pr, .3], [pr + .7, 0]]), look: sm(lt, [[0, [.5, 0]], [pr + .4, [.5, 0]], [pr + .8, [0, 0]]]),
+    lid: sm(lt, [[0, .05], [am - .1, .05], [am + .5, .95]]), squeeze: sm(lt, [[am, .1], [am + .5, .9]]), grin: 1, brow: .3, headTilt: sm(lt, [[vz, 0], [vz + .4, .1], [am, .1], [am + .5, -.08]]), ear: [0, 0], tail: t * 2.4, tailAmp: .35 });
+  R3.frame(ctx, null, cam, { ...LIGHT, floor: '#D9B98C' });
+  // the price: a hand-lettered shelf card, pinned to the jar
+  const [jx, jy] = R3.toScreen(.55, 1.05, .5), kp = pop(lt, pr - .05, .4);
+  if (kp > 0) S0(ctx, () => { ctx.translate(jx, jy); ctx.rotate(-.06); ctx.scale(kp, kp); ctx.shadowColor = 'rgba(10,30,18,.35)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8; rrect(ctx, -128, -84, 256, 168, 14); fill(ctx, PAL.sun); ctx.shadowColor = 'transparent';
+    text(ctx, '10 ₪', 0, 24, 92, { fill: PAL.ink }); text(ctx, 'חטיף ליקוק', 0, -48, 40, { font: FONT.body, fill: PAL.ink }); });
+  headline(ctx, 'אקונה מטטה', 540, 400, inv(vz - .3, vz, lt), { size: 124 }); headline(ctx, 'ויצמן 24, נתניה', 505, 520, inv(vz, vz + .3, lt), { size: 66, font: FONT.body, col: PAL.sun });
+  const dy = kf(lt, [[nt - .3, -700], [nt, 0, easeIn]]); if (lt > nt - .3) S0(ctx, () => mapPin(ctx, 812, 540 + dy, .46, PAL.tang));
 } });
 
-END({ bridge: 'חתולים יודעים מה טעים להם.', lines: ['חטיפים ומזון לחתולים', '15 שנה בנתניה'] });
+END({ bridge: 'מצמצו אליו הערב, לאט', lines: ['חטיפים לחתולים', 'משלוח חינם מעל 250 ₪'] });
