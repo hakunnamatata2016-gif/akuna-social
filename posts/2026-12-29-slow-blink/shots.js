@@ -86,7 +86,7 @@ const SEAT = .66;
 SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ctx, lt, t, L) {
   const om = L.find('אומר'); set(); R3.show(SOFA, MAT);
   const cam = camAt(lt, { pos: [0, 1.5, 3.72], look: [0, 1.36, .2] }, { pos: [0, 1.5, 3.42], look: [0, 1.36, .2] }, 3, 26);
-  pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.4, .1], [.12, .8], [.34, .8], [.75, 0], [om - .1, 0], [om + .3, .75]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
+  pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.4, .1], [.16, .95], [.34, .95], [.8, 0], [om - .1, 0], [om + .3, .75]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
     headTilt: sm(lt, [[0, -.05], [.9, .07], [2.2, .1]]), grin: .3, ear: [sm(lt, [[.5, 0], [.65, .16], [.9, 0]]), 0], tail: t * 2, tailAmp: .3 });
   R3.frame(ctx, null, cam, LIGHT);
   S0(ctx, () => { const g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(8,40,24,0)'); g.addColorStop(.45, 'rgba(8,40,24,.62)'); g.addColorStop(1, 'rgba(8,40,24,.7)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 920); });
@@ -95,11 +95,11 @@ SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ct
 
 // 1 · QUIZ. Three guesses, each one acted out: he sags asleep / looks away bored / turns his back on you. The treat is lying right there (first product hint).
 SHOT(1, { captions: false, cues: L => [[L.find('עייף'), 'pop', .4], [L.find('משועמם'), 'pop', .4], [L.find('מתעלם') - .1, 'boing', .35]], draw(ctx, lt, t, L) {
-  const a = L.find('עייף'), b = L.find('משועמם'), c = L.find('מתעלם'); set(); R3.show(SOFA, MAT, FRAME, LAMP, STICK);
-  const cam = camAt(lt, { pos: [.05, 1.62, 6.5], look: [.05, 1.42, 0] }, { pos: [.05, 1.6, 6.05], look: [.05, 1.42, 0] }, L.le + .6, 30);
-  STICK.position.set(-.66, .745, .36); STICK.rotation.set(-Math.PI / 2 + .1, 0, .9); STICK.scale.setScalar(.72); STICK.userData.paste.visible = false;
+  const a = L.find('עייף'), b = L.find('משועמם'), c = L.find('מתעלם'); set(); R3.show(SOFA, MAT, FRAME, STICK); FRAME.position.set(.78, 2.0, -.72); FRAME.scale.setScalar(.8);
+  const cam = camAt(lt, { pos: [.05, 1.6, 6.2], look: [.05, 1.12, 0] }, { pos: [.05, 1.58, 5.8], look: [.05, 1.14, 0] }, L.le + .6, 30);
+  STICK.position.set(.6, .745, .36); STICK.rotation.set(-Math.PI / 2 + .1, 0, .9); STICK.scale.setScalar(.72); STICK.userData.paste.visible = false;
   const turn = sm(lt, [[c - .3, 0], [c + .4, 1]]), hp = Math.sin(inv(c - .3, c + .4, lt) * Math.PI);
-  pose({ t: t + 3, autoBlink: lt > a + 1, y: SEAT + hp * .07, x: .2, z: .1, scale: .92, yaw: turn * 2.75, squash: sm(lt, [[0, 0], [a, .9], [b - .35, .9], [b, 0]]),
+  pose({ t: t + 3, autoBlink: lt > a + 1, y: SEAT + hp * .07, x: -.12, z: .1, scale: .92, yaw: turn * 2.75, squash: sm(lt, [[0, 0], [a, .9], [b - .35, .9], [b, 0]]),
     lid: sm(lt, [[0, .3], [a, .85], [b - .3, .85], [b, .42], [c - .3, .42], [c, .2]]), headNod: sm(lt, [[0, 0], [a, .28], [b - .3, .3], [b, -.04]]), headTilt: sm(lt, [[a - .1, 0], [a + .3, .2], [b - .3, .2], [b, 0]]),
     headYaw: sm(lt, [[b - .15, 0], [b + .25, .6], [c - .3, .6], [c, 0]]), look: sm(lt, [[b - .2, [0, 0]], [b + .1, [.9, .4]], [c - .3, [.9, .4]], [c, [0, 0]]]), brow: sm(lt, [[b, 0], [b + .2, -.6]]), mouthO: 0, grin: 0,
     ear: [sm(lt, [[a, 0], [a + .3, .3], [b, .1]]), sm(lt, [[a, 0], [a + .3, .3], [b, .1]])], tail: t * (1.5 + 2 * turn), tailAmp: .25 + .2 * turn });
@@ -154,7 +154,7 @@ SHOT(5, { cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64,
   pose({ t: t + 14, autoBlink: false, y: SEAT, x: -.12, z: .3, yaw: .16, scale: .95, lid: sm(lt, [[0, .1], [kh - .3, .1], [kh - .1, 0], [kh + .3, .1], [kh + .9, .95]]), squeeze: bliss, look: sm(lt, [[0, [0, 0]], [kh - .3, [.4, -.7]]]), tongue: lick, mouthO: .5 * lick * up, grin: 1,
     headNod: .12 * up + .06 * lick, headTilt: .1 * bliss, headYaw: .14, ear: [-.05, -.05], brow: sm(lt, [[kh - .4, 0], [kh - .1, .8], [kh + .6, .1]]), tail: t * 4, tailAmp: .4 });
   MAT.updateMatrixWorld(true); const m = MAT.userData.head.localToWorld(new T3.Vector3(.0, -.13, .37));
-  const bx = lerp(.75, m.x + .045, up), by = lerp(.2, m.y - .33, up), bz = lerp(1, m.z + .03, up);
+  const bx = lerp(.75, m.x - .075, up), by = lerp(.2, m.y - .33, up), bz = lerp(1, m.z + .03, up);
   STICK.scale.setScalar(.8); STICK.position.set(bx, by, bz); STICK.rotation.set(0, .1, -.12); STICK.userData.paste.visible = true; STICK.userData.paste.scale.setScalar(1.2 - .4 * bliss);
   HAND.userData.point.forEach(m => m.visible = false); HAND.position.set(bx - .12, by + .13, bz + .0); HAND.rotation.set(0, 0, .06); HAND.scale.setScalar(.72);
   R3.frame(ctx, null, cam, LIGHT);
