@@ -103,7 +103,7 @@
    "ig_shares": 1,
    "ig_reach": 141,
    "tt_views": 202,
-   "updated": "2026-12-27"
+   "updated": "2026-12-29"
   }
  },
  {
@@ -200,9 +200,9 @@
    "ig_avg_watch_s": 5.4,
    "ig_skip3s_pct": 73.9,
    "ig_shares": 0,
-   "ig_reach": 44,
-   "tt_views": 264,
-   "updated": "2026-12-27"
+   "ig_reach": 45,
+   "tt_views": 266,
+   "updated": "2026-12-29"
   }
  },
  {
@@ -237,9 +237,9 @@
    "ig_avg_watch_s": 3.3,
    "ig_skip3s_pct": 78.7,
    "ig_shares": 1,
-   "ig_reach": 92,
+   "ig_reach": 93,
    "tt_views": 352,
-   "updated": "2026-12-27"
+   "updated": "2026-12-29"
   },
   "honest_rating": "5/10 (ניתוח 18.12, references/reel-playbook.md)"
  },
@@ -303,14 +303,14 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5914120298029300641",
   "slug": "2026-12-22-scratch-sofa",
   "stats": {
-   "ig_views": 153,
-   "ig_avg_watch_s": 8.1,
-   "ig_skip3s_pct": 49.6,
+   "ig_views": 155,
+   "ig_avg_watch_s": 8.0,
+   "ig_skip3s_pct": 50.4,
    "ig_shares": 0,
-   "ig_reach": 129,
-   "tt_views": 422,
+   "ig_reach": 131,
+   "tt_views": 425,
    "tt_shares": 2,
-   "updated": "2026-12-27"
+   "updated": "2026-12-29"
   }
  },
  {
@@ -328,12 +328,13 @@
   "planner_url": "(לא תוזמן: Metricool לא מחובר)",
   "slug": "2026-12-24-rain-delivery",
   "stats": {
-   "ig_views": 137,
+   "ig_views": 141,
    "ig_avg_watch_s": 2.8,
-   "ig_skip3s_pct": 84.6,
+   "ig_skip3s_pct": 84.7,
    "ig_shares": 1,
-   "ig_reach": 118,
-   "updated": "2026-12-27"
+   "ig_reach": 119,
+   "updated": "2026-12-29",
+   "tt_views": 160
   },
   "status": "לא תוזמן בריצה, אבל מופיע באינסטגרם מ-24.12 10:05 (לפי Metricool)"
  },
@@ -357,6 +358,35 @@
    "5/7/3/7",
    "5/8/5/8"
   ],
+  "stats": {},
+  "status": "לא פורסם: Metricool ERROR \"You have reached your Metricool account limit\" (מכסת 20 בחודש). מוכן לפרסום חוזר אחרי 1.1 או אחרי שדרוג"
+ },
+ {
+  "date": "2026-12-29",
+  "pillar": "story-reel (3D)",
+  "kind": "trivia",
+  "concept": "מה הוא באמת אומר?",
+  "format": "3D quiz + translation",
+  "hook_id": "guess (riddle, face to camera)",
+  "animal": "cat",
+  "template": "story/R3",
+  "bg": "green wall + kraft sofa + dark-forest but",
+  "hook": "נחשו... מה הוא אומר לכם?",
+  "product_url": "(חטיפי ליקוק לחתולים, 10 ₪, נבדק 29.12 בעמוד המותג; בלי שם מותג ובלי תמונת מוצר; https://www.a-matata.co.il/811073-cat-treats)",
+  "slug": "2026-12-29-slow-blink",
+  "scheduled": "2026-12-29T12:45:00+02:00",
+  "voice": "Achird",
+  "review": {
+   "self": [
+    "r1 5-9",
+    "r2 5-9",
+    "r3 9, real photo 5"
+   ],
+   "blind": [
+    "5/6/3/6",
+    "6/7/5/7"
+   ]
+  },
   "stats": {}
  }
 ]
