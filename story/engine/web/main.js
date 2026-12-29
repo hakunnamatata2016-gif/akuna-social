@@ -62,7 +62,7 @@ function drawCaption(ctx, t) {
   if (t >= END_START) return;
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .12), sc = EDITORIAL ? .94 + .06 * easeOut(k) : .78 + .22 * backOut(k), size = EDITORIAL ? 86 : 94;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1338); ctx.scale(sc, sc);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, SHOTS[shotIndex(t)].capY || 1338); ctx.scale(sc, sc);
   const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
   if (SERIES_DEF.plate) { rrect(ctx, -total / 2 - 38, -66, total + 76, 138, 34); fill(ctx, 'rgba(8,30,18,.62)'); }   // readable on light fur / fabric
   let x = total / 2;   // RTL: first word on the right
@@ -168,7 +168,7 @@ function composeStory(t, f) {
     out.filter = 'none';
     if (prev && prev.tr === 'flash' && t < s.start + .2) { out.fillStyle = `rgba(255,255,255,${1 - (t - s.start) / .2})`; out.fillRect(0, 0, W, H); }
   }
-  grade(out, f); drawBrand(out, t); drawBadge(out, t, s); drawStatus(out, t, s); drawCaption(out, t);
+  grade(out, f); drawBrand(out, t); if (s.badge !== false) drawBadge(out, t, s); drawStatus(out, t, s); drawCaption(out, t);
 }
 
 // ---------- end card: last scene dims + blurs, logo card springs in, three staggered lines, slow push ----------

@@ -59,11 +59,14 @@ function makeStick() { const g = new T3.Group(), side = new T3.MeshPhysicalMater
 const STICK = makeStick(), STICK2 = makeStick(), STICK3 = makeStick(), STICK4 = makeStick();
 // ---- the viewer's hand, reaching in from below: green sleeve, fist, one finger out (fingertip at the group origin) ----
 const HAND = new T3.Group(); { const sk = new T3.MeshPhysicalMaterial({ color: '#D99A6C', roughness: .6, sheen: .3, sheenColor: new T3.Color('#FFD0B0') }), sl = new T3.MeshPhysicalMaterial({ color: '#0A6E3A', roughness: .85, sheen: .6, sheenColor: new T3.Color('#7FE0A8') });
-  const ix = cap(.052, .3, sk, 0, -.2, 0); HAND.add(ix);                                             // index finger
-  const nail = R3.sph(.034, new T3.MeshPhysicalMaterial({ color: '#F1C3A6', roughness: .3, clearcoat: .6 }), 20); nail.position.set(0, -.02, .042); nail.scale.set(.85, 1.15, .4); HAND.add(nail); HAND.userData.point = [ix, nail];
-  const palm = R3.sph(.17, sk); palm.position.set(.09, -.56, -.01); palm.scale.set(1.12, 1.15, .72); HAND.add(palm);
-  for (let i = 0; i < 3; i++) { const f = cap(.05, .1, sk, .1 + i * .085, -.43 - i * .028, .075); f.rotation.x = .25; HAND.add(f); }   // curled fingers
-  const th = cap(.052, .15, sk, -.06, -.55, .1); th.rotation.z = -.75; HAND.add(th);
+  const palm = R3.sph(.17, sk); palm.position.set(.09, -.5, -.03); palm.scale.set(1.12, 1.2, .62); HAND.add(palm);
+  // open hand (offered): four fingers, slightly fanned, and a thumb
+  const open = new T3.Group(), fist = new T3.Group(); HAND.add(open); HAND.add(fist); HAND.userData = { open, fist };
+  [[-.04, -.22, .13, .17], [.045, -.17, .03, .2], [.13, -.18, -.06, .19], [.205, -.25, -.17, .14]].forEach(([x, y, rz, l]) => { const f = cap(.045, l, sk, x, y, 0); f.rotation.z = rz; open.add(f); });
+  const t1 = cap(.048, .15, sk, -.12, -.44, .03); t1.rotation.z = .75; open.add(t1);
+  // closed hand (holding the stick at x = .09): four stacked fingers wrap in front of it, the thumb crosses from the other side
+  for (let i = 0; i < 4; i++) { const f = cap(.046, .17 - i * .015, sk, .11, -.36 - i * .085, .13); f.rotation.z = Math.PI / 2 + .06; f.rotation.y = .12; fist.add(f); }
+  const t2 = cap(.05, .13, sk, -.02, -.33, .14); t2.rotation.z = -.95; fist.add(t2);
   const arm = cap(.12, .5, sk, .11, -.92, -.02); HAND.add(arm); const sv = cyl(.165, .19, 1.4, sl, .12, -1.55, -.02); HAND.add(sv); const cuff = new T3.Mesh(new T3.TorusGeometry(.165, .035, 12, 40), sl); cuff.rotation.x = Math.PI / 2; cuff.position.set(.12, -.86, -.02); HAND.add(cuff); }
 // ---- the shop counter: wood top, a glass jar full of sticks ----
 const SHOP = new T3.Group(); { const wood = new T3.MeshStandardMaterial({ color: '#A8703C', roughness: .6 }), wood2 = new T3.MeshStandardMaterial({ color: '#0A6E3A', roughness: .7 });
@@ -85,7 +88,7 @@ const LIGHT = { bg: '#2E8B5F', wall: '#2E8B5F', floor: '#E8C79A', key: .66, hemi
 const SEAT = .66;
 
 // 0 · HOOK. His face fills the screen, looking straight at you. At frame 0 the lids are already half way down: one slow blink. Then again on "אומר".
-SHOT(0, { captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ctx, lt, t, L) {
+SHOT(0, { badge: false, captions: false, cues: L => [[L.find('אומר'), 'pop', .5]], draw(ctx, lt, t, L) {
   const om = L.find('אומר'); set(); R3.show(SOFA, MAT);
   const cam = camAt(lt, { pos: [0, 1.5, 3.72], look: [0, 1.36, .2] }, { pos: [0, 1.5, 3.42], look: [0, 1.36, .2] }, 3, 26);
   pose({ t, autoBlink: false, y: SEAT, z: .2, scale: .95, lid: sm(lt, [[-.1, .1], [.6, .97], [.85, .97], [1.45, 0]]), look: [0, 0], brow: sm(lt, [[.3, 0], [.8, .5]]),
@@ -135,9 +138,9 @@ SHOT(3, { captions: false, cues: L => [[L.find('חיוך') - .05, 'sparkle', .8]
 } });
 
 // 4 · THE TIP: your own eyelids close slowly over the lens on "לאט", open... and he is suddenly much closer, sniffing the finger you offer.
-SHOT(4, { dark: true, cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד') + .1, 'mrrp', .8]], draw(ctx, lt, t, L) {
+SHOT(4, { capY: 1545, dark: true, cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L.find('יד') + .1, 'mrrp', .8]], draw(ctx, lt, t, L) {
   const la = L.find('לאט'), hd = L.find('ותושיטו'), yd = L.find('יד', 5), cl = sm(lt, [[la - .35, 0], [la + .35, 1], [la + .47, 1], [la + 1.0, 0]]), near = lt > la + .41;
-  set(); R3.show(SOFA, MAT, near ? HAND : LAMP); HAND.userData.point.forEach(m => m.visible = true);
+  set(); R3.show(SOFA, MAT, near ? HAND : LAMP); HAND.userData.open.visible = true; HAND.userData.fist.visible = false;
   const cam = near ? camAt(lt - la - .41, { pos: [0, 1.58, 4.5], look: [0, 1.28, .3] }, { pos: [0, 1.57, 4.25], look: [0, 1.27, .3] }, 2.6, 28) : camAt(lt, { pos: [0, 1.6, 6.1], look: [0, 1.4, 0] }, { pos: [0, 1.6, 5.8], look: [0, 1.4, 0] }, la + .5, 28);
   const rise = sm(lt, [[hd - .1, 0], [hd + .5, 1]]), sn = sm(lt, [[hd + .35, 0], [hd + .8, 1]]);
   pose({ t: t + 11, y: SEAT, x: near ? -.08 : 0, z: near ? .34 : .05, scale: .95, lid: near ? sm(lt, [[yd + .3, .05], [yd + .75, .85]]) : sm(lt, [[0, .1], [.6, .1]]), look: near ? sm(lt, [[hd, [0, 0]], [hd + .25, [.35, -.9]]]) : [0, 0], grin: near ? 1 : .3,
@@ -151,7 +154,7 @@ SHOT(4, { dark: true, cues: L => [[L.find('בחזרה') + .1, 'whoosh', .25], [L
 } });
 
 // 5 · THE TREAT (hero): the hand holds the stick, he licks it, eyes melting shut. Long lens, slow orbit.
-SHOT(5, { cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64, .96, 1.28, 1.6].map(d => [L.find('חטיף') + .25 + d, 'lap', .7])], draw(ctx, lt, t, L) {
+SHOT(5, { capY: 1545, cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64, .96, 1.28, 1.6].map(d => [L.find('חטיף') + .25 + d, 'lap', .7])], draw(ctx, lt, t, L) {
   const kh = L.find('חטיף'), yd = L.find('מהיד'); set(); R3.show(SOFA, MAT, HAND, STICK);
   const orb = lerp(.34, .12, easeIO(clamp(lt / (L.le + .5)))), cam = { pos: [Math.sin(orb) * 7, 1.62, .4 + Math.cos(orb) * 7], look: [-.02, 1.27, .4], fov: 17.8 };
   const up = sm(lt, [[kh - .95, 0], [kh - .05, 1]]), lick = lt > kh + .15 ? Math.max(0, Math.sin((lt - kh - .15) * TAU / .32)) : 0, bliss = sm(lt, [[kh + .3, 0], [kh + .8, 1]]);
@@ -160,7 +163,7 @@ SHOT(5, { cues: L => [[L.find('חטיף') - .2, 'whoosh', .35], ...[0, .32, .64,
   MAT.updateMatrixWorld(true); const m = MAT.userData.head.localToWorld(new T3.Vector3(.0, -.13, .37));
   const bx = lerp(m.x + .2, m.x - .05, up), by = lerp(-.45, m.y - .375, up), bz = m.z + .045;
   STICK.scale.setScalar(.8); STICK.position.set(bx, by, bz); STICK.rotation.set(0, .1, -.12); STICK.userData.paste.visible = true; STICK.userData.paste.scale.setScalar(1.05 - .35 * bliss);
-  HAND.userData.point.forEach(m => m.visible = false); HAND.position.set(bx - .12, by + .13, bz + .0); HAND.rotation.set(0, 0, .06); HAND.scale.setScalar(.72);
+  HAND.userData.open.visible = false; HAND.userData.fist.visible = true; HAND.position.set(bx - .09, by + .12, bz - .015); HAND.rotation.set(0, 0, .06); HAND.scale.setScalar(.72);
   R3.frame(ctx, null, cam, LIGHT);
 } });
 
@@ -169,10 +172,10 @@ SHOT(6, { captions: false, cues: L => [[L.find('בעשרה'), 'ding', .7], [L.fi
   const st = L.find('קפצו'), sk = sm(lt, [[st - .1, 0], [st + .55, 1]]), lk = lt > st + .9 && lt < L.find('אקונה') + .1 ? Math.max(0, Math.sin((lt - st - .9) * TAU / .36)) : 0;
   const pr = L.find('בעשרה'), vz = L.find('לוויצמן'), nt = L.find('נתניה'), am = L.find('אקונה'); set(); R3.show(SHOP, MAT);
   const cam = camAt(lt, { pos: [.08, 1.75, 6.9], look: [.08, 1.5, 0] }, { pos: [.08, 1.72, 6.45], look: [.08, 1.5, 0] }, L.le + 2, 28);
-  pose({ t: t + 17, autoBlink: lt < am - .6, y: .8, x: -.32, z: .1, scale: .95, yaw: sm(lt, [[0, .35], [pr + .3, .35], [pr + .8, .08]]), tongue: lk, mouthO: .5 * lk, headNod: .1 * sk + .05 * lk, pawUp: sm(lt, [[st - .5, 0], [st - .1, .9], [st + .55, .75]]), headYaw: sm(lt, [[0, .1], [pr, .3], [pr + .7, 0], [st - .5, 0], [st - .15, .45], [st + .5, .05]]), look: sm(lt, [[0, [.5, 0]], [pr + .4, [.5, 0]], [pr + .8, [0, 0]]]),
+  pose({ t: t + 17, autoBlink: lt < am - .6, y: .8, x: -.32, z: .1, scale: .95, yaw: sm(lt, [[0, .35], [pr + .3, .35], [pr + .8, .08]]), tongue: lk, mouthO: .5 * lk, headNod: .1 * sk + .05 * lk, pawUp: sm(lt, [[st - .5, 0], [st - .1, .95], [st + .55, .92]]), pawUpL: sm(lt, [[st, 0], [st + .5, .92]]), headYaw: sm(lt, [[0, .1], [pr, .3], [pr + .7, 0], [st - .5, 0], [st - .15, .45], [st + .5, .05]]), look: sm(lt, [[0, [.5, 0]], [pr + .4, [.5, 0]], [pr + .8, [0, 0]]]),
     lid: sm(lt, [[0, .05], [am - .1, .05], [am + .5, .95]]), squeeze: sm(lt, [[am, .1], [am + .5, .9]]), grin: 1, brow: .3, headTilt: sm(lt, [[vz, 0], [vz + .4, .1], [am, .1], [am + .5, -.08]]), ear: [0, 0], tail: t * 2.4, tailAmp: .35 });
   MAT.updateMatrixWorld(true); const mm = MAT.userData.head.localToWorld(new T3.Vector3(0, -.13, .37)), jp = [.58, 1.24, .26];
-  STICK3.position.set(lerp(jp[0], mm.x + .075, sk), lerp(jp[1], mm.y - .29, sk) + .5 * Math.sin(sk * Math.PI), lerp(jp[2], mm.z + .05, sk)); STICK3.rotation.z = lerp(-.03, .22, sk); STICK3.scale.setScalar(lerp(1, .72, sk)); STICK3.userData.paste.visible = sk > .5;
+  STICK3.position.set(lerp(jp[0], mm.x + .01, sk), lerp(jp[1], mm.y - .235, sk) + .5 * Math.sin(sk * Math.PI), lerp(jp[2], mm.z + .05, sk)); STICK3.rotation.z = lerp(-.03, .03, sk); STICK3.scale.setScalar(lerp(1, .52, sk)); STICK3.children[0].castShadow = false; STICK3.userData.paste.visible = sk > .5;
   R3.frame(ctx, null, cam, { ...LIGHT, floor: '#D9B98C' });
   // the price: a hand-lettered shelf card, pinned to the jar
   const [jx, jy] = R3.toScreen(.55, 1.05, .5), kp = pop(lt, pr - .05, .4);
