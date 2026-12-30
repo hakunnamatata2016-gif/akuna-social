@@ -390,7 +390,7 @@
   "stats": {},
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3299953127642121561",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4001955041670509695",
-  "status": "לא פורסם: Metricool חסום (מכסת דצמבר; ניסיון נוסף 30.12 11:40 נפל). לירון ביקש להעלות ב-30.12. ממתין ל-Buffer. בפרסום ביום אחר למחוק מהכיתוב \"והיום אנחנו פה עד 20:00\""
+  "status": "פורסם 30.12 13:01–13:04 ב-Buffer: https://www.instagram.com/reel/Dhkf6YEKDZM/ · https://www.facebook.com/reel/3396454063886416/ · https://tiktok.com/@akunamatatapetshop/video/7725050509119343879 · יוטיוב מתוזמן ב-Metricool ל-1.1 11:30"
  },
  {
   "date": "2026-12-31",
@@ -412,6 +412,7 @@
    ]
   },
   "stats": {},
-  "status": "לא פורסם: מוכן, ממתין ל-Buffer. לפרסם אחרי slow-blink"
+  "status": "מתוזמן ב-Buffer ל-31.12 12:30 (אינסטגרם, פייסבוק, טיקטוק) וסטורי 12:34 · יוטיוב ב-Metricool ל-3.1 11:30. לא לתזמן שוב",
+  "scheduled": "2026-12-31T12:30:00+02:00"
  }
 ]
