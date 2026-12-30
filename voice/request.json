@@ -1,7 +1,8 @@
 {
- "mode": "tts",
- "voice": "Umbriel",
- "style": "Easygoing man in his forties chatting with a regular customer across the counter. Clear, full voice, low and warm, unhurried but moving, dry humour, sincere. Everyday Israeli conversation.",
+ "mode": "check",
+ "files": [
+  "posts/2026-12-31-box-bed/audio/check.wav"
+ ],
  "reel": "posts/2026-12-31-box-bed",
- "stamp": "20261230-121909"
+ "stamp": "20261230-123256"
 }
