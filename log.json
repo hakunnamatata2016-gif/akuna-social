@@ -173,7 +173,9 @@
    "3/6/6/4"
   ],
   "stats": {},
-  "status": "replaced before publishing by 2026-12-15-premio-pillows (Liron: 3D, other product, adult voice)"
+  "status": "מתוזמן ב-Buffer ל-30.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב",
+  "scheduled": "2026-12-30T20:00:00+02:00",
+  "voice": "Umbriel"
  },
  {
   "date": "2026-12-15",
@@ -256,13 +258,13 @@
   "product_url": "https://www.a-matata.co.il/items/9024120 (ריגור מתגבש פחם פעיל 10 ל׳; בלי מחיר, האתר לא נגיש בריצה)",
   "planner_url": "",
   "slug": "2026-12-20-litter-nose",
-  "scheduled": "2026-12-20T20:00:00+02:00",
+  "scheduled": "2027-01-03T20:00:00+02:00",
   "blind_review": [
    "4/5/5/6",
    "5/6/6/7"
   ],
   "stats": {},
-  "status": "לא פורסם: הוחלף לבקשת לירון בפוסט סולפרים (20.12). מוכן לשימוש בעתיד"
+  "status": "מתוזמן ב-Buffer ל-3.1 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב"
  },
  {
   "date": "2026-12-20",
@@ -353,13 +355,13 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-3225794731047632313",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=2042945620895090434",
   "slug": "2026-12-27-cat-carrier",
-  "scheduled": "2026-12-27T13:00:00+02:00",
+  "scheduled": "2026-12-31T20:00:00+02:00",
   "blind_review": [
    "5/7/3/7",
    "5/8/5/8"
   ],
   "stats": {},
-  "status": "לא פורסם: Metricool ERROR \"You have reached your Metricool account limit\" (מכסת 20 בחודש). מוכן לפרסום חוזר אחרי 1.1 או אחרי שדרוג"
+  "status": "מתוזמן ב-Buffer ל-31.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב"
  },
  {
   "date": "2026-12-29",
@@ -414,5 +416,18 @@
   "stats": {},
   "status": "מתוזמן ב-Buffer ל-31.12 12:30 (אינסטגרם, פייסבוק, טיקטוק) וסטורי 12:34 · יוטיוב ב-Metricool ל-3.1 11:30. לא לתזמן שוב",
   "scheduled": "2026-12-31T12:30:00+02:00"
+ },
+ {
+  "date": "2026-12-06",
+  "pillar": "story-reel",
+  "kind": "myth",
+  "concept": "מיתוס או אמת?",
+  "animal": "cat",
+  "hook": "חתול צריך חלב?",
+  "slug": "2026-12-06-cat-milk",
+  "stats": {},
+  "scheduled": "2027-01-01T12:30:00+02:00",
+  "status": "מתוזמן ב-Buffer ל-1.1 12:30 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב",
+  "voice": "Umbriel"
  }
 ]
