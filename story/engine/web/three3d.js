@@ -9,7 +9,7 @@ const R3 = (() => {
   const T = THREE;
   const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;   // 30.12: PCFSoft ignored shadow.radius, the soft edge never worked
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   renderer.outputEncoding = T.sRGBEncoding;
   const scene = new T.Scene();
@@ -59,6 +59,15 @@ const R3 = (() => {
     ceramic: new T.MeshPhysicalMaterial({ color: '#1A9FD9', roughness: .25, clearcoat: .8 }),
   };
 
+  // soft reddish terminator on fur (cheap subsurface look), references/library/04 recipe 3
+  const wrapFur = mat => { mat.onBeforeCompile = s => { const ch = T.ShaderChunk.lights_physical_pars_fragment
+      .replace('float dotNL = saturate( dot( geometry.normal, directLight.direction ) );\n\tvec3 irradiance = dotNL * directLight.color;', `float rawNL = dot( geometry.normal, directLight.direction ); float dotNL = saturate( rawNL );
+       float wr = saturate( ( rawNL + .25 ) / 1.25 ); vec3 irradiance = dotNL * directLight.color; vec3 soft = ( wr - dotNL ) * directLight.color * vec3( 1., .55, .35 );`)
+      .replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', 'reflectedLight.directDiffuse += ( irradiance + soft ) * BRDF_Lambert( material.diffuseColor );');
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', ch); }; mat.customProgramCacheKey = () => 'wrap'; };
+  [M.fur, M.furHead, M.furPlain, M.cream].forEach(wrapFur);
+  // the research light: one warm key, a cool weak sky, a warm bounce from the floor side. Pass {...R3.LIGHT, bg}
+  const LIGHT = { key: .78, keyCol: '#FFE9C8', hemi: .16, sky: '#DCE9F2', ground: '#9C6B43', rim: .9, bounce: .14, noTone: true };
   // ---------- lights & set ----------
   const hemi = new T.HemisphereLight('#FFF4E6', '#9C6B43', .6); scene.add(hemi);
   const key = new T.DirectionalLight('#FFF0DA', 1.6); key.position.set(-2.4, 4.2, 3.4); key.castShadow = true;
@@ -66,10 +75,11 @@ const R3 = (() => {
   key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02; scene.add(key);
   const rim = new T.DirectionalLight('#FFD39C', 1.4); rim.position.set(2.6, 2.4, -3); scene.add(rim);
   const fill = new T.PointLight('#FFE7CF', .5, 12); fill.position.set(2.2, 1.4, 3.5); scene.add(fill);
+  const bounce = new T.DirectionalLight('#FFB47A', 0); bounce.position.set(2.4, .05, 1.2); scene.add(bounce);
   { const pm = new T.PMREMGenerator(renderer), es = new T.Scene(), bg = new T.BoxGeometry();
     const room = new T.Mesh(bg, new T.MeshBasicMaterial({ color: '#8C7A68', side: T.BackSide })); room.scale.set(12, 8, 12); room.position.y = 3; es.add(room);
     const panel = (x, y, z, sx, sy, sz, k, col = '#FFF3E2') => { const m = new T.Mesh(bg, new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k) })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); es.add(m); };
-    panel(-3, 6.8, 2, 3, .1, 3, 3.2); panel(5.8, 3, -1, .1, 2.4, 3.2, 1.6); panel(0, 2.4, 5.8, 3.4, 2, .1, 1.0); panel(-5.8, 2, -2, .1, 1.6, 2, .8, '#FFD9B0');
+    panel(-3, 6.8, 2, 3, .1, 3, 2.1); panel(5.8, 3, -1, .1, 2.4, 3.2, 1.6); panel(0, 2.4, 5.8, 3.4, 2, .1, 1.0); panel(-5.8, 2, -2, .1, 1.6, 2, .8, '#FFD9B0');
     room.material.color.set('#3A322B');
     scene.environment = pm.fromScene(es, .035).texture; }
   const SET = new T.Group(); scene.add(SET);
@@ -129,9 +139,17 @@ const R3 = (() => {
     // forehead stripes
     const sm = new T.MeshStandardMaterial({ color: '#9C3E0C', roughness: .85 });
     [[0, .2, .22], [-.07, .19, .2], [.07, .19, .2]].forEach(([x, y, z], k) => { const m = at(sph(.022, sm, 12), x, y, z, 1, 2.4, .5); m.rotation.z = x * 3; head.add(m); });
+    // real eyelids: half shells that sweep over the eyeball (o.lid 0..1, o.squeeze = the lower lid of a smile)
+    const lids = eyes.map(E => { const g = new T.Group(); g.scale.set(.096, .107, .064); E.g.add(g);
+      const up = new T.Mesh(new T.SphereGeometry(1, 40, 20, 0, TAU, 0, Math.PI / 2), M.furHead), lo = new T.Mesh(new T.SphereGeometry(1, 40, 20, 0, TAU, Math.PI / 2, Math.PI / 2), M.furHead);
+      const lash = new T.Mesh(new T.TorusGeometry(1, .05, 8, 48), M.mouth); lash.rotation.x = Math.PI / 2; up.add(lash); g.add(up); g.add(lo); return { up, lo }; });
+    const tongue = at(sph(.034, new T.MeshPhysicalMaterial({ color: '#E86A78', roughness: .4, clearcoat: .5 }), 20), 0, -.12, .33); tongue.visible = false; head.add(tongue);
+    // contact blob: the dark warm patch that glues him to the ground
+    const bc = document.createElement('canvas'); bc.width = bc.height = 128; const bg2 = bc.getContext('2d'), gr2 = bg2.createRadialGradient(64, 64, 0, 64, 64, 64); gr2.addColorStop(0, 'rgba(58,28,14,.62)'); gr2.addColorStop(.45, 'rgba(58,28,14,.34)'); gr2.addColorStop(1, 'rgba(58,28,14,0)'); bg2.fillStyle = gr2; bg2.fillRect(0, 0, 128, 128);
+    const blob = new T.Mesh(new T.PlaneGeometry(1.05, .9), new T.MeshBasicMaterial({ map: new T.CanvasTexture(bc), transparent: true, depthWrite: false, fog: false, toneMapped: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(0, .006, .05); root.add(blob);
     // tail: a chain of spheres along a curve that sways
     const tail = []; for (let i = 0; i < 22; i++) { const m = sph(.055 - i * .0008, i > 18 ? M.cream : M.furPlain, 16); body.add(m); tail.push(m); }
-    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, torsoS: torso.scale.clone() };
+    root.userData = { body, head, eyes, brows, mW, mO, ears, legs, tail, torso, lids, tongueC: tongue, blob, torsoS: torso.scale.clone() };
     return root;
   }
   // pose: {x, z, yaw, hop, squash, headTilt, headYaw, headNod, ear:[l,r], eyes:'open|wide|half|closed|happy', look:[x,y], mouth:'smile|o|flat', pawUp, tail, tailAmp, scale}
@@ -140,21 +158,29 @@ const R3 = (() => {
     const sq = o.squash || 0; cat.scale.set(sc * (1 + sq * .1), sc * (1 - sq * .13), sc * (1 + sq * .1));
     u.head.rotation.set((o.headNod || 0) + (o.rear || 0) * .8, o.headYaw || 0, o.headTilt || 0);
     const e = o.eyes || 'open'; let ys = typeof o.eyeK === 'number' ? o.eyeK : ({ open: 1, wide: 1.22, half: .5, closed: .08, happy: .1 }[e] ?? 1);
-    if (o.t != null) ys *= 1 - .92 * blinkK(o.t, o.blinkSeed || 1);
+    // eyelids (cat): eyeK below 1 becomes a lid, never a squashed eyeball
+    let lidK = 0; if (u.lids) { lidK = Math.max(clamp(o.lid ?? (1 - Math.min(1, ys))), o.autoBlink === false || o.t == null ? 0 : blinkK(o.t, o.blinkSeed || 1)); const q = o.squeeze || 0; ys = Math.max(1, ys);
+      u.lids.forEach(L => { L.up.rotation.x = lerp(-.95, .42, lidK); L.lo.rotation.x = lerp(1.0, .5, Math.max(lidK, q * .8)); });
+      u.eyes.forEach(E => E.g.children.forEach(c => { if (c.material === M.glint) c.scale.setScalar(Math.max(.001, 1 - inv(.12, .5, lidK))); })); }
+    else if (o.t != null) ys *= 1 - .92 * blinkK(o.t, o.blinkSeed || 1);
+    if (u.tongueC) { const tg = o.tongue || 0; u.tongueC.visible = tg > .02; u.tongueC.position.set(0, -.1 - .02 * tg, .3 + .03 * tg); u.tongueC.scale.set(1.15, 1.7 * Math.max(.2, tg), .6); }
+    if (u.blob) { const air = o.air || 0; u.blob.position.y = .006 - air / sc; u.blob.material.opacity = (o.blob ?? 1) * lerp(1, .15, clamp(air * 2.2)); const bs = 1 + .35 * clamp(air * 2); u.blob.scale.set(bs, bs, 1); }
     if (o.t != null && u.torso && u.torsoS) { const b = 1 + .016 * Math.sin(o.t * TAU / 3); u.torso.scale.set(u.torsoS.x * b, u.torsoS.y * b, u.torsoS.z * (1 + .008 * Math.sin(o.t * TAU / 3))); }
     const rear = o.rear || 0; u.body.rotation.x = -rear * .95; u.body.position.y = rear * .06; u.body.position.z = -rear * .12;
     if (o.stretch) { const s2 = o.stretch; cat.scale.z *= 1 + .22 * s2; cat.scale.y *= 1 - .1 * s2; }
     u.eyes.forEach((E, i) => { E.g.scale.set(e === 'wide' ? 1.12 : 1, ys, 1); E.g.position.y = .035 + (e === 'happy' ? .012 : 0);
-      const lk = o.look || [0, 0]; E.pu.position.x = lk[0] * .022; E.pu.position.y = lk[1] * .022; E.pu.scale.set(e === 'wide' ? .7 : .85, e === 'wide' ? 1.0 : 1.2, .45); });
+      const lk = o.look || [0, 0]; E.pu.position.x = lk[0] * .022; E.pu.position.y = lk[1] * .022; if (u.lids) E.pu.position.z = .03 - .016 * inv(.3, .9, lidK); E.pu.scale.set(e === 'wide' ? .7 : .85, e === 'wide' ? 1.0 : 1.2, .45); });
     const br = o.brow || 0; u.brows.forEach((b, i) => { b.position.y = .19 + br * .02; b.rotation.z = Math.PI / 2 + (i ? -1 : 1) * br * .35; });
     const m = o.mouth || 'smile'; u.mW.visible = m !== 'o'; u.mO.visible = m === 'o'; u.mW.scale.set(m === 'grin' ? 1.3 : 1, m === 'flat' ? .4 : (m === 'grin' ? 1.4 : 1), 1);
     if (typeof o.mouthO === 'number') { const k = clamp(o.mouthO); u.mO.visible = k > .03; u.mO.scale.set(.4 + .6 * k, (.4 + .8 * k) * 1.2, .5); u.mW.visible = k < .5; }
     if (typeof o.grin === 'number') u.mW.scale.set(1 + .3 * o.grin, 1 + .4 * o.grin, 1);
     const er = o.ear || [0, 0]; u.ears[0].rotation.z = .32 + er[0]; u.ears[1].rotation.z = -.32 - er[1];
     u.legs[1].rotation.x = -(o.pawUp || 0) * 1.6; u.legs[0].rotation.x = -(o.pawUpL || 0) * 1.6;
-    const ph = o.tail || 0, amp = o.tailAmp ?? .35;
-    u.tail.forEach((s, i) => { const k = i / (u.tail.length - 1); const sw = Math.sin(ph - k * 2) * amp * k;
-      s.position.set(-.05 - k * .28 + sw * .4, .12 + k * .5 + Math.sin(k * 2.4) * .1, -.26 - Math.sin(k * 2.5) * .1 + sw * .2); });
+    const ph = o.tail || 0, amp = o.tailAmp ?? .35, up = o.tailUp || 0;
+    const drag = o.yawF ? Anim.chainFollow(o.yawF, o.lt, u.tail.length).map(v => v - o.yawF(o.lt)) : null;
+    if (o.yawF) { const d = Anim.springFollow(o.yawF, o.lt, { freq: 3, zeta: .4 }) - o.yawF(o.lt); u.ears[0].rotation.z += d * .5; u.ears[1].rotation.z += d * .5; }
+    u.tail.forEach((s, i) => { const k = i / (u.tail.length - 1); const sw = Math.sin(ph - k * 2) * amp * k + (drag ? drag[i] * 1.1 * k : 0);
+      s.position.set(lerp(-.05 - k * .28, -.02 + k * k * .06, up) + sw * .4, .12 + k * lerp(.5, .82, up) + Math.sin(k * 2.4) * .1 * (1 - up), -.26 - Math.sin(k * 2.5) * .1 * (1 - up) + sw * .2); });
   }
 
   // ---------- the dog (17.12.2026): golden, floppy ears, long muzzle, orange collar. Posed with poseDog (same options as poseCat + tongue) ----------
@@ -290,7 +316,8 @@ const R3 = (() => {
   }
 
   // blink: 3-5 frames closing, short hold, 2-4 opening, every 2.4-4 s (deterministic per seed)
-  function blinkK(t, seed = 1) { const R = rng(seed * 7 + 3); let a = .7 + R() * 1.2; while (a < t + .5) { const d = t - a; if (d >= 0 && d < .3) return d < .12 ? d / .12 : d < .16 ? 1 : 1 - (d - .16) / .14; a += 2.4 + R() * 1.6; } return 0; }
+  function blinkK(t, seed = 1) { const R = rng(seed * 7 + 3); let a = .7 + R() * 1.2; while (a < t + .5) { if (t >= a && t < a + .3) return Anim.blinkAt(t, a);   // asymmetric 9-frame blink (Disney Research)
+      a += 2.4 + R() * 1.6; } return 0; }
   // rounded box: every vertex pushed out from an inner box by r (soft upholstery, no hard edges)
   function roundBox(w, h, d, r, seg = 10) { const g = new T.BoxGeometry(w, h, d, seg, seg, seg), p = g.attributes.position, v = new T.Vector3(), c = new T.Vector3();
     const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
@@ -351,6 +378,7 @@ const R3 = (() => {
   const live = new T.Group(); scene.add(live);
   function frame(ctx, cam2d, base, o = {}) {
     if (o.bg) { scene.background = C(o.bg); M.wall.color.set(o.wall || o.bg); scene.fog.color.set(o.bg); } else { scene.background = C('#F4E5D2'); M.wall.color.set('#F4E5D2'); scene.fog.color.set('#F4E5D2'); }
+    key.color.set(o.keyCol || '#FFF0DA'); hemi.color.set(o.sky || '#FFF4E6'); hemi.groundColor.set(o.ground || '#9C6B43'); bounce.intensity = o.bounce || 0;
     key.intensity = o.key ?? 1.6; hemi.intensity = o.hemi ?? (scene.environment ? .32 : .6); rim.intensity = o.rim ?? 1.4; M.floor.color.set(o.floor || '#FFFFFF');
     renderer.toneMapping = o.noTone ? T.NoToneMapping : T.ACESFilmicToneMapping; renderer.toneMappingExposure = o.exposure ?? .9;   // NoToneMapping keeps the brand orange (ACES turns it peach)
     setCam(cam2d, base);
@@ -359,5 +387,5 @@ const R3 = (() => {
   }
   // keep only the objects a shot wants visible
   function show(...objs) { live.children.slice().forEach(c => live.remove(c)); objs.filter(Boolean).forEach(o => live.add(o)); }
-  return { T, scene, camera, renderer, M, key, rim, hemi, makeCat, poseCat, makeDog, poseDog, makeBag, makeWindow, makeSlipper, makeTub, makePillow, openPillow, makeBowl, makeSofa, makeScratcher, roundBox, blinkK, setCam, toScreen, frame, show, sph, at };
+  return { T, scene, camera, renderer, M, LIGHT, bounce, key, rim, hemi, makeCat, poseCat, makeDog, poseDog, makeBag, makeWindow, makeSlipper, makeTub, makePillow, openPillow, makeBowl, makeSofa, makeScratcher, roundBox, blinkK, setCam, toScreen, frame, show, sph, at };
 })();

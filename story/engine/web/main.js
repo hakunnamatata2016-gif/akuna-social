@@ -50,7 +50,7 @@ const CHUNKS = (() => {
     const prev = WORDS[i - 1], shot = SHOTS.find(s => s.lines.includes(w.line));
     if (shot && shot.captions === false) { cur = null; return; }
     const txt = strip(w.w); if (!txt) return;
-    const brk = !cur || cur.words.length >= 2 || (cur.len + txt.length) > 11 || /[.,?!:]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line) || w.key || cur.words.some(x => x.key);
+    const brk = !cur || cur.words.length >= (SERIES_DEF.phrases ? 4 : 2) || (cur.len + txt.length) > (SERIES_DEF.phrases ? 17 : 11) || /[.,?!:]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line) || (!SERIES_DEF.phrases && (w.key || cur.words.some(x => x.key)));
     if (brk) { cur = { words: [{ t: txt, key: !!w.key }], len: txt.length, s: w.s, e: w.e }; ch.push(cur); }
     else { cur.words.push({ t: txt, key: !!w.key }); cur.len += txt.length + 1; cur.e = w.e; }
   });
@@ -64,7 +64,7 @@ function drawCaption(ctx, t) {
   const k = clamp((t - c.s) / .12), sc = EDITORIAL ? .94 + .06 * easeOut(k) : .78 + .22 * backOut(k), size = EDITORIAL ? 86 : 94;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, SHOTS[shotIndex(t)].capY || 1338); ctx.scale(sc, sc);
   const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
-  if (SERIES_DEF.plate) { rrect(ctx, -total / 2 - 38, -66, total + 76, 138, 34); fill(ctx, 'rgba(8,30,18,.62)'); }   // readable on light fur / fabric
+  if (SERIES_DEF.plate) { rrect(ctx, -total / 2 - 38, -66, total + 76, 138, 34); fill(ctx, 'rgba(8,30,18,.78)'); }   // readable on light fur / fabric
   let x = total / 2;   // RTL: first word on the right
   c.words.forEach((w, i) => {
     const cx = x - widths[i] / 2;
@@ -81,7 +81,7 @@ function drawCaption(ctx, t) {
 // ---------- series badge + status tag ----------
 function drawBadge(ctx, t, s) {
   const str = SERIES_DEF.badge || 'הידעתם?';
-  if (EDITORIAL) { const k = easeOut(inv(.3, .8, t)); if (k <= 0) return; const sz = 34, tw = textW(ctx, str, sz, { font: FONT.body });
+  if (EDITORIAL) { const k = easeOut(inv(.3, .8, t)); if (k <= 0) return; const sz = 40, tw = textW(ctx, str, sz, { font: FONT.body });
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; text(ctx, str, 984 - tw / 2, 258, sz, { font: FONT.body, fill: s && s.dark ? PAL.cream : PAL.ink });
     rrect(ctx, 984 - tw, 284, tw * k, 4, 2); fill(ctx, PAL.tang); ctx.restore(); return; }
   const size = 46, w = textW(ctx, str, size) + 64, h = 78;
@@ -119,8 +119,12 @@ function punch(t) { if (SERIES_DEF.punch !== true) return 0; let v = 0; for (con
 // ---------- grade: vignette + paper grain ----------
 const grains = [];
 for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'); const id = gc.createImageData(256, 256); const R = rng(k + 11); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 110; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); }
-let GRAIN_PAT = null;
+let GRAIN_PAT = null; const BL = document.createElement('canvas'); BL.width = 270; BL.height = 480; const BLc = BL.getContext('2d');
 function grade(ctx, f) {
+  // small bloom + warm-light / teal-shadow split (references/library/04 recipe 4). SERIES({ grade: false }) turns it off
+  if (SERIES_DEF.grade !== false) { BLc.filter = 'brightness(.75) contrast(2.6) blur(7px)'; BLc.drawImage(ctx.canvas, 0, 0, 270, 480); BLc.filter = 'none';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .10; ctx.drawImage(BL, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .14; const lg = ctx.createLinearGradient(0, 0, W, H); lg.addColorStop(0, '#FFE2B0'); lg.addColorStop(1, '#1F4A4A'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   const g = ctx.createRadialGradient(540, 900, 520, 540, 960, 1280); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(22,38,28,.26)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // static paper grain: a moving grain doubles the file size for no visible gain on a phone

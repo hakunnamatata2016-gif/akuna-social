@@ -25,7 +25,7 @@ def load_voice(path):
         g = gcd(sr, SR); a = resample_poly(a, SR // g, sr // g).astype(np.float32)
     return a
 
-def env_follow(x, att=.012, rel=.30):
+def env_follow(x, att=.018, rel=.65):
     a = np.abs(x); out = np.zeros_like(a); ka, kr = np.exp(-1 / (att * SR)), np.exp(-1 / (rel * SR)); y = 0.0
     # decimate for speed, then upsample
     step = 64; a2 = a[::step]; o2 = np.zeros_like(a2); ka, kr = ka ** step, kr ** step
@@ -64,6 +64,24 @@ def sfx(kind):
         return st.sfx("whoosh")
     return st.sfx(kind)
 
+def room(x):
+    """small warm room: 12 ms pre-delay, 4 combs + 2 allpasses, RT60 ~0.43 s"""
+    from scipy.signal import lfilter
+    x = sosfilt(butter(2, 300, btype="high", fs=SR, output="sos"), np.concatenate([np.zeros(int(.012 * SR)), x])[:len(x)]); y = np.zeros_like(x)
+    for ms in (25.3, 26.9, 29.0, 30.7):
+        n = int(ms / 1000 * SR); a = np.zeros(n + 2); a[0] = 1; a[1] = -.35; a[n] = -.72 * .65; b = [1, -.35]; y += lfilter(b, a, x) / 4
+    for ms in (12.6, 5.0):
+        n = int(ms / 1000 * SR); b = np.zeros(n + 1); b[0] = -.5; b[n] = 1; a = np.zeros(n + 1); a[0] = 1; a[n] = -.5; y = lfilter(b, a, y)
+    return y
+
+def voice_eq(v):
+    """phone-speaker narrator: high-pass 80 Hz, a little less mud at 300 Hz, a little more presence at 3 kHz"""
+    v = sosfilt(butter(2, 80, btype="high", fs=SR, output="sos"), v)
+    for f, g, q in ((300, -2, 1.0), (3000, 2, .9)):
+        A = 10 ** (g / 40); w = 2 * np.pi * f / SR; al = np.sin(w) / (2 * q); c = np.cos(w); a0 = 1 + al / A
+        v = sosfilt(np.array([[(1 + al * A) / a0, -2 * c / a0, (1 - al * A) / a0, 1, -2 * c / a0, (1 - al / A) / a0]]), v)
+    return v
+
 def music_bed(dur, mood, seed, but_span):
     """setup groove -> dropout on the "But" line -> brighter payoff groove"""
     a = st.track(dur + 1, mood, seed)[: int(dur * SR)]
@@ -81,7 +99,7 @@ def mix(reel, meta, offset, mood="chill", seed=7):
     vo_path = os.path.join(reel, "audio", "vo.wav"); has_vo = os.path.exists(vo_path)
     voice = np.zeros(N, np.float32)
     if has_vo:
-        v = load_voice(vo_path); v *= db(-20) / rms(v[np.abs(v) > .01] if np.any(np.abs(v) > .01) else v)   # speech RMS ~ -20 dBFS
+        v = voice_eq(load_voice(vo_path)); v *= db(-20) / rms(v[np.abs(v) > .01] if np.any(np.abs(v) > .01) else v)   # speech RMS ~ -20 dBFS
         i = int(offset * SR); voice[i:i + len(v)] = v[: N - i]
     but = next(((s["s"], s["e"]) for s in meta["spans"] if s["but"]), None)
     music = music_bed(dur, mood, seed, but)[:N]; music = np.pad(music, (0, N - len(music)))
@@ -90,13 +108,14 @@ def mix(reel, meta, offset, mood="chill", seed=7):
         k, t0 = c["k"], float(c["t"])
         if t0 < 0 or t0 >= dur or t0 - last.get(k, -9) < .1: continue
         last[k] = t0; s = sfx(k); s = s / (np.abs(s).max() + 1e-9) * c.get("g", 1); i = int(t0 * SR); j = min(N, i + len(s)); fx[i:j] += s[: j - i]
+    fx = fx + db(-10) * room(fx)                                           # every effect lives in the same small room
     # end card: the music resolves on its own, no voice
     t = np.arange(N) / SR
     if has_vo:
         e = env_follow(voice); sp = np.clip(e / (np.percentile(e[e > 1e-4], 70) if np.any(e > 1e-4) else 1), 0, 1)
         band = sosfilt(butter(2, [1500, 4000], btype="band", fs=SR, output="sos"), music)
         music = music - .8 * sp * band                                   # carve the voice band out of the bed
-        music = music * db(-30) / rms(music) * (1 - .7 * sp)            # ~0.13 relative, ducks 70%
+        music = music * db(-28) / rms(music) * (1 - .45 * sp)           # about 13 dB under the narrator (research: 10-15)
         fx = fx * .35 * db(-20) / max(rms(fx[np.abs(fx) > 1e-3]) if np.any(np.abs(fx) > 1e-3) else 1, 1e-9) * (1 - .4 * sp)
         endk = np.clip((t - meta["endStart"]) / .4, 0, 1); music *= 1 + 1.6 * endk   # music comes up for the end card
     else:
