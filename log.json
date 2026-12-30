@@ -390,6 +390,28 @@
   "stats": {},
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3299953127642121561",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4001955041670509695",
-  "status": "לא פורסם (נבדק 29.12 12:56): ריל וסטורי ERROR בכל הרשתות, \"You have reached your Metricool account limit\". מוכן להעלאה ידנית או לתזמון חוזר; בתזמון ביום אחר למחוק מהכיתוב \"והיום אנחנו פה עד 20:00\""
+  "status": "לא פורסם: Metricool חסום (מכסת דצמבר; ניסיון נוסף 30.12 11:40 נפל). לירון ביקש להעלות ב-30.12. ממתין ל-Buffer. בפרסום ביום אחר למחוק מהכיתוב \"והיום אנחנו פה עד 20:00\""
+ },
+ {
+  "date": "2026-12-31",
+  "pillar": "store-ad (3D)",
+  "kind": "store-ad",
+  "concept": "פרסומת לחנות (סיפור)",
+  "format": "3D gag + mini study",
+  "hook_id": "owner-confession",
+  "animal": "cat",
+  "template": "story/R3 + anim.js",
+  "bg": "pale mint + sand + dark box interior",
+  "hook": "קניתם לו מיטה? הוא בקרטון.",
+  "product_url": "(קטגוריית מיטות לחתולים; עמודי המוצר לא נפתחו, בלי דגם ובלי מחיר)",
+  "slug": "2026-12-31-box-bed",
+  "voice": "Umbriel",
+  "review": {
+   "blind": [
+    "5/7/5/7 (build 1)"
+   ]
+  },
+  "stats": {},
+  "status": "לא פורסם: מוכן, ממתין ל-Buffer. לפרסם אחרי slow-blink"
  }
 ]
