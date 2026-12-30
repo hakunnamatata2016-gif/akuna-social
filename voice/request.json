@@ -1,8 +1,7 @@
 {
- "mode": "check",
- "files": [
-  "posts/2026-12-29-slow-blink/audio/check.wav"
- ],
- "reel": "posts/2026-12-29-slow-blink",
- "stamp": "20261229-105734"
+ "mode": "tts",
+ "voice": "Sadaltager",
+ "style": "Experienced pet-shop owner in his mid-forties giving one customer honest advice. Warm, grounded, natural full voice, lower register, relaxed steady pace, a hint of a smile. Sentences end settled.",
+ "reel": "posts/voice-sample-sadaltager",
+ "stamp": "20261230-121001"
 }
