@@ -60,7 +60,7 @@ const CHUNKS = (() => {
 const EDITORIAL = SERIES_DEF.look === 'editorial';   // quieter, less 'template' look (6.12.2026)
 function drawCaption(ctx, t) {
   if (t >= END_START) return;
-  const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
+  const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return; if (SHOTS[shotIndex(t)].captions === false) return;   // a caption never spills over the cut
   const k = clamp((t - c.s) / .12), sc = EDITORIAL ? .94 + .06 * easeOut(k) : .78 + .22 * backOut(k), size = EDITORIAL ? 86 : 94;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, SHOTS[shotIndex(t)].capY || 1338); ctx.scale(sc, sc);
   const widths = c.words.map(w => textW(ctx, w.t, size)), gap = size * .42, total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
