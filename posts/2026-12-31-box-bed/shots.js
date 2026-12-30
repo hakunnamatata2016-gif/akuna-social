@@ -44,7 +44,11 @@ function makeBed(col, sheen, hi) { const g = new T3.Group(), m = plush(col, shee
   const r = ms(new T3.TorusGeometry(.56, .17, 20, 56), m, 0, .17, 0); r.rotation.x = Math.PI / 2; g.add(r);
   const c = R3.sph(.5, inn, 40); c.scale.set(1.05, .22, 1.05); c.position.y = .14; g.add(c); return g; }
 const BED = makeBed('#1A9FD9', '#CDEFFF', false), NEST = makeBed('#0A7A45', '#A6EBC4', true); {
-  const pil = rb(.52, .2, .4, plush('#078B45', '#9BE3B8'), 0, .38, -.12, .1); pil.rotation.x = .4; BED.add(pil); }
+  while (BED.children.length) BED.remove(BED.children[0]);   // a proper little bed: wood, mattress, blanket, pillow (reads in half a second)
+  const wd = new T3.MeshStandardMaterial({ color: '#8A5A33', roughness: .55 }), sheet = plush('#FFF6E9', '#FFFFFF'), bl = plush('#1A9FD9', '#CDEFFF');
+  BED.add(rb(1.5, .14, .92, wd, 0, .32, 0, .04)); BED.add(rb(.1, .92, .98, wd, -.76, .5, 0, .05)); BED.add(rb(.1, .5, .98, wd, .76, .34, 0, .05));
+  BED.add(rb(1.42, .2, .86, sheet, 0, .47, 0, .08)); BED.add(rb(.92, .1, .93, bl, .26, .56, .01, .05)); BED.add(rb(.14, .11, .94, sheet, -.17, .575, .01, .05));
+  const pil = rb(.36, .18, .62, sheet, -.5, .64, 0, .085); pil.rotation.z = -.25; BED.add(pil); }
 const BOX = makeBox(1.02, .62, .86, { print: true }), SMALL = makeBox(.62, .34, .56), HOLE = makeBox(1.15, 1.02, .95, { hole: .36, hy: .55 }), SHIP = makeBox(1.0, .6, .84, { print: true });
 const PAWS = [0, 1].map(() => { const p = R3.sph(.085, MM.cream, 24); p.scale.set(1, .72, 1.25); return p; });
 const COUNTER = new T3.Group(); COUNTER.add(rb(4, .1, 1.5, new T3.MeshStandardMaterial({ color: '#A8703C', roughness: .6 }), 0, .75, 0)); COUNTER.add(rb(3.9, .74, 1.3, new T3.MeshStandardMaterial({ color: '#0A6E3A', roughness: .7 }), 0, .36, 0));
@@ -55,29 +59,29 @@ function wobble(lt, a, amp = .35) { const d = lt - a; return d < 0 ? 0 : amp * M
 // 0 · HOOK. Frame 0: he is already bursting out of the delivery box, flaps flying, looking at you. Behind him, the new bed, empty.
 SHOT(0, { captions: false, badge: false, cues: L => [[0, 'impact', .6], [L.find('בקרטון') - .03, 'pop', .8]], draw(ctx, lt, t, L) {
   const b = L.find('בקרטון'); paint(); R3.show(MAT, BOX, BED, ...PAWS);
-  const cam = camAt(lt, { pos: [0, 1.28, 5.3], look: [0, .98, 0] }, { pos: [0, 1.24, 4.85], look: [0, .98, 0] }, 3, 28);
-  BED.position.set(.95, 0, -1.55); BED.rotation.y = -.3; BOX.position.set(-.04, 0, .5); BOX.rotation.set(0, .05, 0);
-  const up = spr(lt + .16, 0, { from: -.55, to: .06, freq: 2.1, zeta: .38 }), dk = Anim.popKeys(b - .3, 0, 1, { antic: 1.1, anticF: 6, moveF: 4, over: .3, settleF: 8 }), d = kf(lt, dk) * .05;
-  R3.poseCat(MAT, { t, lt, x: -.04, z: .42, yaw: 0, scale: 1.04, autoBlink: lt > 1.2, lid: sm(lt, [[0, 0], [b - .1, .1], [b + .15, .45]]), look: [0, .1], headTilt: kf(lt, [[0, -.1], [.35, .05], [b - .2, .05], [b + .15, -.13]], easeIO), headNod: sm(lt, [[b - .2, 0], [b, .1], [b + .3, -.03]]), brow: sm(lt, [[0, .7], [b, .5], [b + .2, -.5]]), mouthO: sm(lt, [[0, .8], [.35, 0]]), grin: sm(lt, [[b, 0], [b + .3, 1]]),
+  const cam = camAt(lt, { pos: [0, 1.32, 5.4], look: [0, 1.06, 0] }, { pos: [0, 1.28, 5.05], look: [0, 1.06, 0] }, 3, 28);
+  BED.position.set(.75, 0, -1.7); BED.rotation.y = .35; BOX.position.set(-.04, 0, .5); BOX.rotation.set(0, .05, 0);
+  const up = spr(lt + .16, 0, { from: -.55, to: .02, freq: 2.1, zeta: .38 }), dk = Anim.popKeys(b - .3, 0, 1, { antic: 1.1, anticF: 6, moveF: 4, over: .3, settleF: 8 }), d = kf(lt, dk) * .05;
+  R3.poseCat(MAT, { t, lt, x: -.04, z: .42, yaw: 0, scale: 1.04, autoBlink: lt > 1.2, lid: sm(lt, [[0, 0], [b - .1, .1], [b + .15, .45]]), look: [0, .1], headTilt: kf(lt, [[0, -.1], [.35, .05], [b - .2, .05], [b + .15, -.13]], easeIO), headNod: sm(lt, [[b - .2, 0], [b, .1], [b + .3, -.03]]), brow: sm(lt, [[0, .7], [b, .5], [b + .2, -.5]]), mouthO: 0, grin: sm(lt, [[0, .8], [b, .4], [b + .3, 1]]),
     ear: [.22 * Math.exp(-lt * 3) * Math.cos(lt * 15), .22 * Math.exp(-lt * 3) * Math.cos(lt * 15 + .7)], tail: t * 2, blob: 0 });
   MAT.position.y = up + d; const sh = .012 * Math.exp(-lt * 5) * Math.sin(lt * 60); BOX.position.x += sh;
   const fo = 1.9 + wobble(lt + .1, 0, .55); BOX.userData.set(fo, fo * 1.06, fo * .9, fo * 1.1);
   PAWS.forEach((p, i) => { const s = i ? 1 : -1, k = spr(lt, .12 + i * .05, { from: .1, to: 0, freq: 3, zeta: .5 }); p.position.set(-.04 + s * .27, .66 + k, .955); p.visible = true; });
   R3.frame(ctx, null, cam, BG);
-  headline(ctx, 'קניתם לו מיטה?', 540, 400, 1, { size: 128 }); headline(ctx, 'הוא בקרטון.', 540, 545, inv(b - .06, b + .12, lt), { size: 150, col: PAL.ember });
+  headline(ctx, 'קניתם לו מיטה?', 540, 372, 1, { size: 118 }); headline(ctx, 'הוא בקרטון.', 540, 498, inv(b - .06, b + .12, lt), { size: 134, col: PAL.ember });
 } });
 
 // 1 · THE GAG. The royal bed under a spotlight. He weighs it (eyes, head), dismisses it, crouches, leaps over it and jams himself into a tiny box.
-SHOT(1, { cues: L => [[.1, 'sparkle', .6], [L.find('והוא') + .1, 'whoosh', .5], [L.find('נדחס') + .05, 'impact', .8], [L.find('קופסה'), 'boing', .4]], draw(ctx, lt, t, L) {
+SHOT(1, { capY: 1500, cues: L => [[.1, 'sparkle', .6], [L.find('והוא') + .1, 'whoosh', .5], [L.find('נדחס') + .05, 'impact', .8], [L.find('קופסה'), 'boing', .4]], draw(ctx, lt, t, L) {
   const kr = L.find('כרית'), v = L.find('והוא'), n = L.find('נדחס'), land = n + .05, go = land - .5; paint(); R3.show(MAT, BED, SMALL);
   const cam = camAt(lt, { pos: [-.15, 1.35, 7.1], look: [-.05, .8, 0] }, { pos: [.12, 1.3, 6.5], look: [.05, .8, 0] }, L.le + .4, 28);
-  BED.position.set(.05, 0, -.6); BED.rotation.y = .25; const hit = lt >= land ? Math.sin(clamp((lt - land) / .16) * Math.PI) : 0; SMALL.position.set(.46, 0, .55); SMALL.scale.set(1 + hit * .1, 1 - hit * .16, 1 + hit * .1); const w = wobble(lt, land, .5); SMALL.userData.set(2.05 + w, 2.1 - w, 2.0 + w * .7, 2.1 + w);
+  BED.position.set(.12, 0, -.75); BED.rotation.y = .16; const hit = lt >= land ? Math.sin(clamp((lt - land) / .16) * Math.PI) : 0; SMALL.position.set(.46, 0, .55); SMALL.scale.set(1 + hit * .1, 1 - hit * .16, 1 + hit * .1); const w = wobble(lt, land, .5); SMALL.userData.set(2.05 + w, 2.1 - w, 2.0 + w * .7, 2.1 + w);
   const air = clamp((lt - go) / .5), ax = lerp(-.5, .46, easeIO(air)), ay = Math.sin(Math.pow(air, .85) * Math.PI) * .72, yawF = x => kf(x, [[0, .55], [kr, .55], [kr + .3, .2], [v, .2], [go - .1, 1.0], [land, .9], [land + .35, -.12]], easeIO);
   const crouch = sm(lt, [[go - .3, 0], [go - .08, 1], [go + .05, -.7], [land - .06, -.5], [land + .06, 1], [land + .3, .15]]);
   R3.poseCat(MAT, { t: t + 3, lt, yawF, yaw: yawF(lt), x: ax, z: lerp(.6, .5, air), scale: lt > land ? .82 : .86, squash: crouch, stretch: air > 0 && air < 1 ? .5 * Math.sin(air * Math.PI) : 0, air: ay,
     look: sm(lt, [[0, [.7, -.5]], [kr - .1, [.7, -.5]], [kr + .05, [0, 0]], [v - .05, [0, 0]], [v + .08, [1, -.6]], [land, [1, -.3]], [land + .25, [0, .1]]]), headYaw: sm(lt, [[0, .25], [kr, .25], [kr + .2, -.2], [v, -.2], [v + .2, .35], [land, .2], [land + .3, 0]]),
     lid: sm(lt, [[0, .1], [kr, .15], [kr + .2, .5], [v, .5], [v + .1, 0], [land, 0], [land + .3, .55]]), brow: sm(lt, [[kr, 0], [kr + .2, -.7], [v, -.7], [v + .15, .6], [land + .3, .2]]), grin: sm(lt, [[land + .2, 0], [land + .5, 1.2]]), headNod: air > 0 && air < 1 ? -.12 : sm(lt, [[land, .2], [land + .3, 0]]),
-    pawUp: air > 0 && air < 1 ? .7 * Math.sin(air * Math.PI) : 0, pawUpL: air > 0 && air < 1 ? .6 * Math.sin(air * Math.PI) : 0, tail: t * 2.4, tailAmp: .3, tailUp: sm(lt, [[land + .1, 0], [land + .5, 1]]), blob: lt > land ? 0 : 1 });
+    rear: air > 0 && air < 1 ? kf(air, [[0, 0], [.2, .38], [.55, .05], [.85, -.35], [1, 0]]) : 0, pawUp: air > 0 && air < 1 ? .7 * Math.sin(air * Math.PI) : 0, pawUpL: air > 0 && air < 1 ? .6 * Math.sin(air * Math.PI) : 0, tail: t * 2.4, tailAmp: .3, tailUp: sm(lt, [[land + .1, 0], [land + .5, 1]]), blob: lt > land ? 0 : 1 });
   MAT.position.y = ay + (lt > land ? .03 : 0);
   R3.frame(ctx, null, cam, BG);
   const [sx, sy] = R3.toScreen(-.1, .35, -.5), sp = 1 - inv(v - .2, v + .15, lt); if (sp > 0) S0(ctx, () => { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = sp * .9; const g = ctx.createRadialGradient(sx, sy, 60, sx, sy, 620); g.addColorStop(0, '#FFF3C4'); g.addColorStop(1, 'rgba(20,40,40,.75)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
@@ -117,22 +121,22 @@ SHOT(4, { cues: L => [[L.find('יומיים'), 'ding', .8], ...[0, 1, 2, 3, 4, 5
   const ed = Anim.eyeDarts(lt, { seed: 5, mode: 'think', scale: .08 });
   R3.poseCat(MAT2, { t: t + 2.3, blinkSeed: 4, x: -.45 + tr, z: .27, scale: .68, yaw: .15, lid: lerp(0, .8, c2), eyeK: 1, look: [ed[0] * (1 - c2), ed[1] * (1 - c2)], brow: lerp(1, .1, c2), mouthO: (1 - c2) * .25, grin: c2, ear: [lerp(.55, 0, c2), lerp(.55, 0, c2)], squash: lerp(.55, .2, c2), tail: t * 3, tailAmp: lerp(.1, .3, c2) });
   R3.frame(ctx, null, cam, BG);
-  const chip = (x, day, on, lab) => S0(ctx, () => { ctx.translate(x, 520); ctx.shadowColor = 'rgba(20,50,40,.25)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10; rrect(ctx, -205, -165, 410, 330, 40); fill(ctx, on ? PAL.forest : PAL.paper); ctx.shadowColor = 'transparent'; text(ctx, lab, 0, -108, 52, { font: FONT.body, fill: on ? PAL.cream : PAL.ink }); text(ctx, String(day), 0, 12, 190, { fill: on ? PAL.sun : PAL.ember, dir: 'ltr' }); text(ctx, 'ימים', 0, 122, 50, { font: FONT.body, fill: on ? PAL.cream : PAL.ink }); });
+  const chip = (x, day, on, lab) => S0(ctx, () => { ctx.translate(x, 520); ctx.shadowColor = 'rgba(20,50,40,.25)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10; rrect(ctx, -205, -165, 410, 330, 40); fill(ctx, on ? PAL.forest : PAL.paper); ctx.shadowColor = 'transparent'; text(ctx, lab, 0, -108, 52, { font: FONT.body, fill: on ? PAL.cream : PAL.ink }); text(ctx, String(day), 0, 12, 190, { fill: on ? PAL.sun : PAL.ember, dir: 'ltr' }); text(ctx, day === 1 ? 'יום' : 'ימים', 0, 122, 50, { font: FONT.body, fill: on ? PAL.cream : PAL.ink }); });
   const dA = lt < y2 - .4 ? 0 : lt < y2 ? 1 : 2, dB = Math.min(9, dA + (lt > bl + .1 ? Math.floor(clamp((lt - bl - .1) / Math.max(.3, n9 - bl)) * 7.01) : 0)); const kc = fadeIn(lt, .15, .3);
-  if (kc > 0) S0(ctx, () => { ctx.globalAlpha = kc; }); if (lt > .15) { chip(790, dA, c1 > .3, 'עם קופסה'); chip(290, lt < bl ? Math.min(dA, 2) : dB, c2 > .3, 'בלי קופסה'); }
-  headline(ctx, '23 חתולי מקלט, הולנד, 2019', 540, 1500, inv(.3, .6, lt), { size: 44, font: FONT.body });
+  if (kc > 0) S0(ctx, () => { ctx.globalAlpha = kc; }); const ck = L.find('בדקו') + .25; headline(ctx, '23 חתולי מקלט', 540, 430, inv(.1, .35, lt) * (1 - inv(ck - .2, ck, lt)), { size: 118 }); if (lt > ck) { chip(790, dA, c1 > .3, 'עם קופסה'); chip(290, lt < bl ? Math.min(dA, 2) : dB, c2 > .3, 'בלי קופסה'); }
+  headline(ctx, '23 חתולי מקלט, הולנד, 2019', 540, 1500, inv(ck, ck + .3, lt), { size: 44, font: FONT.body });
 } });
 
 // 5 · THE TIP: he guards the box, then the high-sided bed drops in (two soft bounces) and he sinks into it.
 SHOT(5, { capY: 1500, cues: L => [[L.find('תזרקו'), 'boing', .35], [L.find('מיטה') - .15, 'whoosh', .5], [L.find('מיטה') + .1, 'impact', .8], [L.find('דפנות') + .1, 'sparkle', .7]], draw(ctx, lt, t, L) {
-  const z = L.find('תזרקו'), m = L.find('מיטה'), d = L.find('דפנות'), cut = m - .15, B = lt < cut; paint();
+  const z = L.find('תזרקו'), m = L.find('מיטה'), d = L.find('דפנות'), cut = m - .04, B = lt < cut; paint();
   if (B) { R3.show(MAT, BOX, ...PAWS); BOX.position.set(0, 0, .3); BOX.rotation.set(0, sm(lt, [[z - .2, 0], [z + .1, .16], [z + .5, -.1], [z + .9, 0]]), 0); BOX.userData.set(2.1 + wobble(lt, z, .3), 2.0);
     const cam = camAt(lt, { pos: [.5, 1.3, 5.1], look: [0, .9, 0] }, { pos: [.35, 1.28, 4.75], look: [0, .92, 0] }, cut + .3, 28);
     R3.poseCat(MAT, { t: t + 14, x: 0, z: .22, scale: 1, yaw: BOX.rotation.y, lid: sm(lt, [[0, .1], [z - .1, .1], [z + .1, .5]]), brow: sm(lt, [[z - .1, .2], [z + .1, -.9]]), look: [0, 0], mouthO: 0, grin: 0, headNod: sm(lt, [[z - .15, 0], [z + .08, .16]]), ear: [sm(lt, [[z - .1, 0], [z + .1, .4]]), sm(lt, [[z - .1, 0], [z + .1, .4]])], tail: t, blob: 0 }); MAT.position.y = -.02;
     PAWS.forEach((p, i) => { const s = i ? 1 : -1; p.position.set(s * .3, .665, .75); });
     R3.frame(ctx, null, cam, BG); return; }
   R3.show(MAT, NEST); const cam = camAt(lt - cut, { pos: [-.7, 1.62, 6.4], look: [0, .55, 0] }, { pos: [-.1, 1.5, 5.9], look: [0, .55, 0] }, L.le - cut + .5, 24);
-  const hit = m + .05, fall = inv(hit - .24, hit, lt), b1 = inv(hit, hit + .24, lt), b2 = inv(hit + .24, hit + .4, lt), y = lt < hit ? lerp(2.3, 0, easeIn(fall)) : b1 < 1 ? Math.sin(b1 * Math.PI) * .13 : Math.sin(b2 * Math.PI) * .04, sq = lt >= hit ? Math.sin(clamp((lt - hit) / .14) * Math.PI) : 0;
+  const hit = m + .05, fall = inv(hit - .12, hit, lt), b1 = inv(hit, hit + .24, lt), b2 = inv(hit + .24, hit + .4, lt), y = lt < hit ? lerp(1.05, 0, fall) : b1 < 1 ? Math.sin(b1 * Math.PI) * .13 : Math.sin(b2 * Math.PI) * .04, sq = lt >= hit ? Math.sin(clamp((lt - hit) / .14) * Math.PI) : 0;
   NEST.position.set(0, y, 0); NEST.scale.set(1.12 * (1 + sq * .07), 1.12 * (1 - sq * .12), 1.12 * (1 + sq * .07)); const s = sm(lt, [[d - .2, 0], [d + .5, 1]]);
   R3.poseCat(MAT, { t: t + 17, x: 0, z: .05, scale: .9, yaw: sm(lt, [[cut, .35], [d, .35], [d + .5, .05]]), look: sm(lt, [[cut, [0, .4]], [hit, [0, 0]]]), lid: lerp(.05, .95, s), squeeze: s, brow: sm(lt, [[cut, .8], [d, .4], [d + .4, .1]]), grin: s * 1.3, mouthO: sm(lt, [[cut, .6], [hit + .2, .5], [hit + .5, 0]]), squash: s * .5, headTilt: .16 * s, ear: [-.05, -.05], tail: t, blob: 0 });
   MAT.position.y = lerp(.2, .06, s) + y; 
@@ -142,15 +146,15 @@ SHOT(5, { capY: 1500, cues: L => [[L.find('תזרקו'), 'boing', .35], [L.find(
 // 6 · THE STORE + the punchline: the shop's own box on the counter. On "והקרטון?" his ears go up, and he sinks into it. Only the tail stays out, waving.
 SHOT(6, { captions: false, cues: L => [[L.find('בויצמן'), 'pop', .5], [L.find('נתניה'), 'impact', .5], [L.find('והקרטון'), 'mrrp', .9], [L.find('עלינו') + .1, 'boing', .5]], draw(ctx, lt, t, L) {
   const v = L.w ? L.lw(2) : 0, n = L.find('נתניה'), q = L.find('והקרטון'), al = L.find('עלינו'); paint(); R3.show(COUNTER, SHIP, MAT, ...PAWS); SHIP.position.set(0, .8, .15);
-  const cam = camAt(lt, { pos: [.25, 1.95, 6.5], look: [0, 1.52, 0] }, { pos: [0, 1.88, 5.9], look: [0, 1.5, 0] }, L.le + 2, 28);
+  const cam = camAt(lt, { pos: [.25, 1.98, 6.8], look: [0, 1.64, 0] }, { pos: [0, 1.92, 6.35], look: [0, 1.64, 0] }, L.le + 2, 28);
   const dive = kf(lt, Anim.popKeys(al - .1, 0, 1, { antic: .12, anticF: 5, moveF: 6, over: .03, settleF: 6 })), w = wobble(lt, al + .25, .35);
   SHIP.userData.set(lerp(2.05, 1.5, dive) + w, lerp(2.1, 1.62, dive) - w, lerp(2.0, 1.5, dive), lerp(2.1, 1.7, dive) + w);
   R3.poseCat(MAT, { t: t + 20, x: 0, z: .05, scale: .95, lid: sm(lt, [[0, .1], [q - .05, .1], [q + .05, 0], [al - .1, 0], [al, .6]]), brow: sm(lt, [[0, .2], [q, .2], [q + .15, 1]]), look: sm(lt, [[0, [0, 0]], [q - .05, [0, 0]], [q + .05, [0, -1]], [al - .15, [0, -1]], [al - .05, [0, 0]]]), headNod: sm(lt, [[q, 0], [q + .2, .2], [al - .2, .2], [al - .05, -.05]]), headTilt: sm(lt, [[0, .06], [n, -.06]]), grin: 1, ear: [sm(lt, [[q, 0], [q + .1, -.18]]), sm(lt, [[q, 0], [q + .13, -.18]])], tail: t * 4.5, tailAmp: .5, tailUp: 1, blob: 0 });
   MAT.position.y = .82 - dive * .95; MAT.userData.tail.forEach(m => { m.position.y += dive * .95; m.position.x += dive * .12; });
   PAWS.forEach((p, i) => { const s = i ? 1 : -1; p.position.set(s * .29, 1.45, .59); p.visible = dive < .35; });
   R3.frame(ctx, null, cam, { ...BG, floor: '#E5CDA8' });
-  headline(ctx, 'אקונה מטטה', 540, 400, inv(v - .1, v + .15, lt), { size: 140 }); headline(ctx, 'ויצמן 24, נתניה', 540, 530, inv(n - .4, n - .15, lt), { size: 76, font: FONT.body, col: PAL.ember });
-  headline(ctx, 'והקרטון? עלינו.', 540, 1545, inv(al - .05, al + .15, lt), { size: 104, col: PAL.cream, shadow: 'rgba(0,30,15,.6)' });
+  headline(ctx, 'אקונה מטטה', 540, 385, inv(v - .1, v + .15, lt), { size: 140 }); headline(ctx, 'ויצמן 24, נתניה', 540, 505, inv(n - .4, n - .15, lt), { size: 76, font: FONT.body, col: PAL.ember });
+  headline(ctx, 'והקרטון? עלינו.', 540, 1622, inv(al - .05, al + .15, lt), { size: 104, col: PAL.cream, shadow: 'rgba(0,30,15,.6)' });
 } });
 
 END({ bridge: 'שלחו למי שגר עם חתול כזה', lines: ['מיטות לחתולים ולכלבים', 'משלוח חינם מעל 250 ₪'] });

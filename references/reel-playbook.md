@@ -92,6 +92,7 @@
 | 24–26.5 | **כרטיס סיום** קצר, fade-out ולופ לפריים 0 | – |
 
 ### 5. הקריין (לירון: גבר, רגש, קריין אמיתי, לא "היי")
+- **30.12.2026, לירון:** Achird ילדותי. ברירת מחדל Umbriel, קול בן 40+. ראו `library/06-narration.md`. מה שלמטה היסטוריה.
 - **22.12.2026, לירון:** Algieba עם הסגנון למטה נשמע קריפי. **ברירת מחדל: Achird** עם: `Warm, cheerful, smiling neighbourhood pet-shop owner telling a customer a funny story about his cat. Bright, relaxed, conversational. Never whispery, dramatic or suspenseful.` ("הקול מצוין"). מה שלמטה נשאר כהיסטוריה.
 - **קול (עד 22.12):** גבר. ברירת מחדל **Algieba** ("Smooth", חם וקולנועי). להשוואה: **Achird** ("Friendly") או **Enceladus** ("Breathy", אינטימי). לא: Puck (ילדותי), Charon (שטוח), Fenrir ו-Sadachbia (מתלהבים מדי).
 - **סגנון (באנגלית, קצר, כמו שגוגל ממליצה):**

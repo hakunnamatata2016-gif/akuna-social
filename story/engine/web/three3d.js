@@ -124,7 +124,7 @@ const R3 = (() => {
       e.add(at(sph(.088, M.iris, 32), 0, 0, 0, 1, 1.12, .55)); const pu = at(sph(.058, M.pupil, 24), 0, 0, .03, .85, 1.2, .45); e.add(pu);
       e.add(at(sph(.016, M.glint, 12), -.025, .03, .055)); e.add(at(sph(.008, M.glint, 8), .02, -.02, .056)); head.add(e); eyes.push({ g: e, pu }); }
     // brows (little fur ridges) for expression
-    const brows = []; for (const s of [-1, 1]) { const b = new T.Mesh(new T.CapsuleGeometry(.018, .07, 4, 8), M.furPlain); b.rotation.z = Math.PI / 2; b.position.set(s * .125, .19, .24); head.add(b); brows.push(b); }
+    const brows = []; for (const s of [-1, 1]) { const b = new T.Mesh(new T.CapsuleGeometry(.018, .07, 4, 8), M.furPlain); b.rotation.z = Math.PI / 2; b.position.set(s * .125, .19, .205); head.add(b); brows.push(b); }   // 30.12: on the skull, not floating in front of it (seen in profile)
     // mouth: a small 'w' made of two arcs, and an 'o'
     const mW = new T.Group(); for (const s of [-1, 1]) { const a = new T.Mesh(new T.TorusGeometry(.028, .007, 6, 16, Math.PI), M.mouth); a.rotation.z = Math.PI; a.position.set(s * .027, -.075, .31); mW.add(a); } head.add(mW);
     const mO = at(sph(.03, M.mouth, 16), 0, -.09, .3, 1, 1.2, .5); head.add(mO);
@@ -138,7 +138,7 @@ const R3 = (() => {
       const i = new T.Mesh(new T.ConeGeometry(.07, .15, 20), M.pink); i.renderOrder = 1; i.position.set(0, .07, .035); i.scale.z = .3; g.add(i); head.add(g); ears.push(g); }
     // forehead stripes
     const sm = new T.MeshStandardMaterial({ color: '#9C3E0C', roughness: .85 });
-    [[0, .2, .22], [-.07, .19, .2], [.07, .19, .2]].forEach(([x, y, z], k) => { const m = at(sph(.022, sm, 12), x, y, z, 1, 2.4, .5); m.rotation.z = x * 3; head.add(m); });
+    [[0, .2, .22], [-.07, .19, .2], [.07, .19, .2]].forEach(([x, y, z], k) => { const m = at(sph(.022, sm, 12), x, y, z, 1, 2.4, .5); m.rotation.order = 'XZY'; m.rotation.x = -.82; m.rotation.z = x * 3; m.position.z -= .012; head.add(m); });
     // real eyelids: half shells that sweep over the eyeball (o.lid 0..1, o.squeeze = the lower lid of a smile)
     const lids = eyes.map(E => { const g = new T.Group(); g.scale.set(.096, .107, .064); E.g.add(g);
       const up = new T.Mesh(new T.SphereGeometry(1, 40, 20, 0, TAU, 0, Math.PI / 2), M.furHead), lo = new T.Mesh(new T.SphereGeometry(1, 40, 20, 0, TAU, Math.PI / 2, Math.PI / 2), M.furHead);
