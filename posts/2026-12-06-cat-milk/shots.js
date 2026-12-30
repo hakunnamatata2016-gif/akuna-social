@@ -5,7 +5,7 @@
 //  One world: paper wall + kraft table. One dark beat for the twist. Ink type, hand notes.
 //  lt = seconds inside the shot, L.find('word') = when the narrator says it.
 // ============================================================
-SERIES({ badge: 'מיתוס או אמת?', look: 'editorial' });
+SERIES({ badge: 'מיתוס או אמת?', look: 'editorial', brandFrom: 2.4 });
 MEDIA({ food: 'media/food.jpg' });
 
 const WALL = '#F6EBDD', WALL_LO = '#EEDCC6', TABLE = '#D9B98C', TABLE_FRONT = '#B8915F';

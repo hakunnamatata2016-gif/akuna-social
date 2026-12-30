@@ -1,12 +1,11 @@
 // ============================================================
 //  "How does he hear the bag?"  ·  concept: הידעתם? (trivia)  ·  look: EDITORIAL
 //  One world (paper wall + kraft table). One dark beat (the "but": he learned the bag means tuna).
-//  The real product (Blue Panther tuna & taurine sticks, catalog photo from the store's CDN) is on screen
-//  from frame 0 and lands big on the tip (treats near the carrier, then inside). No price (site unreachable).
+//  A plain drawn tuna-treat bag (no brand, 30.12.2026: products never repeat; the first cut showed Blue Panther).
 //  lt = seconds inside the shot, L.find('word') = when the narrator says it.
 // ============================================================
-SERIES({ badge: 'הידעתם?', look: 'editorial' });
-MEDIA({ treat: 'media/treat.jpg' });
+SERIES({ badge: 'הידעתם?', look: 'editorial', brandFrom: 2.4 });
+MEDIA({ treat: 'media/bag.png' });
 
 const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 const WALL = '#F6EBDD', WALL_LO = '#EEDCC6', TABLE = '#D9B98C', TABLE_FRONT = '#B8915F';
@@ -176,8 +175,8 @@ SHOT(3, { but: true, dark: true, cues: L => [[L.find('אבל'), 'impact', .6], [
 } });
 
 // 4 · THE TIP: the real pack big and framed; a stick goes near the carrier, then inside; Matata follows it in
-SHOT(4, { cues: L => [[L.find('בלו') - .1, 'whoosh', .6], [L.find('פנתר'), 'pop'], [L.find('ליד'), 'tick'], [L.find('בפנים'), 'pop', .8], [L.find('קלה'), 'sparkle', .8]], draw(ctx, lt, t, L) {
-  const bp = L.find('בלו'), ld = L.find('ליד'), bf = L.find('בפנים'), kl = L.find('קלה');
+SHOT(4, { cues: L => [[L.find('חטיף') - .1, 'whoosh', .6], [L.find('טונה'), 'pop'], [L.find('ליד'), 'tick'], [L.find('בפנים'), 'pop', .8], [L.find('קלה'), 'sparkle', .8]], draw(ctx, lt, t, L) {
+  const bp = L.find('חטיף'), ld = L.find('ליד'), bf = L.find('בפנים'), kl = L.find('קלה');
   const cam = angleCam(pushCam(t, lt, { y: 940, z: 1, push: .03 }), lt, [[0, 'wide'], [ld - .05, 'low'], [bf - .05, 'dutch'], [kl - .05, 'wide']]);
   studio(ctx, cam, t, { table: 1220 });
   applyCam(ctx, cam, 1);
@@ -193,7 +192,7 @@ SHOT(4, { cues: L => [[L.find('בלו') - .1, 'whoosh', .6], [L.find('פנתר')
   if (sNear > 0 && sIn <= 0) stick(ctx, 420, 1205 - (1 - sNear) * 160, .9, -.1);
   if (go <= .55) {
     const cx = lerp(200, 440, go / .55);
-    drawCat(ctx, { x: cx, y: 1240, s: 300, tail: t * 4, tailAmp: .55, bob: hop(lt, [bp + .3, ld + .05, bf + .05]) * 44, squash: beat(lt, [L.find('פנתר'), bf], .6),
+    drawCat(ctx, { x: cx, y: 1240, s: 300, tail: t * 4, tailAmp: .55, bob: hop(lt, [bp + .3, ld + .05, bf + .05]) * 44, squash: beat(lt, [L.find('טונה'), bf], .6),
       headTilt: lt > ld ? .14 : .05 * Math.sin(lt * 4), earL: lt > ld ? -.2 : 0, earR: lt > ld ? .2 : 0,
       face: { eyes: lt > bf ? 'wide' : (lt > ld ? 'happy' : 'open'), look: [-.9, .3], mouth: lt > ld ? 'grin' : 'smile', blush: lt > ld } });
   }

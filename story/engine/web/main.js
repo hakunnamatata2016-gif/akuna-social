@@ -102,7 +102,7 @@ function drawStatus(ctx, t, s) {
 // ---------- brand bug: the logo heart + name, small and elegant, top left, the whole reel ----------
 function drawBrand(ctx, t) {
   if (SERIES_DEF.brand === false) return;
-  const k = easeOut(inv(.15, .6, t)); if (k <= 0) return;
+  const bf = SERIES_DEF.brandFrom || 0, k = easeOut(inv(bf + .15, bf + .6, t)); if (k <= 0) return;
   const str = 'אקונה מטטה', size = 36, tw = textW(ctx, str, size), ih = 50, h = 70, w = tw + ih + 58;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.translate(96 + w / 2 - (1 - k) * 30, 262);
   ctx.shadowColor = 'rgba(22,38,28,.25)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;

@@ -4,7 +4,7 @@
 //  eyes lead, head 3 frames later, body after; anticipation -> move -> overshoot -> settle; tail and ears drag behind the body;
 //  cool pale set against an orange cat; one warm key, cool sky, warm bounce; the cut lands on movement.
 // ============================================================
-SERIES({ badge: 'למה הוא ככה?', look: 'editorial', plate: true, phrases: true });
+SERIES({ brandFrom: 2.4, badge: 'למה הוא ככה?', look: 'editorial', plate: true, phrases: true });
 MEDIA({});
 const T3 = R3.T, MM = R3.M, MAT = R3.makeCat(), MAT2 = R3.makeCat();
 R3.scene.traverse(o => { if (o.isPointLight) o.intensity = .06; });
@@ -60,30 +60,32 @@ function wobble(lt, a, amp = .35) { const d = lt - a; return d < 0 ? 0 : amp * M
 SHOT(0, { captions: false, badge: false, cues: L => [[0, 'impact', .6], [L.find('בקרטון') - .03, 'pop', .8]], draw(ctx, lt, t, L) {
   const b = L.find('בקרטון'); paint(); R3.show(MAT, BOX, BED, ...PAWS);
   const cam = camAt(lt, { pos: [0, 1.32, 5.4], look: [0, 1.06, 0] }, { pos: [0, 1.28, 5.05], look: [0, 1.06, 0] }, 3, 28);
-  BED.position.set(.75, 0, -1.7); BED.rotation.y = .35; BOX.position.set(-.04, 0, .5); BOX.rotation.set(0, .05, 0);
+  BED.position.set(.36, .1, -1.3); BED.scale.setScalar(.72); BED.rotation.y = Math.PI - .12; BOX.position.set(-.17, 0, .5); BOX.rotation.set(0, .05, 0);
   const up = spr(lt + .16, 0, { from: -.55, to: .02, freq: 2.1, zeta: .38 }), dk = Anim.popKeys(b - .3, 0, 1, { antic: 1.1, anticF: 6, moveF: 4, over: .3, settleF: 8 }), d = kf(lt, dk) * .05;
-  R3.poseCat(MAT, { t, lt, x: -.04, z: .42, yaw: 0, scale: 1.04, autoBlink: lt > 1.2, lid: sm(lt, [[0, 0], [b - .1, .1], [b + .15, .45]]), look: [0, .1], headTilt: kf(lt, [[0, -.1], [.35, .05], [b - .2, .05], [b + .15, -.13]], easeIO), headNod: sm(lt, [[b - .2, 0], [b, .1], [b + .3, -.03]]), brow: sm(lt, [[0, .7], [b, .5], [b + .2, -.5]]), mouthO: 0, grin: sm(lt, [[0, .8], [b, .4], [b + .3, 1]]),
+  R3.poseCat(MAT, { t, lt, x: -.17, z: .42, yaw: .03, scale: .98, autoBlink: lt > 1.2, lid: sm(lt, [[0, 0], [b - .1, .1], [b + .15, .45]]), look: [0, .1], headTilt: kf(lt, [[0, -.1], [.35, .05], [b - .2, .05], [b + .15, -.13]], easeIO), headNod: sm(lt, [[b - .2, 0], [b, .1], [b + .3, -.03]]), brow: sm(lt, [[0, .7], [b, .5], [b + .2, -.5]]), mouthO: 0, grin: sm(lt, [[0, .8], [b, .4], [b + .3, 1]]),
     ear: [.22 * Math.exp(-lt * 3) * Math.cos(lt * 15), .22 * Math.exp(-lt * 3) * Math.cos(lt * 15 + .7)], tail: t * 2, blob: 0 });
   MAT.position.y = up + d; const sh = .012 * Math.exp(-lt * 5) * Math.sin(lt * 60); BOX.position.x += sh;
   const fo = 1.9 + wobble(lt + .1, 0, .55); BOX.userData.set(fo, fo * 1.06, fo * .9, fo * 1.1);
-  PAWS.forEach((p, i) => { const s = i ? 1 : -1, k = spr(lt, .12 + i * .05, { from: .1, to: 0, freq: 3, zeta: .5 }); p.position.set(-.04 + s * .27, .66 + k, .955); p.visible = true; });
+  PAWS.forEach((p, i) => { const s = i ? 1 : -1, k = spr(lt, .12 + i * .05, { from: .1, to: 0, freq: 3, zeta: .5 }); p.position.set(-.17 + s * .27, .66 + k, .955); p.visible = true; });
   R3.frame(ctx, null, cam, BG);
   headline(ctx, 'קניתם לו מיטה?', 540, 372, 1, { size: 118 }); headline(ctx, 'הוא בקרטון.', 540, 498, inv(b - .06, b + .12, lt), { size: 134, col: PAL.ember });
 } });
 
 // 1 · THE GAG. The royal bed under a spotlight. He weighs it (eyes, head), dismisses it, crouches, leaps over it and jams himself into a tiny box.
-SHOT(1, { capY: 1500, cues: L => [[.1, 'sparkle', .6], [L.find('והוא') + .1, 'whoosh', .5], [L.find('נדחס') + .05, 'impact', .8], [L.find('קופסה'), 'boing', .4]], draw(ctx, lt, t, L) {
+SHOT(1, { capY: 1500, badge: false, cues: L => [[.1, 'sparkle', .6], [L.find('והוא') + .1, 'whoosh', .5], [L.find('נדחס') + .05, 'impact', .8], [L.find('קופסה'), 'boing', .4]], draw(ctx, lt, t, L) {
   const kr = L.find('כרית'), v = L.find('והוא'), n = L.find('נדחס'), land = n + .05, go = land - .5; paint(); R3.show(MAT, BED, SMALL);
   const cam = camAt(lt, { pos: [-.15, 1.35, 7.1], look: [-.05, .8, 0] }, { pos: [.12, 1.3, 6.5], look: [.05, .8, 0] }, L.le + .4, 28);
-  BED.position.set(.12, 0, -.75); BED.rotation.y = .16; const hit = lt >= land ? Math.sin(clamp((lt - land) / .16) * Math.PI) : 0; SMALL.position.set(.46, 0, .55); SMALL.scale.set(1 + hit * .1, 1 - hit * .16, 1 + hit * .1); const w = wobble(lt, land, .5); SMALL.userData.set(2.05 + w, 2.1 - w, 2.0 + w * .7, 2.1 + w);
-  const air = clamp((lt - go) / .5), ax = lerp(-.5, .46, easeIO(air)), ay = Math.sin(Math.pow(air, .85) * Math.PI) * .72, yawF = x => kf(x, [[0, .55], [kr, .55], [kr + .3, .2], [v, .2], [go - .1, 1.0], [land, .9], [land + .35, -.12]], easeIO);
+  BED.position.set(.12, 0, -.75); BED.scale.setScalar(1); BED.rotation.y = .16; const hit = lt >= land ? Math.sin(clamp((lt - land) / .16) * Math.PI) : 0; SMALL.position.set(.46, 0, .55); SMALL.scale.set(1 + hit * .1, 1 - hit * .16, 1 + hit * .1); const w = wobble(lt, land, .5); SMALL.userData.set(2.05 + w, 2.1 - w, 2.0 + w * .7, 2.1 + w);
+  const air = clamp((lt - go) / .5), ax = lerp(-.5, .46, easeIO(air)), ay = Math.sin(Math.pow(air, .85) * Math.PI) * .72, yawF = x => kf(x, [[0, .05], [.55, .05], [.85, .5], [kr, .5], [kr + .3, .2], [v, .2], [go - .1, 1.0], [land, .9], [land + .35, -.12]], easeIO);
   const crouch = sm(lt, [[go - .3, 0], [go - .08, 1], [go + .05, -.7], [land - .06, -.5], [land + .06, 1], [land + .3, .15]]);
   R3.poseCat(MAT, { t: t + 3, lt, yawF, yaw: yawF(lt), x: ax, z: lerp(.6, .5, air), scale: lt > land ? .82 : .86, squash: crouch, stretch: air > 0 && air < 1 ? .5 * Math.sin(air * Math.PI) : 0, air: ay,
-    look: sm(lt, [[0, [.7, -.5]], [kr - .1, [.7, -.5]], [kr + .05, [0, 0]], [v - .05, [0, 0]], [v + .08, [1, -.6]], [land, [1, -.3]], [land + .25, [0, .1]]]), headYaw: sm(lt, [[0, .25], [kr, .25], [kr + .2, -.2], [v, -.2], [v + .2, .35], [land, .2], [land + .3, 0]]),
-    lid: sm(lt, [[0, .1], [kr, .15], [kr + .2, .5], [v, .5], [v + .1, 0], [land, 0], [land + .3, .55]]), brow: sm(lt, [[kr, 0], [kr + .2, -.7], [v, -.7], [v + .15, .6], [land + .3, .2]]), grin: sm(lt, [[land + .2, 0], [land + .5, 1.2]]), headNod: air > 0 && air < 1 ? -.12 : sm(lt, [[land, .2], [land + .3, 0]]),
+    look: sm(lt, [[0, [0, .1]], [.45, [0, .1]], [.55, [.8, -.4]], [kr - .1, [.7, -.5]], [kr + .05, [0, 0]], [v - .05, [0, 0]], [v + .08, [1, -.6]], [land, [1, -.3]], [land + .25, [0, .1]]]), headYaw: sm(lt, [[0, 0], [.55, 0], [.75, .25], [kr, .25], [kr + .2, -.2], [v, -.2], [v + .2, .35], [land, .2], [land + .3, 0]]),
+    lid: sm(lt, [[0, .4], [.45, .35], [.6, .1], [kr, .15], [kr + .2, .5], [v, .5], [v + .1, 0], [land, 0], [land + .3, .55]]), brow: sm(lt, [[0, -.6], [.5, -.5], [.65, .2], [kr, 0], [kr + .2, -.7], [v, -.7], [v + .15, .6], [land + .3, .2]]), grin: sm(lt, [[land + .2, 0], [land + .5, 1.2]]), headNod: air > 0 && air < 1 ? -.12 : sm(lt, [[land, .2], [land + .3, 0]]),
     rear: air > 0 && air < 1 ? kf(air, [[0, 0], [.2, .38], [.55, .05], [.85, -.35], [1, 0]]) : 0, pawUp: air > 0 && air < 1 ? .7 * Math.sin(air * Math.PI) : 0, pawUpL: air > 0 && air < 1 ? .6 * Math.sin(air * Math.PI) : 0, tail: t * 2.4, tailAmp: .3, tailUp: sm(lt, [[land + .1, 0], [land + .5, 1]]), blob: lt > land ? 0 : 1 });
   MAT.position.y = ay + (lt > land ? .03 : 0);
   R3.frame(ctx, null, cam, BG);
+  // the open question, big, exactly when the first joke has landed (recipe: second 2)
+  const hq = inv(.02, .16, lt) * (1 - inv(go - .2, go, lt)); headline(ctx, 'למה הוא ככה?', 540, 430, hq, { size: 150, col: PAL.forest });
   const [sx, sy] = R3.toScreen(-.1, .35, -.5), sp = 1 - inv(v - .2, v + .15, lt); if (sp > 0) S0(ctx, () => { ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = sp * .9; const g = ctx.createRadialGradient(sx, sy, 60, sx, sy, 620); g.addColorStop(0, '#FFF3C4'); g.addColorStop(1, 'rgba(20,40,40,.75)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
 } });
 
