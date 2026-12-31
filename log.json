@@ -76,8 +76,8 @@
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=6036360886097102007",
   "slug": "2026-12-06-rain-paws",
   "stats": {
-   "tt_views": 229,
-   "updated": "2026-12-15"
+   "tt_views": 233,
+   "updated": "2026-12-31"
   }
  },
  {
@@ -103,7 +103,7 @@
    "ig_shares": 1,
    "ig_reach": 141,
    "tt_views": 202,
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   }
  },
  {
@@ -121,11 +121,11 @@
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-5219470324658585096",
   "slug": "2026-12-13-monge-label",
   "stats": {
-   "tt_views": 327,
+   "tt_views": 329,
    "ig_views": 75,
    "ig_reach": 47,
    "ig_shares": 1,
-   "updated": "2026-12-27"
+   "updated": "2026-12-31"
   },
   "time": "21:00"
  },
@@ -144,10 +144,10 @@
   "slug": "2026-12-14-vetlife10",
   "time": "19:30",
   "stats": {
-   "tt_views": 121,
+   "tt_views": 122,
    "ig_views": 25,
    "ig_reach": 17,
-   "updated": "2026-12-27"
+   "updated": "2026-12-31"
   },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-120250727506949326",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=5452868220025851027"
@@ -172,8 +172,15 @@
    "4/6/7/5",
    "3/6/6/4"
   ],
-  "stats": {},
-  "status": "מתוזמן ב-Buffer ל-30.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב",
+  "stats": {
+   "ig_views": 44,
+   "ig_avg_watch_s": 5.0,
+   "ig_skip3s_pct": 72.5,
+   "ig_shares": 1,
+   "ig_reach": 39,
+   "updated": "2026-12-31"
+  },
+  "status": "פורסם 30.12 20:01–20:03 ב-Buffer (סטורי 20:13–20:24): https://www.instagram.com/reel/DhlP9_RTslh/ · https://www.facebook.com/reel/29660701763623903/ · https://tiktok.com/@akunamatatapetshop/video/7725158674288741650",
   "scheduled": "2026-12-30T20:00:00+02:00",
   "voice": "Umbriel"
  },
@@ -204,7 +211,7 @@
    "ig_shares": 0,
    "ig_reach": 45,
    "tt_views": 266,
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   }
  },
  {
@@ -241,7 +248,7 @@
    "ig_shares": 1,
    "ig_reach": 93,
    "tt_views": 352,
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   },
   "honest_rating": "5/10 (ניתוח 18.12, references/reel-playbook.md)"
  },
@@ -285,8 +292,8 @@
    "ig_views": 69,
    "ig_reach": 47,
    "ig_shares": 1,
-   "tt_views": 355,
-   "updated": "2026-12-27"
+   "tt_views": 377,
+   "updated": "2026-12-31"
   }
  },
  {
@@ -312,7 +319,7 @@
    "ig_reach": 131,
    "tt_views": 425,
    "tt_shares": 2,
-   "updated": "2026-12-29"
+   "updated": "2026-12-31"
   }
  },
  {
@@ -335,7 +342,7 @@
    "ig_skip3s_pct": 84.7,
    "ig_shares": 1,
    "ig_reach": 119,
-   "updated": "2026-12-29",
+   "updated": "2026-12-31",
    "tt_views": 160
   },
   "status": "לא תוזמן בריצה, אבל מופיע באינסטגרם מ-24.12 10:05 (לפי Metricool)"
@@ -361,7 +368,7 @@
    "5/8/5/8"
   ],
   "stats": {},
-  "status": "מתוזמן ב-Buffer ל-31.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב"
+  "status": "מתוזמן ב-Buffer ל-31.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב · מחיר 125 ₪ לא אומת שוב ב-31.12 (עמוד המוצר חסום בריצה)"
  },
  {
   "date": "2026-12-29",
@@ -389,7 +396,14 @@
     "6/7/5/7"
    ]
   },
-  "stats": {},
+  "stats": {
+   "ig_views": 25,
+   "ig_avg_watch_s": 2.8,
+   "ig_skip3s_pct": 66.7,
+   "ig_shares": 0,
+   "ig_reach": 20,
+   "updated": "2026-12-31"
+  },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3299953127642121561",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4001955041670509695",
   "status": "פורסם 30.12 13:01–13:04 ב-Buffer: https://www.instagram.com/reel/Dhkf6YEKDZM/ · https://www.facebook.com/reel/3396454063886416/ · https://tiktok.com/@akunamatatapetshop/video/7725050509119343879 · יוטיוב מתוזמן ב-Metricool ל-1.1 11:30"
