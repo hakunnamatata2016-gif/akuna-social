@@ -173,12 +173,12 @@
    "3/6/6/4"
   ],
   "stats": {
-   "ig_views": 44,
-   "ig_avg_watch_s": 5.0,
-   "ig_skip3s_pct": 72.5,
+   "ig_views": 109,
+   "ig_avg_watch_s": 5.4,
+   "ig_skip3s_pct": 74.5,
    "ig_shares": 1,
-   "ig_reach": 39,
-   "updated": "2026-12-31"
+   "ig_reach": 94,
+   "updated": "2027-01-01"
   },
   "status": "פורסם 30.12 20:01–20:03 ב-Buffer (סטורי 20:13–20:24): https://www.instagram.com/reel/DhlP9_RTslh/ · https://www.facebook.com/reel/29660701763623903/ · https://tiktok.com/@akunamatatapetshop/video/7725158674288741650",
   "scheduled": "2026-12-30T20:00:00+02:00",
@@ -368,7 +368,7 @@
    "5/8/5/8"
   ],
   "stats": {},
-  "status": "מתוזמן ב-Buffer ל-31.12 20:00 (אינסטגרם, פייסבוק, טיקטוק + סטורי). לא לתזמן שוב · מחיר 125 ₪ לא אומת שוב ב-31.12 (עמוד המוצר חסום בריצה)"
+  "status": "פורסם 31.12 20:04–20:15 ב-Buffer (סטורי 20:12–20:18): https://www.instagram.com/p/Dhn1xE6m4OJ/ · https://www.facebook.com/1788818366586148/posts/1790502913084360 · https://tiktok.com/@akunamatatapetshop/video/7725530878494936328. לא לתזמן שוב · מחיר 125 ₪ נבדק לאחרונה 27.12 (עמוד המוצר חסום בריצה גם ב-1.1)"
  },
  {
   "date": "2026-12-29",
@@ -397,12 +397,12 @@
    ]
   },
   "stats": {
-   "ig_views": 25,
-   "ig_avg_watch_s": 2.8,
-   "ig_skip3s_pct": 66.7,
+   "ig_views": 31,
+   "ig_avg_watch_s": 2.4,
+   "ig_skip3s_pct": 74.1,
    "ig_shares": 0,
-   "ig_reach": 20,
-   "updated": "2026-12-31"
+   "ig_reach": 26,
+   "updated": "2027-01-01"
   },
   "planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=3299953127642121561",
   "story_planner_url": "https://app.metricool.com/planner/calendar?blogId=8312184&openWithPostUuid=-4001955041670509695",
@@ -427,7 +427,14 @@
     "5/7/5/7 (build 1)"
    ]
   },
-  "stats": {},
+  "stats": {
+   "ig_views": 32,
+   "ig_avg_watch_s": 3.5,
+   "ig_skip3s_pct": 76.2,
+   "ig_shares": 0,
+   "ig_reach": 21,
+   "updated": "2027-01-01"
+  },
   "status": "פורסם 31.12 12:31–12:35 ב-Buffer, כולל סטורי: https://www.instagram.com/reel/DhnBMyFBOHs/ · https://www.facebook.com/reel/1149661081408265/ · https://tiktok.com/@akunamatatapetshop/video/7725413763331280129 · יוטיוב מתוזמן ב-Metricool ל-3.1 11:30. לא לתזמן שוב",
   "scheduled": "2026-12-31T12:30:00+02:00"
  },
